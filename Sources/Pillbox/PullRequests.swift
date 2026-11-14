@@ -167,6 +167,8 @@ final class PullRequestsService: ObservableObject {
 
 struct PullRequestsTab: View {
     @ObservedObject var svc = PullRequestsService.shared
+    /// The repositories folded to their header.
+    @State private var collapsed: Set<String> = []
 
     var body: some View {
         Group {
@@ -199,27 +201,43 @@ struct PullRequestsTab: View {
                             .background(RoundedRectangle(cornerRadius: Design.rowRadius, style: .continuous).strokeBorder(Design.hairline, style: StrokeStyle(lineWidth: 1, dash: [3])))
                     }
                     ForEach(Self.byRepo(list), id: \.repo) { group in
-                        SectionHeader(Text(verbatim: group.repo)).lineLimit(1).truncationMode(.middle).padding(.top, Design.Space.hairline)
-                    ForEach(group.items) { pr in
-                        Button { if let u = URL(string: pr.url) { NSWorkspace.shared.open(u) } } label: {
-                            VStack(alignment: .leading, spacing: Design.Space.hairline) {
-                                Text(verbatim: pr.title).font(Design.body).lineLimit(1)
-                                HStack(spacing: Design.Space.xs) {
-                                    Text(verbatim: "#\(pr.number)" + (pr.draft ? " · draft" : "")).font(Design.micro).foregroundStyle(.secondary)
-                                    PRStateChips(checks: pr.checks, review: pr.review)
-                                }
-                            }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
-                            .rowCard()
-                        }.buttonStyle(.plain)
-                        .contextMenu {
-                            Button("Open in browser") { if let u = URL(string: pr.url) { NSWorkspace.shared.open(u) } }
-                            Button("Copy link") { TextCopy.copy(pr.url) }
+                        let folded = collapsed.contains(group.repo)
+                        Button { withAnimation(Motion.standard) { if folded { collapsed.remove(group.repo) } else { collapsed.insert(group.repo) } } } label: {
+                            HStack(spacing: Design.Space.xs) {
+                                Image(systemName: "chevron.right").font(Design.icon(.xs, weight: .semibold)).rotationEffect(.degrees(folded ? 0 : 90))
+                                SectionHeader(Text(verbatim: group.repo)).lineLimit(1).truncationMode(.middle)
+                                Text(verbatim: "\(group.items.count)").font(Design.micro).foregroundStyle(Design.tertiary)
+                            }.foregroundStyle(Design.secondary).contentShape(Rectangle())
+                        }.buttonStyle(.plain).padding(.top, Design.Space.hairline)
+                            .accessibilityValue(Text(folded ? "Collapsed" : "Expanded"))
+                        if !folded {
+                            ForEach(group.items) { pr in row(pr) }
                         }
-                    }
                     }
                 }
             }
         }.frame(maxWidth: .infinity)
+    }
+
+    /// A pull request on one line: its checks at the left (one glyph, one colour), the title and number, its review at the right in a fixed column.
+    private func row(_ pr: PullRequest) -> some View {
+        Button { if let u = URL(string: pr.url) { NSWorkspace.shared.open(u) } } label: {
+            HStack(spacing: Design.Space.s) {
+                PRChecksGlyph(checks: pr.checks, draft: pr.draft).frame(width: Design.Size.s16)
+                VStack(alignment: .leading, spacing: Design.Space.hairline) {
+                    Text(verbatim: pr.title).font(Design.body).lineLimit(1)
+                    Text(verbatim: "#\(pr.number)" + (pr.draft ? " · " + localized("Draft") : "")).font(Design.micro).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                PRReviewGlyph(review: pr.review).frame(width: Design.Size.s16)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
+            .rowCard()
+        }.buttonStyle(.plain)
+        .contextMenu {
+            Button("Open in browser") { if let u = URL(string: pr.url) { NSWorkspace.shared.open(u) } }
+            Button("Copy link") { TextCopy.copy(pr.url) }
+        }
     }
 
     /// The list split by repository, in the order each repository first appears.
@@ -235,26 +253,43 @@ struct PullRequestsTab: View {
 
 // MARK: Edge volume and brightness bar
 
-/// The checks and review state of a pull request, as two small symbols. Nothing is drawn for a state that is not known.
-struct PRStateChips: View {
+/// The state of a pull request's checks as one glyph: the shape says it (check, cross, clock, pencil for a draft), so the colour is a help, not the only sign.
+struct PRChecksGlyph: View {
     let checks: PRChecks
-    let review: PRReview
+    let draft: Bool
+
+    private var spec: (symbol: String, tone: Color, label: LocalizedStringKey)? {
+        switch checks {
+        case .passing: ("checkmark.circle.fill", Status.positive, "Checks passing")
+        case .failing: ("xmark.circle.fill", Status.alert, "Checks failing")
+        case .pending: ("clock.fill", Status.caution, "Checks running")
+        case .none: draft ? ("pencil.circle.fill", Ink.low, "Draft") : nil
+        }
+    }
 
     var body: some View {
-        HStack(spacing: Design.Space.xs) {
-            switch checks {
-            case .passing: Image(systemName: "checkmark.circle.fill").foregroundStyle(Status.positive)
-            case .failing: Image(systemName: "xmark.circle.fill").foregroundStyle(Status.alert)
-            case .pending: Image(systemName: "clock.fill").foregroundStyle(Status.caution)
-            case .none: EmptyView()
-            }
-            switch review {
-            case .approved: Image(systemName: "checkmark.seal.fill").foregroundStyle(Status.positive)
-            case .changes: Image(systemName: "exclamationmark.bubble.fill").foregroundStyle(Status.alert)
-            case .required: Image(systemName: "eye.fill").foregroundStyle(.secondary)
-            case .none: EmptyView()
-            }
+        if let spec {
+            Image(systemName: spec.symbol).font(Design.icon(.small)).foregroundStyle(spec.tone).accessibilityLabel(Text(spec.label))
         }
-        .font(Design.micro)
+    }
+}
+
+/// The review state of a pull request as one glyph; nothing for a state that is not known.
+struct PRReviewGlyph: View {
+    let review: PRReview
+
+    private var spec: (symbol: String, tone: Color, label: LocalizedStringKey)? {
+        switch review {
+        case .approved: ("checkmark.seal.fill", Status.positive, "Approved")
+        case .changes: ("exclamationmark.bubble.fill", Status.alert, "Changes requested")
+        case .required: ("eye.fill", Ink.low, "Review requested")
+        case .none: nil
+        }
+    }
+
+    var body: some View {
+        if let spec {
+            Image(systemName: spec.symbol).font(Design.icon(.small)).foregroundStyle(spec.tone).accessibilityLabel(Text(spec.label))
+        }
     }
 }
