@@ -32,6 +32,12 @@ enum Design {
     static let labelStrong = Font.system(size: 11, weight: .semibold)
     static let bodyMedium = Font.system(size: 12, weight: .medium)
     static let titleStrong = Font.system(size: 13, weight: .semibold)
+    /// Smallest text: the minute marks of a clock, the counters on a badge.
+    static let micro = Font.system(size: 8)
+    /// Figures of a card: the value of a stat, a gauge's reading.
+    static let value = Font.system(size: 16, weight: .semibold, design: .rounded)
+    /// The big clock figure of the home tab.
+    static let display = Font.system(size: 32, weight: .semibold, design: .rounded)
 }
 
 /// What a tab shows when it has nothing yet: an icon, one line, an optional hint and the next action.
@@ -47,7 +53,7 @@ struct EmptyState: View {
         VStack(spacing: 6) {
             Image(systemName: symbol).font(.system(size: 24, weight: .medium)).foregroundStyle(Design.secondary).frame(height: 28)
             Text(title).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.8))
-            if let message { Text(message).font(.system(size: 11)).foregroundStyle(Design.secondary) }
+            if let message { Text(message).font(Design.label).foregroundStyle(Design.secondary) }
             if let actionTitle, let action {
                 Button(actionTitle, action: action).buttonStyle(PillButtonStyle(tint: tint == .white ? nil : tint.opacity(0.85))).padding(.top, 4)
             }
@@ -83,7 +89,7 @@ struct StatTile: View {
                 if let detail { Text(detail).font(Design.caption).foregroundStyle(Design.tertiary) }
             }
             Spacer(minLength: 8)
-            Text(verbatim: value).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit()
+            Text(verbatim: value).font(Design.value).monospacedDigit()
         }
         .padding(.horizontal, 8).padding(.vertical, 3)
         .background(Design.card, in: RoundedRectangle(cornerRadius: Design.rowRadius, style: .continuous))
@@ -142,7 +148,7 @@ struct IconButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 11, weight: .semibold))
+            Image(systemName: symbol).font(Design.labelStrong)
                 .foregroundStyle(hovering ? tint : tint.opacity(0.6))
                 .frame(width: 24, height: 24)
                 .background(.white.opacity(hovering ? 0.12 : 0), in: Circle())
@@ -194,7 +200,7 @@ struct FilterChip: View {
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 11, weight: .semibold))
+            Image(systemName: symbol).font(Design.labelStrong)
                 .foregroundStyle(selected ? tint : .white.opacity(hovering ? 0.9 : 0.55))
                 .frame(width: 28, height: 22)
                 .background(selected ? tint.opacity(0.22) : .white.opacity(hovering ? 0.08 : 0), in: Capsule())
@@ -304,7 +310,7 @@ struct TabStrip: View {
                         ForEach(split.more) { tab in
                             Button { select(tab) } label: { Label(tab.title, systemImage: tab.symbol) }
                         }
-                    } label: { Image(systemName: "ellipsis").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.5)) }
+                    } label: { Image(systemName: "ellipsis").font(Design.titleStrong).foregroundStyle(.white.opacity(0.5)) }
                         .menuStyle(.borderlessButton).menuIndicator(.hidden)
                         .frame(width: TabBarMetrics.more, height: 26)
                         .hoverTip(localized("More tabs")).accessibilityLabel("More tabs")
@@ -329,7 +335,7 @@ struct TabBarButton: View {
         Button(action: action) {
             HStack(spacing: 5) {
                 Image(systemName: tab.symbol)
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(Design.titleStrong)
                     .frame(width: 18)
                 if selected {
                     Text(tab.title).font(Font(TabBarMetrics.labelFont)).lineLimit(1).fixedSize()
@@ -356,7 +362,7 @@ struct PillButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 11, weight: .semibold))
+            .font(Design.labelStrong)
             .padding(.horizontal, 12).padding(.vertical, 5)
             .foregroundStyle(.white)
             .background(tint ?? Color.white.opacity(0.12), in: Capsule())
@@ -403,7 +409,7 @@ extension View {
 
     /// Plain text field on a soft rounded fill, the island's input look.
     func pillField() -> some View {
-        self.textFieldStyle(.plain).font(.system(size: 12))
+        self.textFieldStyle(.plain).font(Design.body)
             .padding(.horizontal, 10).padding(.vertical, 6)
             .background(Design.card, in: RoundedRectangle(cornerRadius: Design.rowRadius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Design.rowRadius, style: .continuous).strokeBorder(Design.hairline, lineWidth: 0.5))

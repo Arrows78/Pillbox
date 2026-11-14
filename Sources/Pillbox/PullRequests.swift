@@ -201,7 +201,7 @@ struct PullRequestsTab: View {
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(verbatim: pr.title).font(Design.body).lineLimit(1)
                                 HStack(spacing: 6) {
-                                    Text(verbatim: "#\(pr.number)" + (pr.draft ? " · draft" : "")).font(.system(size: 9)).foregroundStyle(.secondary)
+                                    Text(verbatim: "#\(pr.number)" + (pr.draft ? " · draft" : "")).font(Design.micro).foregroundStyle(.secondary)
                                     PRStateChips(checks: pr.checks, review: pr.review)
                                 }
                             }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 10).padding(.vertical, 5)
@@ -251,6 +251,6 @@ struct PRStateChips: View {
             case .none: EmptyView()
             }
         }
-        .font(.system(size: 9))
+        .font(Design.micro)
     }
 }

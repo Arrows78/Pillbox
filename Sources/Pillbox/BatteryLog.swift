@@ -167,7 +167,7 @@ struct BatteryChartCard: View {
                 if let h = health {
                     Text(h.cycles.map { localized("Health %d%% · %d cycles", h.percent, $0) } ?? localized("Health %d%%", h.percent)).foregroundStyle(.secondary)
                 }
-            }.font(.system(size: 9)).lineLimit(1).minimumScaleFactor(0.8)
+            }.font(Design.micro).lineLimit(1).minimumScaleFactor(0.8)
             if !hasBattery {
                 Text("No battery").font(Design.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -186,7 +186,7 @@ struct BatteryChartCard: View {
                 .chartYScale(domain: 0...100)
                 .chartYAxis { AxisMarks(values: [0, 50, 100]) { AxisGridLine().foregroundStyle(.white.opacity(0.12)) } }
                 .chartXAxis { AxisMarks(values: .stride(by: .hour, count: 6)) { AxisGridLine().foregroundStyle(.white.opacity(0.08)); AxisValueLabel(format: .dateTime.hour()).font(.system(size: 7)) } }
-                .overlay { if day.count < 2 { Text("Collecting data…").font(.system(size: 9)).foregroundStyle(.secondary) } }
+                .overlay { if day.count < 2 { Text("Collecting data…").font(Design.micro).foregroundStyle(.secondary) } }
             }
         }
         .padding(.horizontal, 8).padding(.vertical, 6)

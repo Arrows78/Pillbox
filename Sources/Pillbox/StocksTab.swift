@@ -38,7 +38,7 @@ struct StocksTab: View {
                     if stocks.pinned == watch.symbol { Image(systemName: "pin.fill").font(.system(size: 8)).foregroundStyle(.orange) }
                     if watch.above != nil { Image(systemName: "bell.fill").font(.system(size: 8)).foregroundStyle(.yellow) }
                 }
-                Text(LocalizedStringKey(quote?.state ?? (stocks.failed.contains(watch.symbol) ? "Unavailable" : "…"))).font(.system(size: 9)).foregroundStyle(.secondary)
+                Text(LocalizedStringKey(quote?.state ?? (stocks.failed.contains(watch.symbol) ? "Unavailable" : "…"))).font(Design.micro).foregroundStyle(.secondary)
             }.frame(width: 90, alignment: .leading)
             Sparkline(values: quote?.series ?? [], color: up ? .green : .red).frame(height: 22)
             if let quote {

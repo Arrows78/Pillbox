@@ -74,7 +74,7 @@ struct SettingsIntegrationsPane: View {
             SettingsCard(title: "Terminal") {
                 SettingsRow(title: "Font size", subtitle: "In points, from 10 to 18. Applies to every terminal session.") {
                     HStack(spacing: 8) {
-                        Text(verbatim: "\(terminalFontSize) pt").font(.system(size: 12)).monospacedDigit().foregroundStyle(SettingsStyle.dim)
+                        Text(verbatim: "\(terminalFontSize) pt").font(Design.body).monospacedDigit().foregroundStyle(SettingsStyle.dim)
                         Stepper("", value: $terminalFontSize, in: TerminalLook.fontSizes).labelsHidden()
                     }
                 }

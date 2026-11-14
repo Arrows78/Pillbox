@@ -93,7 +93,7 @@ struct SettingsCard<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             if let title {
-                Text(title).font(.system(size: 11, weight: .semibold)).foregroundStyle(SettingsStyle.dim).textCase(.uppercase).padding(.leading, 4)
+                Text(title).font(Design.labelStrong).foregroundStyle(SettingsStyle.dim).textCase(.uppercase).padding(.leading, 4)
             }
             VStack(spacing: 0) { content }
                 .background(Color.primary.opacity(0.05))
@@ -112,9 +112,9 @@ struct SettingsRow<Control: View>: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13)).foregroundStyle(Color.primary.opacity(0.92))
+                Text(title).font(Design.title).foregroundStyle(Color.primary.opacity(0.92))
                 if let subtitle {
-                    Text(subtitle).font(.system(size: 11)).foregroundStyle(SettingsStyle.dim).fixedSize(horizontal: false, vertical: true)
+                    Text(subtitle).font(Design.label).foregroundStyle(SettingsStyle.dim).fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer(minLength: 12)
@@ -144,7 +144,7 @@ struct SettingsToggle: View {
             }
             if let needs, PermissionsCenter.shared.state(of: needs) != .granted {
                 Label(localized("Needs %@ permission", needs.title), systemImage: "exclamationmark.triangle.fill")
-                    .font(.system(size: 11)).foregroundStyle(.orange)
+                    .font(Design.label).foregroundStyle(.orange)
                     .padding(.horizontal, 12).padding(.bottom, 8)
             }
         }
@@ -155,7 +155,7 @@ struct SettingsToggle: View {
 struct SettingsNote: View {
     var text: LocalizedStringKey
     init(_ text: LocalizedStringKey) { self.text = text }
-    var body: some View { Text(text).font(.system(size: 11)).foregroundStyle(SettingsStyle.dim).fixedSize(horizontal: false, vertical: true) }
+    var body: some View { Text(text).font(Design.label).foregroundStyle(SettingsStyle.dim).fixedSize(horizontal: false, vertical: true) }
 }
 
 /// A scrolling page with its tinted icon and title.
@@ -198,9 +198,9 @@ struct SettingsSidebar: View {
             ForEach(panes) { p in
                 Button { pane = p } label: {
                     HStack(spacing: 9) {
-                        Image(systemName: p.symbol).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
+                        Image(systemName: p.symbol).font(Design.labelStrong).foregroundStyle(.white)
                             .frame(width: 22, height: 22).background(RoundedRectangle(cornerRadius: 6).fill(p.tint.gradient))
-                        Text(p.title).font(.system(size: 13)).foregroundStyle(Color.primary.opacity(pane == p ? 1 : 0.8))
+                        Text(p.title).font(Design.title).foregroundStyle(Color.primary.opacity(pane == p ? 1 : 0.8))
                         Spacer()
                     }
                     .padding(.horizontal, 8).padding(.vertical, 5)
@@ -212,7 +212,7 @@ struct SettingsSidebar: View {
                 if p == .windows { Spacer().frame(height: 8) }
             }
             if panes.isEmpty {
-                Text(localized("No matching settings")).font(.system(size: 12)).foregroundStyle(SettingsStyle.dim).padding(.horizontal, 8)
+                Text(localized("No matching settings")).font(Design.body).foregroundStyle(SettingsStyle.dim).padding(.horizontal, 8)
             }
             Spacer()
             SettingsSidebarFooter()
@@ -237,7 +237,7 @@ struct SettingsSidebarFooter: View {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 30, height: 30)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(verbatim: "Pillbox").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.9))
-                    Text(verbatim: localized("Version %@", version)).font(.system(size: 11)).foregroundStyle(SettingsStyle.dim)
+                    Text(verbatim: localized("Version %@", version)).font(Design.label).foregroundStyle(SettingsStyle.dim)
                 }
                 Spacer(minLength: 0)
             }

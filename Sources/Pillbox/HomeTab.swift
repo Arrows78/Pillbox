@@ -22,7 +22,7 @@ struct HomeTab: View {
         HStack(alignment: .top, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                    Text(ctx.date, format: .dateTime.hour().minute()).font(.system(size: 34, weight: .semibold, design: .rounded))
+                    Text(ctx.date, format: .dateTime.hour().minute()).font(Design.display)
                 }
                 Text(Date(), format: .dateTime.weekday(.wide).day().month(.wide)).font(Design.body).foregroundStyle(.secondary)
                 if let temperature = weather.temperature {

@@ -63,18 +63,18 @@ struct AIUsageTab: View {
                         Text(String(format: "%.0f%%", percent)).font(.system(size: 12, weight: .semibold, design: .rounded))
                     }.font(Design.label)
                     ProgressBar(value: percent, total: 100).tint(.orange)   // read-only: the limit is not ours to change
-                    if let resets = provider.limitResetsAt { Text("Resets \(resets, style: .relative)").font(.system(size: 9)).foregroundStyle(.secondary) }
+                    if let resets = provider.limitResetsAt { Text("Resets \(resets, style: .relative)").font(Design.micro).foregroundStyle(.secondary) }
                 }.padding(8).rowCard()
             }
             if unit == .requests {
                 stat("Used this month", provider.today)
-                Text("Premium requests, read through the GitHub CLI").font(.system(size: 9)).foregroundStyle(.secondary)
+                Text("Premium requests, read through the GitHub CLI").font(Design.micro).foregroundStyle(.secondary)
             } else {
                 stat("Last 5 hours", provider.fiveHour)
                 stat("Today", provider.today)
                 stat("7 days", provider.week)
                 if provider.week == 0 { Text("No activity in the last 7 days").font(Design.caption).foregroundStyle(.secondary) }
-                if let lastActivity = provider.lastActivity { Text("Last activity \(lastActivity, style: .relative)").font(.system(size: 9)).foregroundStyle(.secondary) }
+                if let lastActivity = provider.lastActivity { Text("Last activity \(lastActivity, style: .relative)").font(Design.micro).foregroundStyle(.secondary) }
             }
             Spacer(minLength: 0)
             if unit != .requests {
@@ -90,7 +90,7 @@ struct AIUsageTab: View {
                         ForEach(Array(provider.days.enumerated()), id: \.offset) { _, day in
                             VStack(spacing: 3) {
                                 Capsule().fill(Color.orange.opacity(day.tokens > 0 ? 1 : 0.15)).frame(width: 18, height: 6 + 60 * CGFloat(day.tokens) / CGFloat(peak))
-                                Text(day.label).font(.system(size: 9)).foregroundStyle(.secondary)
+                                Text(day.label).font(Design.micro).foregroundStyle(.secondary)
                             }
                         }
                     }.frame(maxWidth: .infinity, alignment: .center)

@@ -69,7 +69,7 @@ struct SettingsIslandPane: View {
                 SettingsToggle("Hide everywhere", "Also hides the island on your own screen, not only from captures. Its shortcuts keep working; open Settings from the menu bar icon to turn it back on.", isOn: $hideEverywhere)
                 if hideEverywhere && !showMenuBarIcon {
                     Label(localized("Both are off: the island and the menu bar icon. Launch Pillbox again to open Settings."), systemImage: "exclamationmark.triangle.fill")
-                        .font(.system(size: 11)).foregroundStyle(.orange).padding(.horizontal, 12).padding(.bottom, 8)
+                        .font(Design.label).foregroundStyle(.orange).padding(.horizontal, 12).padding(.bottom, 8)
                 }
                 SettingsToggle("Hide the notch (black menu bar)", "Paints the menu bar black so the notch disappears.", isOn: $hideNotch)
                 if NotchModel.shared.geometry.screen?.safeAreaInsets.top == 0 {

@@ -46,7 +46,7 @@ struct DesktopWidgetView: View {
                 HStack(spacing: 14) {
                     ForEach(Self.zones, id: \.self) { id in
                         VStack(spacing: 0) {
-                            Text(verbatim: id.split(separator: "/").last.map { $0.replacingOccurrences(of: "_", with: " ") } ?? id).font(.system(size: 9)).foregroundStyle(.secondary)
+                            Text(verbatim: id.split(separator: "/").last.map { $0.replacingOccurrences(of: "_", with: " ") } ?? id).font(Design.micro).foregroundStyle(.secondary)
                             Text(verbatim: Self.time(ctx.date, zone: id)).font(.system(size: 13, weight: .medium, design: .monospaced))
                         }
                     }

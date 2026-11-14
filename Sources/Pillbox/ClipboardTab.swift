@@ -125,7 +125,7 @@ struct ClipCard: View {
                     cardButton(item.pinned ? "pin.slash" : "pin", localized(item.pinned ? "Unpin" : "Pin")) { clip.togglePin(item) }
                     cardButton("trash", localized("Delete")) { clip.remove(item) }
                 }
-            }.font(.system(size: 9)).frame(height: 14)
+            }.font(Design.micro).frame(height: 14)
         }
         .padding(10).rowCard(radius: Design.tileRadius)
         .onHover { hovering = $0 }
@@ -182,7 +182,7 @@ struct ClipCard: View {
             default:
                 VStack(alignment: .leading, spacing: 3) {
                     Text(t.trimmingCharacters(in: .whitespacesAndNewlines)).font(Design.label).lineLimit(9)
-                    if t.count > 140 { Text("\(t.count) chars · \(t.split(whereSeparator: \.isWhitespace).count) words").font(.system(size: 9)).foregroundStyle(Design.secondary) }
+                    if t.count > 140 { Text("\(t.count) chars · \(t.split(whereSeparator: \.isWhitespace).count) words").font(Design.micro).foregroundStyle(Design.secondary) }
                 }
             }
         }

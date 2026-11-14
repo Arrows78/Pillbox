@@ -39,7 +39,7 @@ struct NotificationsTab: View {
                                         HStack(spacing: 4) {
                                             if let i = BlockedAppsStore.icon(id) { Image(nsImage: i).resizable().frame(width: 14, height: 14) }
                                             Text(verbatim: Self.name(id)).font(.system(size: 10, weight: .medium)).lineLimit(1)
-                                            Text(verbatim: "\(items.filter { $0.app == id }.count)").font(.system(size: 9)).foregroundStyle(Design.secondary)
+                                            Text(verbatim: "\(items.filter { $0.app == id }.count)").font(Design.micro).foregroundStyle(Design.secondary)
                                         }
                                         .padding(.horizontal, 8).frame(height: 22)
                                         .foregroundStyle(app == id ? Tab.notifications.tint : .white.opacity(0.75))
@@ -58,7 +58,7 @@ struct NotificationsTab: View {
                                         HStack {
                                             Text(verbatim: n.title.isEmpty ? Self.name(n.app) : n.title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
                                             Spacer()
-                                            Text(n.date, style: .relative).font(.system(size: 9)).foregroundStyle(.secondary)
+                                            Text(n.date, style: .relative).font(Design.micro).foregroundStyle(.secondary)
                                         }
                                         if !n.body.isEmpty { Text(verbatim: n.body).font(Design.label).foregroundStyle(.secondary).lineLimit(2) }
                                         if n.app == MessageReply.app { SMSReplyField(sender: n.sender) }

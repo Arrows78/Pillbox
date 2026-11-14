@@ -248,7 +248,7 @@ struct ActivityCounterCard: View {
                         RoundedRectangle(cornerRadius: 2)
                             .fill(d.day == today.day ? SettingsStyle.accent : SettingsStyle.accent.opacity(0.45))
                             .frame(width: 12, height: max(2, 40 * metric.value(d) / top))
-                        Text(verbatim: Self.weekday(d.day)).font(.system(size: 9)).foregroundStyle(SettingsStyle.dim)
+                        Text(verbatim: Self.weekday(d.day)).font(Design.micro).foregroundStyle(SettingsStyle.dim)
                     }
                     .help(metric.text(d))
                 }
