@@ -78,7 +78,7 @@ final class CalendarService: ObservableObject {
         do { try store.save(event, span: .thisEvent) } catch { throw CalendarAddError.saveFailed }
         refresh()
         AgendaModel.shared.refresh()
-        NotchModel.shared.show(Activity(symbol: "calendar.badge.plus", title: localized("Event added"), subtitle: title, tint: .green))
+        NotchModel.shared.show(Activity(symbol: "calendar.badge.plus", title: localized("Event added"), subtitle: title, tint: Status.positive))
     }
 
     /// Adds a one-hour event (starting at the next full hour when no time was given) for the command palette.
@@ -89,7 +89,7 @@ final class CalendarService: ObservableObject {
             let failure = error as? CalendarAddError ?? .saveFailed
             let access = failure == .accessNeeded
             NotchModel.shared.show(Activity(symbol: access ? "calendar.badge.exclamationmark" : "exclamationmark.triangle", title: failure.message,
-                                            subtitle: access ? localized("Allow it in Settings › Permissions") : nil, tint: .orange))
+                                            subtitle: access ? localized("Allow it in Settings › Permissions") : nil, tint: Status.caution))
         }
     }
 

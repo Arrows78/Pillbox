@@ -123,7 +123,7 @@ final class WeatherService: NSObject, ObservableObject, CLLocationManagerDelegat
         guard Preferences.rainAlert.value, let rain = Self.rainSoon(next, now: Date(), threshold: 60), rain.hour != lastRainWarning else { return }
         lastRainWarning = rain.hour
         let hoursAway = max(0, Int((rain.hour.timeIntervalSinceNow / 3600).rounded()))
-        NotchModel.shared.show(Activity(symbol: "cloud.rain.fill", title: localized("Rain expected in %d h", hoursAway), subtitle: "\(rain.rainChance)%", tint: .blue, duration: 5))
+        NotchModel.shared.show(Activity(symbol: "cloud.rain.fill", title: localized("Rain expected in %d h", hoursAway), subtitle: "\(rain.rainChance)%", tint: Status.info, duration: 5))
     }
     private var lastRainWarning: Date?
 
@@ -166,7 +166,7 @@ struct HourlyStrip: View {
                     VStack(spacing: Design.Space.hairline) {
                         Text(h.hour, format: .dateTime.hour()).font(Design.micro).foregroundStyle(.secondary)
                         Text(verbatim: "\(h.temperature)°").font(Design.captionMedium)
-                        Text(verbatim: h.rainChance >= 20 ? "\(h.rainChance)%" : " ").font(Design.text(.micro)).foregroundStyle(.blue)
+                        Text(verbatim: h.rainChance >= 20 ? "\(h.rainChance)%" : " ").font(Design.text(.micro)).foregroundStyle(Status.info)
                     }
                     .frame(maxWidth: .infinity)
                 }

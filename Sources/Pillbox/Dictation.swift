@@ -161,7 +161,7 @@ final class DictationService: ObservableObject {
             guard let self else { return }
             guard ok else {
                 NotchModel.shared.show(Activity(symbol: "mic.slash.fill", title: localized("Microphone needed"),
-                                                subtitle: localized("Also allow speech recognition"), tint: .orange, actionTitle: "Settings", action: {
+                                                subtitle: localized("Also allow speech recognition"), tint: Status.caution, actionTitle: "Settings", action: {
                     if let u = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") { NSWorkspace.shared.open(u) }
                 }, duration: 6))
                 return
@@ -180,7 +180,7 @@ final class DictationService: ObservableObject {
             if finished, self.finishing { self.deliver() }
         }
         guard ok else {
-            NotchModel.shared.show(Activity(symbol: "mic.slash.fill", title: localized("Speech recognition is not available"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "mic.slash.fill", title: localized("Speech recognition is not available"), tint: Status.caution))
             return
         }
         NotchModel.shared.collapse()
@@ -215,11 +215,11 @@ final class DictationService: ObservableObject {
         let out = text.full
         end()
         guard !out.isEmpty else {
-            NotchModel.shared.show(Activity(symbol: "mic.fill", title: localized("Nothing was heard"), tint: .orange)); return
+            NotchModel.shared.show(Activity(symbol: "mic.fill", title: localized("Nothing was heard"), tint: Status.caution)); return
         }
         ClipboardService.shared.paste(ClipItem(text: out))
         if !AXIsProcessTrusted() {
-            NotchModel.shared.show(Activity(symbol: "doc.on.clipboard.fill", title: localized("Dictation copied"), subtitle: localized("Allow Accessibility to paste it for you"), tint: .green))
+            NotchModel.shared.show(Activity(symbol: "doc.on.clipboard.fill", title: localized("Dictation copied"), subtitle: localized("Allow Accessibility to paste it for you"), tint: Status.positive))
         }
     }
 
@@ -257,7 +257,7 @@ struct DictationView: View {
 
     var body: some View {
         HStack(spacing: Design.Space.s) {
-            Image(systemName: "mic.fill").font(Design.icon(.medium, weight: .semibold)).foregroundStyle(.red)
+            Image(systemName: "mic.fill").font(Design.icon(.medium, weight: .semibold)).foregroundStyle(Status.alert)
             DictationLevelBars(meter: dictation.meter)
             let t = dictation.text.full
             Group {
@@ -268,7 +268,7 @@ struct DictationView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             Button { dictation.cancel() } label: { Image(systemName: "xmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(Ink.low) }
                 .buttonStyle(.plain).accessibilityLabel("Cancel")
-            Button { dictation.finish() } label: { Image(systemName: "checkmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(.green) }
+            Button { dictation.finish() } label: { Image(systemName: "checkmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(Status.positive) }
                 .buttonStyle(.plain).accessibilityLabel("Done")
         }
         .padding(.horizontal, Design.Space.l)

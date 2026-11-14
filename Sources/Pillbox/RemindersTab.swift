@@ -41,7 +41,7 @@ struct RemindersTab: View {
                                     Button { rem.complete(r) } label: { Image(systemName: "circle").foregroundStyle(Design.secondary) }.buttonStyle(.plain).accessibilityLabel("Complete")
                                     Text(r.title).lineLimit(1)
                                     Spacer()
-                                    if let d = r.due { Text(d, format: .dateTime.day().month(.abbreviated).hour().minute()).foregroundStyle(r.overdue ? .red : Design.secondary) }
+                                    if let d = r.due { Text(d, format: .dateTime.day().month(.abbreviated).hour().minute()).foregroundStyle(r.overdue ? Status.alert : Design.secondary) }
                                 }
                                 .font(Design.body).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).rowCard()
                                 .contextMenu { Button("Complete") { rem.complete(r) } }

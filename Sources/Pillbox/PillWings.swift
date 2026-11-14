@@ -156,7 +156,7 @@ struct WingItemView: View {
         case .battery:
             HStack(spacing: Design.Space.hairline) {
                 Image(systemName: battery.pluggedIn ? "battery.100percent.bolt" : battery.level <= 20 ? "battery.25percent" : "battery.75percent")
-                    .font(Design.caption).foregroundStyle(battery.level <= 20 && !battery.pluggedIn ? .red : Ink.high)
+                    .font(Design.caption).foregroundStyle(battery.level <= 20 && !battery.pluggedIn ? Status.alert : Ink.high)
                 Text(verbatim: "\(battery.level)%").font(Design.text(.caption, weight: .medium, design: .rounded)).foregroundStyle(Ink.high)
             }
         case .date:
@@ -190,40 +190,40 @@ struct WingItemView: View {
             if side == .left {
                 if timer.isActive {
                     if let e = Mascot.emoji(for: Mascot.current, progress: timer.progress) { Text(e).font(Design.text(.subtitle)) }
-                    else { Image(systemName: "timer").font(Design.titleStrong).foregroundStyle(.orange) }
+                    else { Image(systemName: "timer").font(Design.titleStrong).foregroundStyle(Status.caution) }
                 }
             } else if timer.isActive {
-                Text(timer.display).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.orange)
+                Text(timer.display).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(Status.caution)
             }
         case .recording:
             if side == .left { RecordingDot() }
-            else if let r = recorder.since { Text(r, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.red).frame(width: Design.Size.s52) }
+            else if let r = recorder.since { Text(r, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(Status.alert).frame(width: Design.Size.s52) }
         case .cleaning:
-            if side == .left { if cleaning.active { Image(systemName: "lock.fill").foregroundStyle(.yellow) } }
-            else if cleaning.active { Text("\(cleaning.remaining)s").font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.yellow) }
+            if side == .left { if cleaning.active { Image(systemName: "lock.fill").foregroundStyle(Status.notice) } }
+            else if cleaning.active { Text("\(cleaning.remaining)s").font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(Status.notice) }
         case .call:
-            if side == .left { if calls.call != nil { Image(systemName: "phone.fill").font(Design.body).foregroundStyle(.green) } }
-            else if let c = calls.call { Text(c.since, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.green).frame(width: Design.Size.s52) }
+            if side == .left { if calls.call != nil { Image(systemName: "phone.fill").font(Design.body).foregroundStyle(Status.positive) } }
+            else if let c = calls.call { Text(c.since, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(Status.positive).frame(width: Design.Size.s52) }
         case .build:
-            if side == .left { if build.since != nil { Image(systemName: "hammer.fill").font(Design.body).foregroundStyle(.blue) } }
-            else if let s = build.since { Text(s, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.blue).frame(width: Design.Size.s52) }
+            if side == .left { if build.since != nil { Image(systemName: "hammer.fill").font(Design.body).foregroundStyle(Status.info) } }
+            else if let s = build.since { Text(s, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(Status.info).frame(width: Design.Size.s52) }
         case .downloads:
-            if side == .left { if !downloads.items.isEmpty { Image(systemName: "arrow.down.circle.fill").font(Design.title).foregroundStyle(.blue) } }
-            else if let d = downloads.items.first { Text(verbatim: DownloadProgress.size(d.bytes)).font(Design.text(.caption, weight: .semibold, design: .monospaced)).foregroundStyle(.blue) }
+            if side == .left { if !downloads.items.isEmpty { Image(systemName: "arrow.down.circle.fill").font(Design.title).foregroundStyle(Status.info) } }
+            else if let d = downloads.items.first { Text(verbatim: DownloadProgress.size(d.bytes)).font(Design.text(.caption, weight: .semibold, design: .monospaced)).foregroundStyle(Status.info) }
         case .privacy:
             if privacy.live {
                 HStack(spacing: Design.Space.xs) {
-                    if privacy.micLive { Image(systemName: "mic.fill").foregroundStyle(.orange) }
-                    if privacy.cameraLive { Image(systemName: "video.fill").foregroundStyle(.green) }
+                    if privacy.micLive { Image(systemName: "mic.fill").foregroundStyle(Status.caution) }
+                    if privacy.cameraLive { Image(systemName: "video.fill").foregroundStyle(Status.positive) }
                 }.font(Design.label)
             }
         case .caffeine:
-            if side == .left { if caffeine.active { Image(systemName: "cup.and.saucer.fill").font(Design.title).foregroundStyle(.orange) } }
-            else if caffeine.active, let u = caffeine.until { Text(u, style: .timer).font(Design.text(.caption, design: .monospaced)).foregroundStyle(.orange) }
+            if side == .left { if caffeine.active { Image(systemName: "cup.and.saucer.fill").font(Design.title).foregroundStyle(Status.caution) } }
+            else if caffeine.active, let u = caffeine.until { Text(u, style: .timer).font(Design.text(.caption, design: .monospaced)).foregroundStyle(Status.caution) }
         case .stocks:
             if let sym = stocks.pinned, let q = stocks.quotes[sym] {
                 Text(String(format: "%@%.1f%%", q.change >= 0 ? "+" : "", q.change * 100))
-                    .font(Design.text(.caption, weight: .semibold, design: .monospaced)).foregroundStyle(q.change >= 0 ? .green : .red)
+                    .font(Design.text(.caption, weight: .semibold, design: .monospaced)).foregroundStyle(q.change >= 0 ? Status.positive : Status.alert)
             }
         case .lottie:
             if let path = LiveState.lottiePath { LottieIdle(path: path).frame(width: Design.Size.s28, height: Design.Size.s24).clipped() }

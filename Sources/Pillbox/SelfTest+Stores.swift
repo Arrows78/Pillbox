@@ -240,7 +240,7 @@ extension SelfTest {
         check("status icon: plain capsule when nothing is live", StatusIconLook.resolve(recording: false, timer: nil, micMuted: false, awake: false).symbol == "capsule.fill")
         let now = Date()
         func event(_ id: String, in minutes: Double, allDay: Bool = false) -> AgendaEvent {
-            AgendaEvent(id: id, title: id, start: now.addingTimeInterval(minutes * 60), end: now.addingTimeInterval(minutes * 60 + 1800), allDay: allDay, calendar: "", color: .blue, join: nil)
+            AgendaEvent(id: id, title: id, start: now.addingTimeInterval(minutes * 60), end: now.addingTimeInterval(minutes * 60 + 1800), allDay: allDay, calendar: "", color: Status.info, join: nil)
         }
         check("status menu: the soonest timed event of the coming hours", AppDelegate.nextEvent(in: [event("later", in: 120), event("soon", in: 20), event("day", in: 5, allDay: true)], now: now)?.id == "soon")
         check("status menu: an event in progress counts", AppDelegate.nextEvent(in: [event("now", in: -10)], now: now)?.id == "now")

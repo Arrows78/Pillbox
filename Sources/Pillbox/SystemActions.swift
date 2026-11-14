@@ -28,7 +28,7 @@ enum SystemActions {
                 capsOn = on
                 guard Defaults.bool("capsHUD", default: true) else { return }
                 NotchModel.shared.show(Activity(symbol: on ? "capslock.fill" : "capslock", title: on ? localized("Caps Lock on") : localized("Caps Lock off"),
-                                                tint: on ? .yellow : .white, duration: 1.5, priority: .low, kind: .capsLock))
+                                                tint: on ? Status.notice : .white, duration: 1.5, priority: .low, kind: .capsLock))
             }
         }
     }
@@ -58,14 +58,14 @@ enum SystemActions {
                 DispatchQueue.main.async {
                     MainActor.assumeIsolated {
                         if NSPasteboard.general.changeCount != before, NSImage(pasteboard: .general) != nil {
-                            NotchModel.shared.show(Activity(symbol: "camera.viewfinder", title: localized("Screenshot copied"), tint: .green))
+                            NotchModel.shared.show(Activity(symbol: "camera.viewfinder", title: localized("Screenshot copied"), tint: Status.positive))
                         }
                     }
                 }
             }
             do { try screencapture.run() } catch {
                 MainActor.assumeIsolated {
-                    NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not take the screenshot"), tint: .orange))
+                    NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not take the screenshot"), tint: Status.caution))
                 }
             }
         }

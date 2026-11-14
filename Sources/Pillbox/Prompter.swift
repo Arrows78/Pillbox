@@ -191,7 +191,7 @@ struct PrompterTab: View {
                             .background(tele.voice ? Color.pink.opacity(Level.mid) : Fill.base, in: Capsule())
                     }.buttonStyle(.plain).help("Follow my voice").accessibilityLabel("Follow my voice")
                     Button { tele.begin() } label: { Label("Start", systemImage: "play.fill") }
-                        .buttonStyle(PillButtonStyle(tint: .pink)).disabled(store.current?.text.isEmpty ?? true)
+                        .buttonStyle(PillButtonStyle(tint: Tab.prompter.tint)).disabled(store.current?.text.isEmpty ?? true)
                 }
             }
         }

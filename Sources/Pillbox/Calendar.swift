@@ -114,7 +114,7 @@ struct CalendarTab: View {
                 VStack(spacing: Design.Space.s) {
                     Image(systemName: "calendar.badge.exclamationmark").font(Design.icon(.large)).foregroundStyle(Ink.faint)
                     Text("Calendar access is off").foregroundStyle(.secondary)
-                    Button("Allow Calendar Access") { PermissionsCenter.shared.request(.calendar) }.buttonStyle(PillButtonStyle(tint: .red))
+                    Button("Allow Calendar Access") { PermissionsCenter.shared.request(.calendar) }.buttonStyle(PillButtonStyle(tint: Status.alert))
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 VStack(spacing: Design.Space.s) {
@@ -126,7 +126,7 @@ struct CalendarTab: View {
                             Image(systemName: "calendar").font(Design.icon(.large)).foregroundStyle(Ink.faint)
                             Text(week ? "No events this week" : "No events today or tomorrow").foregroundStyle(.secondary)
                             if !feeds.failed.isEmpty {
-                                Text("Some calendar links could not be loaded").font(Design.label).foregroundStyle(.orange)
+                                Text("Some calendar links could not be loaded").font(Design.label).foregroundStyle(Status.caution)
                             }
                         }.frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
@@ -195,7 +195,7 @@ struct CalendarTab: View {
             }
             Spacer()
             if let url = e.join, e.end > Date() {
-                Button { NSWorkspace.shared.open(url) } label: { Label("Join", systemImage: "video.fill") }.buttonStyle(PillButtonStyle(tint: .green))
+                Button { NSWorkspace.shared.open(url) } label: { Label("Join", systemImage: "video.fill") }.buttonStyle(PillButtonStyle(tint: Status.positive))
             }
         }
         .opacity(e.end < Date() && !e.allDay ? 0.4 : 1)
@@ -227,11 +227,11 @@ struct NewEventForm: View {
                 }.pickerStyle(.segmented).labelsHidden().frame(width: Design.Size.narrow)
                 Spacer()
                 Button("Cancel") { onDone() }.buttonStyle(PillButtonStyle())
-                Button("Add") { add() }.buttonStyle(PillButtonStyle(tint: .green))
+                Button("Add") { add() }.buttonStyle(PillButtonStyle(tint: Status.positive))
                     .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
             }
             if let message = error {
-                Text(message).font(Design.label).foregroundStyle(.orange)
+                Text(message).font(Design.label).foregroundStyle(Status.caution)
             }
         }
         .controlSize(.small)

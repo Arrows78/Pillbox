@@ -77,7 +77,7 @@ final class Teleprompter: ObservableObject {
 
     /// Says in the island why voice following stopped.
     private func notice(_ message: String) {
-        NotchModel.shared.show(Activity(symbol: "mic.slash.fill", title: message, tint: .orange))
+        NotchModel.shared.show(Activity(symbol: "mic.slash.fill", title: message, tint: Status.caution))
     }
 
     func restart() { offset = 0 }

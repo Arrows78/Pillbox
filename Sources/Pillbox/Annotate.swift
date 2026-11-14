@@ -159,7 +159,7 @@ enum Annotator {
     @MainActor private static var windows: [NSWindow] = []
 
     @MainActor static func open(_ url: URL) {
-        guard let img = load(url) else { NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not open the image"), tint: .orange)); return }
+        guard let img = load(url) else { NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not open the image"), tint: Status.caution)); return }
         NotchModel.shared.collapse()
         let model = AnnotatorModel(source: url, image: img)
         let vis = (NSScreen.main ?? NSScreen.screens[0]).visibleFrame
@@ -225,16 +225,16 @@ final class AnnotatorModel: ObservableObject {
     func copy() {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.writeObjects([NSImage(cgImage: rendered, size: size)])
-        NotchModel.shared.show(Activity(symbol: "doc.on.clipboard", title: localized("Image copied"), tint: .green))
+        NotchModel.shared.show(Activity(symbol: "doc.on.clipboard", title: localized("Image copied"), tint: Status.positive))
     }
 
     func save() {
         let url = ShelfService.uniqueURL(Annotator.outputURL(for: source))
         guard let d = Annotator.pngData(rendered), (try? d.write(to: url)) != nil else {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not save the image"), tint: .orange)); return
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not save the image"), tint: Status.caution)); return
         }
         ShelfService.shared.add([url])
-        NotchModel.shared.show(Activity(symbol: "pencil.tip.crop.circle", title: localized("Annotated image saved"), subtitle: url.lastPathComponent, tint: .green))
+        NotchModel.shared.show(Activity(symbol: "pencil.tip.crop.circle", title: localized("Annotated image saved"), subtitle: url.lastPathComponent, tint: Status.positive))
     }
 }
 

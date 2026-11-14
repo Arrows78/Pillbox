@@ -10,7 +10,7 @@ extension SelfTest {
             cal.date(from: DateComponents(year: 2026, month: 11, day: day, hour: hour, minute: minute)) ?? Date()
         }
         func event(_ id: String, _ start: Date, _ end: Date, allDay: Bool = false) -> AgendaEvent {
-            AgendaEvent(id: id, title: id, start: start, end: end, allDay: allDay, calendar: "Work", color: .red, join: nil)
+            AgendaEvent(id: id, title: id, start: start, end: end, allDay: allDay, calendar: "Work", color: Status.alert, join: nil)
         }
         let now = at(11, 10)
         let week = AgendaGrouping.days([], count: 7, now: now, calendar: cal)

@@ -107,7 +107,7 @@ final class TimerService: ObservableObject {
         if finished == .rest { longBreakNext = false }
         NotchModel.shared.show(Activity(symbol: finished == .focus ? "checkmark.circle.fill" : "bell.fill",
                                         title: finished == .focus ? localized("Focus session done") : localized("%@ finished", localized(finished.rawValue)),
-                                        subtitle: label.isEmpty ? nil : label, tint: .green, duration: 5))
+                                        subtitle: label.isEmpty ? nil : label, tint: Status.positive, duration: 5))
         if chain && finished == .focus { mode = .rest; start() }
         else if chain && finished == .rest { mode = .focus; start() }
     }

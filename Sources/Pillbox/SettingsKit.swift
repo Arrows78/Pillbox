@@ -144,7 +144,7 @@ struct SettingsToggle: View {
             }
             if let needs, PermissionsCenter.shared.state(of: needs) != .granted {
                 Label(localized("Needs %@ permission", needs.title), systemImage: "exclamationmark.triangle.fill")
-                    .font(Design.label).foregroundStyle(.orange)
+                    .font(Design.label).foregroundStyle(Status.caution)
                     .padding(.horizontal, Design.Space.m).padding(.bottom, Design.Space.s)
             }
         }

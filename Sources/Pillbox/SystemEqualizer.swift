@@ -279,7 +279,7 @@ final class EqualizerService {
         } catch {
             // Usually the System Audio Recording permission is missing: say so, and leave the switch off.
             UserDefaults.standard.set(false, forKey: EqualizerKeys.key)
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("The equalizer could not start"), subtitle: localized("Allow System Audio Recording for Pillbox."), tint: .orange, duration: 5))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("The equalizer could not start"), subtitle: localized("Allow System Audio Recording for Pillbox."), tint: Status.caution, duration: 5))
         }
     }
 

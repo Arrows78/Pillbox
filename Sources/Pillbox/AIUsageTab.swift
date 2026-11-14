@@ -65,7 +65,7 @@ struct AIUsageTab: View {
                         Spacer()
                         Text(String(format: "%.0f%%", percent)).font(Design.text(.body, weight: .semibold, design: .rounded))
                     }.font(Design.label)
-                    ProgressBar(value: percent, total: 100).tint(.orange)   // read-only: the limit is not ours to change
+                    ProgressBar(value: percent, total: 100).tint(Status.caution)   // read-only: the limit is not ours to change
                     if let resets = provider.limitResetsAt { Text("Resets \(resets, style: .relative)").font(Design.micro).foregroundStyle(.secondary) }
                 }.padding(Design.Space.s).rowCard()
             }

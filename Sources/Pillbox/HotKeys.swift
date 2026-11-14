@@ -77,7 +77,7 @@ final class HotKey {
             ref = nil
             Self.unavailable.insert(id)
             let title = GlobalShortcut(rawValue: id).map { localized("%@ is already used by another app", $0.keycaps) } ?? localized("A shortcut is already used by another app")
-            NotchModel.shared.show(Activity(symbol: "keyboard.badge.ellipsis", title: title, tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "keyboard.badge.ellipsis", title: title, tint: Status.caution))
         }
     }
 

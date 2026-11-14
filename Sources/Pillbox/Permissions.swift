@@ -111,7 +111,7 @@ final class PermissionsCenter: ObservableObject {
     /// Global key monitors receive nothing without Input Monitoring, so the feature would look dead. Says so once per feature.
     func checkInputMonitoring(for feature: String) {
         guard !CGPreflightListenEventAccess(), warnedFeatures.insert(feature).inserted else { return }
-        NotchModel.shared.show(Activity(symbol: "keyboard.badge.ellipsis", title: localized("%@ needs Input Monitoring", localized(feature)), tint: .orange))
+        NotchModel.shared.show(Activity(symbol: "keyboard.badge.ellipsis", title: localized("%@ needs Input Monitoring", localized(feature)), tint: Status.caution))
     }
 
     func state(of k: PermissionKind) -> PermissionState {

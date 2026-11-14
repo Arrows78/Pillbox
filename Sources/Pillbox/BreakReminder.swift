@@ -29,7 +29,7 @@ final class BreakReminder {
         guard minutes > 0 else { logic = BreakLogic(); return }
         let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: CGEventType(rawValue: ~0)!)
         if logic.tick(idle: idle, now: Date(), every: Double(minutes) * 60) {
-            NotchModel.shared.show(Activity(symbol: "figure.walk", title: localized("Time for a break"),subtitle: localized("You have been working for %d min", minutes), tint: .green, duration: 8))
+            NotchModel.shared.show(Activity(symbol: "figure.walk", title: localized("Time for a break"),subtitle: localized("You have been working for %d min", minutes), tint: Status.positive, duration: 8))
         }
     }
 }

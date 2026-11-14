@@ -66,7 +66,7 @@ enum VideoSpeed {
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     if let failure {
-                        NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: failure.text, tint: .orange, duration: 4))
+                        NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: failure.text, tint: Status.caution, duration: 4))
                     } else {
                         NotchModel.shared.show(Activity(symbol: "speedometer", title: localized("Video speed %@", label), tint: .white, duration: 1.6))
                     }

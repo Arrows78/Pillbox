@@ -88,7 +88,7 @@ struct AskView: View {
                 }.controlSize(.small)
                 if m.busy { ProgressView().controlSize(.small) }
                 if !m.answer.isEmpty { ScrollView { Text(verbatim: m.answer).font(Design.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }.frame(height: Design.Size.s92) }
-                if let e = m.error { Text(verbatim: e).font(.caption).foregroundStyle(.orange) }
+                if let e = m.error { Text(verbatim: e).font(.caption).foregroundStyle(Status.caution) }
             } else {
                 Text("Add an Anthropic API key in Settings to ask questions. Only the recognised text is sent.").font(.caption).foregroundStyle(.secondary)
             }
@@ -107,7 +107,7 @@ enum AskAboutScreen {
             guard let r else { return }
             Task {
                 guard let img = try? await ScreenGrab.capture(r) else {
-                    NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not capture the screen"), tint: .orange)); return
+                    NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not capture the screen"), tint: Status.caution)); return
                 }
                 let text = await Task.detached { OCR.recognize(in: img) }.value ?? ""
                 show(text: text, near: r)

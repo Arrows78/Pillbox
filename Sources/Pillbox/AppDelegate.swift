@@ -236,7 +236,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         BluetoothConnect.connect(id) { ok in
             NotchModel.shared.show(Activity(symbol: ok ? "checkmark.circle" : "exclamationmark.triangle",
                                             title: ok ? localized("Connected to %@", name) : localized("Could not connect to %@", name),
-                                            tint: ok ? .green : .orange, duration: 2.5))
+                                            tint: ok ? Status.positive : Status.caution, duration: 2.5))
         }
     }
     @objc private func palette() { PaletteController.shared.toggle() }

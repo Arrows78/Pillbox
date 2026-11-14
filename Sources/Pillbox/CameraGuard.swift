@@ -16,7 +16,7 @@ enum CameraGuard {
     @MainActor static func cameraStarted() {
         let front = NSWorkspace.shared.frontmostApplication
         guard case .shown(let app) = island(mirrorOpen: CameraMirror.shared.isOpen, frontName: front?.localizedName, frontBundle: front?.bundleIdentifier, own: Bundle.main.bundleIdentifier) else { return }
-        NotchModel.shared.show(Activity(symbol: "video.fill", title: localized("Camera turned on"), subtitle: app.map { localized("Probably %@", $0) }, tint: .green,
+        NotchModel.shared.show(Activity(symbol: "video.fill", title: localized("Camera turned on"), subtitle: app.map { localized("Probably %@", $0) }, tint: Status.positive,
                                         image: app == nil ? nil : AppIconImage.bitmap(front?.icon), duration: 4))
     }
 }

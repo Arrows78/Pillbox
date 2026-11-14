@@ -71,9 +71,9 @@ enum DemoData {
         let cal = Calendar.current, day = cal.startOfDay(for: now)
         AgendaModel.shared.preview([
             AgendaEvent(id: "e0", title: "Team off-site", start: day, end: day.addingTimeInterval(86_400), allDay: true, calendar: "Work", color: .purple, join: nil),
-            AgendaEvent(id: "e1", title: "Design review", start: ago(20), end: later(25), allDay: false, calendar: "Work", color: .blue, join: nil),
-            AgendaEvent(id: "e2", title: "1:1 with Antoine", start: later(40), end: later(70), allDay: false, calendar: "Work", color: .green, join: URL(string: "https://meet.example.com/abc")),
-            AgendaEvent(id: "e3", title: "Dentist", start: later(26 * 60), end: later(27 * 60), allDay: false, calendar: "Personal", color: .orange, join: nil),
+            AgendaEvent(id: "e1", title: "Design review", start: ago(20), end: later(25), allDay: false, calendar: "Work", color: Status.info, join: nil),
+            AgendaEvent(id: "e2", title: "1:1 with Antoine", start: later(40), end: later(70), allDay: false, calendar: "Work", color: Status.positive, join: URL(string: "https://meet.example.com/abc")),
+            AgendaEvent(id: "e3", title: "Dentist", start: later(26 * 60), end: later(27 * 60), allDay: false, calendar: "Personal", color: Status.caution, join: nil),
         ])
 
         // Clipboard: text, a link, a secret, an image, with their apps.

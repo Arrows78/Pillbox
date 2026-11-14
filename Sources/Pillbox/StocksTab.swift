@@ -35,8 +35,8 @@ struct StocksTab: View {
             VStack(alignment: .leading, spacing: Design.Space.none) {
                 HStack(spacing: Design.Space.xs) {
                     Text(watch.symbol).font(Design.bodyStrong)
-                    if stocks.pinned == watch.symbol { Image(systemName: "pin.fill").font(Design.icon(.xs)).foregroundStyle(.orange) }
-                    if watch.above != nil { Image(systemName: "bell.fill").font(Design.icon(.xs)).foregroundStyle(.yellow) }
+                    if stocks.pinned == watch.symbol { Image(systemName: "pin.fill").font(Design.icon(.xs)).foregroundStyle(Status.caution) }
+                    if watch.above != nil { Image(systemName: "bell.fill").font(Design.icon(.xs)).foregroundStyle(Status.notice) }
                 }
                 Text(LocalizedStringKey(quote?.state ?? (stocks.failed.contains(watch.symbol) ? "Unavailable" : "…"))).font(Design.micro).foregroundStyle(.secondary)
             }.frame(width: Design.Size.s92, alignment: .leading)
@@ -44,7 +44,7 @@ struct StocksTab: View {
             if let quote {
                 VStack(alignment: .trailing, spacing: Design.Space.none) {
                     Text(String(format: "%.2f", quote.price)).font(Design.body.monospaced())
-                    Text(String(format: "%@%.2f%%", up ? "+" : "", quote.change * 100)).font(Design.caption.monospaced()).foregroundStyle(up ? .green : .red)
+                    Text(String(format: "%@%.2f%%", up ? "+" : "", quote.change * 100)).font(Design.caption.monospaced()).foregroundStyle(up ? Status.positive : Status.alert)
                 }.frame(width: Design.Size.s80, alignment: .trailing)
             }
         }

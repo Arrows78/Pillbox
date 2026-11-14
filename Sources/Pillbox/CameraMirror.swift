@@ -35,7 +35,7 @@ final class CameraMirror {
                 MainActor.assumeIsolated {
                     self.requesting = false
                     guard ok else {
-                        NotchModel.shared.show(Activity(symbol: "video.slash", title: localized("Camera access denied"), subtitle: localized("Allow it in System Settings"), tint: .orange)); return
+                        NotchModel.shared.show(Activity(symbol: "video.slash", title: localized("Camera access denied"), subtitle: localized("Allow it in System Settings"), tint: Status.caution)); return
                     }
                     self.present()
                 }
@@ -46,7 +46,7 @@ final class CameraMirror {
     private func present() {
         close()   // a session left from an earlier open must not keep running behind the new one
         guard let cam = AVCaptureDevice.default(for: .video), let input = try? AVCaptureDeviceInput(device: cam) else {
-            NotchModel.shared.show(Activity(symbol: "video.slash", title: localized("No camera found"), tint: .orange)); return
+            NotchModel.shared.show(Activity(symbol: "video.slash", title: localized("No camera found"), tint: Status.caution)); return
         }
         let s = AVCaptureSession(); s.sessionPreset = .medium
         if s.canAddInput(input) { s.addInput(input) }

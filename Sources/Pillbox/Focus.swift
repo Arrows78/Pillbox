@@ -83,7 +83,7 @@ final class FocusGuard {
         if let last = lastIsland[id], Date().timeIntervalSince(last) < 3 { return }
         lastIsland[id] = Date()
         NotchModel.shared.show(Activity(symbol: "hand.raised.fill", title: localized("Blocked while focusing"), subtitle: app.localizedName ?? BlockedAppsStore.name(id),
-                                        tint: .orange, image: AppIconImage.bitmap(app.icon), actionTitle: localized("Allow %d min", Int(Self.allowance / 60)), action: { [weak self] in
+                                        tint: Status.caution, image: AppIconImage.bitmap(app.icon), actionTitle: localized("Allow %d min", Int(Self.allowance / 60)), action: { [weak self] in
             self?.allowedUntil[id] = Date().addingTimeInterval(Self.allowance)
             app.unhide(); app.activate()
         }, duration: 4))

@@ -170,6 +170,10 @@ enum Status {
     static let caution = Color.orange
     static let positive = Color.green
     static let info = Color.blue
+    /// A mark that draws the eye without alarming: a set alert, a highlight.
+    static let notice = Color.yellow
+    /// A neutral, cool accent: a counter, a distance, a desktop.
+    static let cool = Color.cyan
 }
 
 /// Identity colours: each Settings pane and the teleprompter keep one, written once here.
@@ -184,6 +188,7 @@ enum Identity {
     static let teal = Color(red: 0.173, green: 0.694, blue: 0.737)
     static let crimson = Color(red: 0.898, green: 0.282, blue: 0.302)
     static let lilac = Color(red: 0.78, green: 0.45, blue: 1)
+    static let mint = Color.mint
 }
 
 /// Motion of the island: one curve per kind of change, so a hover, a panel and a spring move alike everywhere.

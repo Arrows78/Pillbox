@@ -29,7 +29,7 @@ struct HomeTab: View {
                     Label("\(temperature)° \(weather.summary)\(weather.city.isEmpty ? "" : " · " + weather.city)", systemImage: weather.symbol)
                         .font(Design.label).symbolRenderingMode(.multicolor).foregroundStyle(.secondary).lineLimit(1)
                 } else if weather.denied {
-                    Label("Weather needs Location access", systemImage: "location.slash").font(Design.label).foregroundStyle(.orange).lineLimit(1)
+                    Label("Weather needs Location access", systemImage: "location.slash").font(Design.label).foregroundStyle(Status.caution).lineLimit(1)
                 }
                 HourlyStrip()
                 Spacer(minLength: 4)
@@ -209,7 +209,7 @@ struct HomeUpNext: View {
                     }
                     Spacer(minLength: 4)
                     if let url = e.join {
-                        Button { NSWorkspace.shared.open(url) } label: { Label("Join", systemImage: "video.fill") }.buttonStyle(PillButtonStyle(tint: .green))
+                        Button { NSWorkspace.shared.open(url) } label: { Label("Join", systemImage: "video.fill") }.buttonStyle(PillButtonStyle(tint: Status.positive))
                     }
                 }
             }

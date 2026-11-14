@@ -49,12 +49,12 @@ final class HyperKey {
     private func enable() {
         guard tap == nil else { return }
         guard AXIsProcessTrusted() else {
-            NotchModel.shared.show(Activity(symbol: "keyboard.badge.ellipsis", title: localized("Accessibility needed"), subtitle: localized("Allow Pillbox, then turn Hyper on again"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "keyboard.badge.ellipsis", title: localized("Accessibility needed"), subtitle: localized("Allow Pillbox, then turn Hyper on again"), tint: Status.caution))
             UserDefaults.standard.set(false, forKey: "hyperKey"); return
         }
         let mask: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue)
         guard let t = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap, eventsOfInterest: mask, callback: hyperTap, userInfo: nil) else {
-            NotchModel.shared.show(Activity(symbol: "keyboard.badge.ellipsis", title: localized("Could not turn Hyper on"), subtitle: localized("Allow Pillbox in Privacy & Security › Accessibility"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "keyboard.badge.ellipsis", title: localized("Could not turn Hyper on"), subtitle: localized("Allow Pillbox in Privacy & Security › Accessibility"), tint: Status.caution))
             UserDefaults.standard.set(false, forKey: "hyperKey")
             return
         }

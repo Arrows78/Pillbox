@@ -39,7 +39,7 @@ final class EyeBreaks {
         var onScreen = false
         func show() {
             let a = Activity(symbol: "eye", title: localized("Rest your eyes"), subtitle: localized("Look far away for %d s · break %d today", left, today),
-                             tint: .mint, progress: Double(left) / Double(Self.rest), duration: Double(left) + 1)
+                             tint: Identity.mint, progress: Double(left) / Double(Self.rest), duration: Double(left) + 1)
             shown = a.id
             NotchModel.shared.show(a)
         }
@@ -104,7 +104,7 @@ final class AmbientNoise: ObservableObject {
         if engine?.isRunning != true {
             // Without an output device the engine does not start: say so rather than show "playing" in silence.
             do { try engine?.start() } catch {
-                NotchModel.shared.show(Activity(symbol: "speaker.slash.fill", title: localized("Could not play the sound"), subtitle: localized("No audio output is available"), tint: .orange, duration: 4))
+                NotchModel.shared.show(Activity(symbol: "speaker.slash.fill", title: localized("Could not play the sound"), subtitle: localized("No audio output is available"), tint: Status.caution, duration: 4))
                 return
             }
         }

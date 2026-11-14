@@ -221,7 +221,7 @@ struct ApprovalView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Design.Space.s) {
             HStack(spacing: Design.Space.s) {
-                Image(systemName: "hand.raised.fill").foregroundStyle(.orange)
+                Image(systemName: "hand.raised.fill").foregroundStyle(Status.caution)
                 Text(verbatim: approval.title).font(Design.titleStrong)
                 Spacer()
             }
@@ -231,8 +231,8 @@ struct ApprovalView: View {
             HStack {
                 Button("Ask in terminal") { model.resolveApproval("ask") }
                 Spacer()
-                Button("Deny") { model.resolveApproval("deny") }.tint(.red)
-                Button("Allow") { model.resolveApproval("allow") }.buttonStyle(.borderedProminent).tint(.green)
+                Button("Deny") { model.resolveApproval("deny") }.tint(Status.alert)
+                Button("Allow") { model.resolveApproval("allow") }.buttonStyle(.borderedProminent).tint(Status.positive)
                     .keyboardShortcut(.return, modifiers: [])
             }.controlSize(.small)
         }

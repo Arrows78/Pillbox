@@ -27,7 +27,7 @@ final class CaffeineService: ObservableObject {
             }
         }
         NotchModel.shared.show(Activity(symbol: "cup.and.saucer.fill", title: localized("Keep awake on"),
-                                        subtitle: minutes.map { localized("for %d min", $0) } ?? localized("until turned off"), tint: .orange))
+                                        subtitle: minutes.map { localized("for %d min", $0) } ?? localized("until turned off"), tint: Status.caution))
     }
 
     func stop(silently: Bool = false) {

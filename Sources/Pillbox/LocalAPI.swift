@@ -63,7 +63,7 @@ final class DevAPI {
         guard listener === l else { return }
         Log.api.error("The local API listener failed; the port is probably in use")
         listener = nil; l.cancel()
-        NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Local API could not start"), subtitle: localized("Port %d is in use or blocked", Int(Self.defaultPort)), tint: .orange, duration: 6))
+        NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Local API could not start"), subtitle: localized("Port %d is in use or blocked", Int(Self.defaultPort)), tint: Status.caution, duration: 6))
     }
 
     private func stop() { listener?.cancel(); listener = nil }
@@ -150,7 +150,7 @@ final class DevAPI {
             guard let text = try? String(contentsOfFile: path, encoding: .utf8) else { return reply(c, 400, "unreadable") }
             let n = AgentTurn.tokens(in: text)
             DispatchQueue.main.async { MainActor.assumeIsolated {
-                NotchModel.shared.show(Activity(symbol: "sparkles", title: localized("Agent turn finished"),subtitle: localized("%@ tokens", AIUsageService.short(n)), tint: .orange, duration: 5))
+                NotchModel.shared.show(Activity(symbol: "sparkles", title: localized("Agent turn finished"),subtitle: localized("%@ tokens", AIUsageService.short(n)), tint: Status.caution, duration: 5))
                 reply(c, 200, "\(n)")
             } }
         }

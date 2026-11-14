@@ -19,9 +19,9 @@ enum FocusExport {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try csv(sessions).write(to: url, atomically: true, encoding: .utf8)
-            NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Focus sessions exported"), tint: .green))
+            NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Focus sessions exported"), tint: Status.positive))
         } catch {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not export the focus sessions"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not export the focus sessions"), tint: Status.caution))
         }
     }
 }

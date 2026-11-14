@@ -243,14 +243,14 @@ struct PRStateChips: View {
     var body: some View {
         HStack(spacing: Design.Space.xs) {
             switch checks {
-            case .passing: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-            case .failing: Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
-            case .pending: Image(systemName: "clock.fill").foregroundStyle(.orange)
+            case .passing: Image(systemName: "checkmark.circle.fill").foregroundStyle(Status.positive)
+            case .failing: Image(systemName: "xmark.circle.fill").foregroundStyle(Status.alert)
+            case .pending: Image(systemName: "clock.fill").foregroundStyle(Status.caution)
             case .none: EmptyView()
             }
             switch review {
-            case .approved: Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
-            case .changes: Image(systemName: "exclamationmark.bubble.fill").foregroundStyle(.red)
+            case .approved: Image(systemName: "checkmark.seal.fill").foregroundStyle(Status.positive)
+            case .changes: Image(systemName: "exclamationmark.bubble.fill").foregroundStyle(Status.alert)
             case .required: Image(systemName: "eye.fill").foregroundStyle(.secondary)
             case .none: EmptyView()
             }

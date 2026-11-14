@@ -100,9 +100,9 @@ enum DataBackupActions {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try DataBackup.export(to: url)
-            NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Your data is backed up."), tint: .green))
+            NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Your data is backed up."), tint: Status.positive))
         } catch {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not back up your data"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not back up your data"), tint: Status.caution))
         }
     }
 
@@ -129,9 +129,9 @@ enum DataBackupActions {
         guard alert.runModal() == .alertFirstButtonReturn else { try? FileManager.default.removeItem(at: parent); return }
         do {
             try DataBackup.restore(from: folder)
-            NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Data restored. Restart Pillbox to use it."), tint: .green, duration: 5))
+            NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Data restored. Restart Pillbox to use it."), tint: Status.positive, duration: 5))
         } catch {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not restore the data"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not restore the data"), tint: Status.caution))
         }
         try? FileManager.default.removeItem(at: parent)
     }

@@ -27,7 +27,7 @@ final class PointerHider {
         if seconds > 0, timer == nil {
             guard Self.allowInBackground() else {
                 // The private symbols are missing on this macOS: say so once instead of doing nothing.
-                if !warned { warned = true; NotchModel.shared.show(Activity(symbol: "cursorarrow.slash", title: localized("Hiding the pointer is not supported on this Mac"), tint: .orange)) }
+                if !warned { warned = true; NotchModel.shared.show(Activity(symbol: "cursorarrow.slash", title: localized("Hiding the pointer is not supported on this Mac"), tint: Status.caution)) }
                 return
             }
             timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in MainActor.assumeIsolated { PointerHider.shared.tick() } }

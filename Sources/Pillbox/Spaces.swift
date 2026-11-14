@@ -70,7 +70,7 @@ final class SpaceWatcher {
         guard Preferences.spaceIsland.value, info.active != last, let k = SpaceInfo.kind(displays: info.displays, active: info.active) else { return }
         let m = NotchModel.shared
         if m.activity?.symbol == Self.symbol { m.dismissActivity() }   // quick switches replace the label instead of queueing
-        m.show(Activity(symbol: Self.symbol, title: SpaceInfo.label(k, frontApp: NSWorkspace.shared.frontmostApplication?.localizedName), tint: .cyan, duration: 1.3))
+        m.show(Activity(symbol: Self.symbol, title: SpaceInfo.label(k, frontApp: NSWorkspace.shared.frontmostApplication?.localizedName), tint: Status.cool, duration: 1.3))
     }
 }
 

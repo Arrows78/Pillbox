@@ -61,7 +61,7 @@ struct SMSReplyField: View {
         HStack(spacing: Design.Space.xs) {
             TextField(localized("Reply"), text: $text)
                 .textFieldStyle(.plain).font(Design.label).onSubmit(send)
-            if let status { Text(verbatim: status).font(Design.micro).foregroundStyle(.orange).lineLimit(1) }
+            if let status { Text(verbatim: status).font(Design.micro).foregroundStyle(Status.caution).lineLimit(1) }
             Button(action: send) { Image(systemName: "paperplane.fill").font(Design.caption) }
                 .buttonStyle(.plain).disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
                 .accessibilityLabel(Text("Send reply"))

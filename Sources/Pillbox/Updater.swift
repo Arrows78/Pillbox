@@ -86,7 +86,7 @@ final class Updater {
 
     private func offer(_ r: Release?) {
         guard let r, UpdateCheck.isNewer(r.version, than: Diagnostics.version) else { return }
-        NotchModel.shared.show(Activity(symbol: "arrow.down.app.fill", title: localized("Pillbox %@ is available", r.version), subtitle: localized("You are using version %@.", Diagnostics.version), tint: .blue,
+        NotchModel.shared.show(Activity(symbol: "arrow.down.app.fill", title: localized("Pillbox %@ is available", r.version), subtitle: localized("You are using version %@.", Diagnostics.version), tint: Status.info,
                                         actionTitle: localized("Update"), action: { [weak self] in self?.install(r) }, duration: 10))
     }
 
@@ -101,7 +101,7 @@ final class Updater {
         guard !busy else { return }
         guard let zip = r.zip, let target = Self.installTarget else { if let p = r.page { NSWorkspace.shared.open(p) }; return }
         busy = true
-        NotchModel.shared.show(Activity(symbol: "arrow.down.circle", title: localized("Downloading Pillbox %@…", r.version), tint: .blue, duration: 60))
+        NotchModel.shared.show(Activity(symbol: "arrow.down.circle", title: localized("Downloading Pillbox %@…", r.version), tint: Status.info, duration: 60))
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("pillbox-update-\(UUID().uuidString)", isDirectory: true)
         DispatchQueue.global(qos: .userInitiated).async {
             let result = Self.download(zip: zip, sha: r.sha, version: r.version, into: dir)
@@ -112,15 +112,15 @@ final class Updater {
                     case .failure(let why):
                         Log.update.error("Update to \(r.version, privacy: .public) failed: \(why.localizedDescription, privacy: .public)")
                         try? FileManager.default.removeItem(at: dir)
-                        NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not update"), subtitle: why.localizedDescription, tint: .orange,
+                        NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not update"), subtitle: why.localizedDescription, tint: Status.caution,
                                                         actionTitle: r.page == nil ? nil : localized("Release page"), action: { if let p = r.page { NSWorkspace.shared.open(p) } }, duration: 8))
                     case .success(let app):
                         // Only claim the install once the swap has started; otherwise say so and keep the installed app.
                         if Self.swap(new: app, into: target) {
-                            NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Installing the update…"), tint: .green, duration: 5))
+                            NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Installing the update…"), tint: Status.positive, duration: 5))
                         } else {
                             try? FileManager.default.removeItem(at: dir)
-                            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not update"), subtitle: UpdateError.install.localizedDescription, tint: .orange, duration: 8))
+                            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not update"), subtitle: UpdateError.install.localizedDescription, tint: Status.caution, duration: 8))
                         }
                     }
                 }
@@ -197,17 +197,17 @@ final class BrewUpdates {
 
     /// From the palette too: `quiet` only speaks when something is outdated.
     func check(quiet: Bool) {
-        guard let brew = Self.brew else { if !quiet { NotchModel.shared.show(Activity(symbol: "shippingbox", title: localized("Homebrew is not installed"), tint: .orange)) }; return }
+        guard let brew = Self.brew else { if !quiet { NotchModel.shared.show(Activity(symbol: "shippingbox", title: localized("Homebrew is not installed"), tint: Status.caution)) }; return }
         DispatchQueue.global(qos: .utility).async {
             let r = ActionRunner.runShell("\"\(brew)\" outdated --quiet", timeout: 120)
             let names = r.status == 0 ? Self.parse(r.output) : []
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     if names.isEmpty {
-                        if !quiet { NotchModel.shared.show(Activity(symbol: "shippingbox", title: r.status == 0 ? localized("Homebrew is up to date") : localized("Could not run brew outdated"), tint: r.status == 0 ? .green : .orange)) }
+                        if !quiet { NotchModel.shared.show(Activity(symbol: "shippingbox", title: r.status == 0 ? localized("Homebrew is up to date") : localized("Could not run brew outdated"), tint: r.status == 0 ? Status.positive : Status.caution)) }
                         return
                     }
-                    NotchModel.shared.show(Activity(symbol: "shippingbox.fill", title: localized("%d Homebrew update(s)", names.count), subtitle: names.prefix(4).joined(separator: ", "), tint: .yellow,
+                    NotchModel.shared.show(Activity(symbol: "shippingbox.fill", title: localized("%d Homebrew update(s)", names.count), subtitle: names.prefix(4).joined(separator: ", "), tint: Status.notice,
                                                     actionTitle: localized("Upgrade"), action: { Self.upgradeInTerminal(brew) }, duration: 8))
                 }
             }

@@ -131,7 +131,7 @@ final class ICSFeeds: ObservableObject {
         for f in feeds {
             for e in fetched[f.id] ?? [] where e.end > start && e.start < end {
                 out.append(AgendaEvent(id: "ics-\(f.id)-\(e.uid)-\(e.start.timeIntervalSince1970)", title: e.title, start: e.start, end: e.end, allDay: e.allDay,
-                                       calendar: f.name, color: .teal, join: MeetingLink.find(in: [e.url, e.location, e.notes])))
+                                       calendar: f.name, color: Identity.teal, join: MeetingLink.find(in: [e.url, e.location, e.notes])))
             }
         }
         events = out
@@ -191,7 +191,7 @@ struct CalendarsSettings: View {
                     Button("Add") { invalid = !feeds.add(name: name, url: link); if !invalid { name = ""; link = "" } }.disabled(link.isEmpty)
                 }.controlSize(.small)
                 Text(invalid ? "Check the link: it must start with https:// or webcal://" : "The private address of a Google, Notion, Luma or Outlook calendar. Read every 30 minutes; recurring events show only when the feed expands them.")
-                    .font(Design.label).foregroundStyle(invalid ? .orange : SettingsStyle.dim).fixedSize(horizontal: false, vertical: true)
+                    .font(Design.label).foregroundStyle(invalid ? Status.caution : SettingsStyle.dim).fixedSize(horizontal: false, vertical: true)
             }.padding(Design.Space.m)
         }
     }

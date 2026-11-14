@@ -61,7 +61,7 @@ struct ShortcutsGrid: View {
                 ForEach(LauncherFilter.filter(svc.names, query: query) { $0 }, id: \.self) { n in
                     Button { svc.run(n) } label: {
                         VStack(spacing: Design.Space.hairline) {
-                            Image(systemName: svc.running == n ? "hourglass" : "bolt.fill").font(Design.icon(.large)).foregroundStyle(.orange).frame(width: Design.Size.s48, height: Design.Size.s48)
+                            Image(systemName: svc.running == n ? "hourglass" : "bolt.fill").font(Design.icon(.large)).foregroundStyle(Status.caution).frame(width: Design.Size.s48, height: Design.Size.s48)
                             Text(verbatim: n).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.middle).padding(.horizontal, Design.Space.xs)
                         }
                         .frame(maxWidth: .infinity).frame(height: tileHeight)
@@ -84,7 +84,7 @@ struct LauncherActionsGrid: View {
                 ForEach(LauncherFilter.filter(store.actions, query: query) { $0.name }) { a in
                     Button { store.run(a) } label: {
                         HStack(spacing: Design.Space.xs) {
-                            Image(systemName: a.kind == .shell ? "terminal" : a.kind == .web ? "macwindow" : "link").foregroundStyle(.orange)
+                            Image(systemName: a.kind == .shell ? "terminal" : a.kind == .web ? "macwindow" : "link").foregroundStyle(Status.caution)
                             Text(verbatim: a.name).lineLimit(1)
                         }.font(Design.label).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                         .rowCard()

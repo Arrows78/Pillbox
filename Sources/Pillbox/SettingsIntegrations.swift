@@ -17,7 +17,7 @@ struct SettingsIntegrationsPane: View {
     private func saveKey() {
         guard !apiKey.isEmpty else { return }
         guard Keychain.set(apiKey, AskModel.keyService) else {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not save the key in the Keychain"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not save the key in the Keychain"), tint: Status.caution))
             return
         }
         keySaved = true; apiKey = ""

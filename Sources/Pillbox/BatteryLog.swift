@@ -145,7 +145,7 @@ final class BatteryLog: ObservableObject {
               let rate = BatteryMath.drainPer10Min(recent, now: now), rate >= Double(threshold) else { return }
         lastWarning = now
         NotchModel.shared.show(Activity(symbol: "battery.25", title: localized("Battery draining fast"),
-                                        subtitle: localized("%d%% · −%d%%/10 min", level, Int(rate.rounded())), tint: .orange, duration: 5))
+                                        subtitle: localized("%d%% · −%d%%/10 min", level, Int(rate.rounded())), tint: Status.caution, duration: 5))
     }
 }
 
@@ -174,12 +174,12 @@ struct BatteryChartCard: View {
                 let day = samples.filter { now.timeIntervalSince($0.t) <= 86_400 }
                 Chart {
                     ForEach(day, id: \.t) { s in
-                        AreaMark(x: .value("Time", s.t), y: .value("Level", s.level)).foregroundStyle(.yellow.opacity(Level.wash)).interpolationMethod(.monotone)
-                        LineMark(x: .value("Time", s.t), y: .value("Level", s.level)).foregroundStyle(.yellow).lineStyle(StrokeStyle(lineWidth: 1.5)).interpolationMethod(.monotone)
+                        AreaMark(x: .value("Time", s.t), y: .value("Level", s.level)).foregroundStyle(Status.notice.opacity(Level.wash)).interpolationMethod(.monotone)
+                        LineMark(x: .value("Time", s.t), y: .value("Level", s.level)).foregroundStyle(Status.notice).lineStyle(StrokeStyle(lineWidth: 1.5)).interpolationMethod(.monotone)
                     }
                     ForEach(day.filter(\.charging), id: \.t) { s in
                         RectangleMark(xStart: .value("Time", s.t), xEnd: .value("Time", s.t.addingTimeInterval(BatteryMath.interval)), yStart: .value("Level", 0), yEnd: .value("Level", 6))
-                            .foregroundStyle(.green.opacity(Level.opaque))
+                            .foregroundStyle(Status.positive.opacity(Level.opaque))
                     }
                 }
                 .chartXScale(domain: now.addingTimeInterval(-86_400)...now)

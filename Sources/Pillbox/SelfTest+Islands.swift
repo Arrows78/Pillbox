@@ -13,7 +13,7 @@ extension SelfTest {
         clear(); defer { clear() }
 
         let untouched = NotchModel()
-        untouched.show(Activity(symbol: "capslock", title: "Caps Lock on", tint: .yellow, duration: 1.5, priority: .low, kind: .capsLock))
+        untouched.show(Activity(symbol: "capslock", title: "Caps Lock on", tint: Status.notice, duration: 1.5, priority: .low, kind: .capsLock))
         check("island table: a kind the table never wrote keeps its own duration", untouched.activity?.title == "Caps Lock on" && untouched.activity?.duration == 1.5)
         check("island table: and its own priority", IslandKind.capsLock.applied(to: Activity(symbol: "x", title: "y", priority: .low, kind: .capsLock))?.priority == .low)
 

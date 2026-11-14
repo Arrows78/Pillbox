@@ -19,7 +19,7 @@ final class CopyStackStore: ObservableObject {
     func noteCopy(_ text: String) {
         guard enabled else { return }
         stack.push(text)
-        NotchModel.shared.show(Activity(symbol: "square.stack.fill", title: localized("Stack: %d", stack.items.count), subtitle: String(text.prefix(40)), tint: .blue, duration: 1.2))
+        NotchModel.shared.show(Activity(symbol: "square.stack.fill", title: localized("Stack: %d", stack.items.count), subtitle: String(text.prefix(40)), tint: Status.info, duration: 1.2))
     }
 
     /// Pastes the oldest copy and removes it from the stack.

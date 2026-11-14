@@ -314,7 +314,7 @@ final class MusicService: ObservableObject {
         favorited.toggle()
         command("set favorited of current track to \(favorited)")
         NotchModel.shared.show(Activity(symbol: favorited ? "heart.fill" : "heart.slash", title: localized(favorited ? "Added to favorites" : "Removed from favorites"),
-                                        tint: .pink, duration: 1.5))
+                                        tint: Tab.music.tint, duration: 1.5))
     }
 
     func seek(to t: Double) { position = t; command("set player position to \(t)") }

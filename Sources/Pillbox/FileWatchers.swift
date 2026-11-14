@@ -61,7 +61,7 @@ final class DownloadsWatcher: FolderAlertWatcher {
 
     override func found(_ url: URL) {
         guard Defaults.bool("downloadAlerts", default: true) else { return }
-        NotchModel.shared.show(Activity(symbol: "arrow.down.circle.fill", title: localized("Download finished"), subtitle: url.lastPathComponent, tint: .blue,
+        NotchModel.shared.show(Activity(symbol: "arrow.down.circle.fill", title: localized("Download finished"), subtitle: url.lastPathComponent, tint: Status.info,
                                         actionTitle: localized("Reveal"), action: { NSWorkspace.shared.activateFileViewerSelecting([url]) }, duration: 5, kind: .download))
     }
 }
@@ -93,7 +93,7 @@ final class ScreenshotWatcher: FolderAlertWatcher {
     func handle(_ url: URL) {
         guard Defaults.bool("screenshotShelf", default: true), Self.isScreenshot(url) else { return }
         ShelfService.shared.add([url])
-        NotchModel.shared.show(Activity(symbol: "camera.viewfinder", title: localized("Screenshot ready"), subtitle: localized("On the shelf, drag it anywhere"), tint: .green,
+        NotchModel.shared.show(Activity(symbol: "camera.viewfinder", title: localized("Screenshot ready"), subtitle: localized("On the shelf, drag it anywhere"), tint: Status.positive,
                                         actionTitle: localized("Copy"), action: {
             if let img = NSImage(contentsOf: url) { NSPasteboard.general.clearContents(); NSPasteboard.general.writeObjects([img]) }
         }, duration: 5, kind: .screenshot))
@@ -125,9 +125,9 @@ final class DriveWatcher {
                                         actionTitle: localized("Eject"), action: {
             do {
                 try NSWorkspace.shared.unmountAndEjectDevice(at: url)
-                NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Safe to disconnect"), subtitle: url.lastPathComponent, tint: .green))
+                NotchModel.shared.show(Activity(symbol: "checkmark.circle.fill", title: localized("Safe to disconnect"), subtitle: url.lastPathComponent, tint: Status.positive))
             } catch {
-                NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not eject"), subtitle: url.lastPathComponent, tint: .orange))
+                NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle.fill", title: localized("Could not eject"), subtitle: url.lastPathComponent, tint: Status.caution))
             }
         }, duration: 8, kind: .drive))
     }

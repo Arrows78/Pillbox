@@ -59,11 +59,11 @@ final class AudioControl: ObservableObject {
             ok = writeValue(dev, vol, Float32(target ? 0 : max(savedMicVolume, 0.1)))
         }
         guard ok else {
-            NotchModel.shared.show(Activity(symbol: "mic.slash", title: localized("This microphone can't be muted"), tint: .orange)); return
+            NotchModel.shared.show(Activity(symbol: "mic.slash", title: localized("This microphone can't be muted"), tint: Status.caution)); return
         }
         micMuted = target
         NotchModel.shared.show(Activity(symbol: target ? "mic.slash.fill" : "mic.fill", title: target ? localized("Microphone muted") : localized("Microphone on"),
-                                        tint: target ? .red : .green, duration: 1.8))
+                                        tint: target ? Status.alert : Status.positive, duration: 1.8))
     }
 
     /// The mute state of the current input device, read from the device (it can change outside Pillbox).
@@ -163,6 +163,6 @@ extension AudioControl {
     func selectOutput(_ d: OutputDevice) {
         let ok = writeValue(AudioObjectID(kAudioObjectSystemObject), audioAddress(kAudioHardwarePropertyDefaultOutputDevice), d.id)
         NotchModel.shared.show(Activity(symbol: ok ? "hifispeaker.fill" : "exclamationmark.triangle", title: ok ? d.name : localized("Could not switch the output"),
-                                        tint: ok ? .white : .orange, duration: 2))
+                                        tint: ok ? .white : Status.caution, duration: 2))
     }
 }

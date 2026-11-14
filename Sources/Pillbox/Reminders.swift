@@ -128,6 +128,6 @@ final class RemindersService: ObservableObject {
     }
 
     private func fail(_ title: String) {
-        NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: title, tint: .orange))
+        NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: title, tint: Status.caution))
     }
 }

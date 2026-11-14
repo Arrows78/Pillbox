@@ -41,14 +41,14 @@ final class LauncherStore: ObservableObject {
 enum AppLauncher {
     static func open(_ url: URL?, named name: String) {
         guard let url else {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not open the app"), subtitle: name, tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not open the app"), subtitle: name, tint: Status.caution))
             return
         }
         NSWorkspace.shared.openApplication(at: url, configuration: .init()) { _, error in
             guard error != nil else { return }
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
-                    NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not open the app"), subtitle: name, tint: .orange))
+                    NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Could not open the app"), subtitle: name, tint: Status.caution))
                 }
             }
         }

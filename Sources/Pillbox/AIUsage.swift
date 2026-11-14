@@ -404,7 +404,7 @@ extension AIUsageService {
             guard let pct = p.limitPercent, let reset = p.limitResetsAt else { continue }
             if alertState.shouldAlert(percent: pct, threshold: Double(threshold), windowKey: "\(p.name)|\(Int(reset.timeIntervalSince1970))") {
                 NotchModel.shared.show(Activity(symbol: "gauge.with.dots.needle.67percent", title: localized("%@ limit at %d%%", p.name, Int(pct)),
-                                                subtitle: localized("Resets %@", reset.formatted(date: .omitted, time: .shortened)), tint: .orange, duration: 8))
+                                                subtitle: localized("Resets %@", reset.formatted(date: .omitted, time: .shortened)), tint: Status.caution, duration: 8))
             }
         }
     }

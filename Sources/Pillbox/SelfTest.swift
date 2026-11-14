@@ -96,9 +96,9 @@ enum ViewRenderer {
         save("tab-music-mixer", island(ExpandedView(), NotchModel.expandedSize), size: NotchModel.expandedSize)
         mixer.showing = false; mixer.apps = []; mixer.preview = false
         model.expanded = false
-        let acts = [Activity(symbol: "hammer.fill", title: "Build done", subtitle: "main passed in 42s", tint: .green),
+        let acts = [Activity(symbol: "hammer.fill", title: "Build done", subtitle: "main passed in 42s", tint: Status.positive),
                     Activity(symbol: "speaker.wave.2.fill", title: "Volume", progress: 0.6),
-                    Activity(symbol: "arrow.down.circle.fill", title: "Download finished", subtitle: "report.pdf", tint: .blue, actionTitle: "Reveal")]
+                    Activity(symbol: "arrow.down.circle.fill", title: "Download finished", subtitle: "report.pdf", tint: Status.info, actionTitle: "Reveal")]
         for (i, a) in acts.enumerated() {
             let size = CGSize(width: 330, height: 66)
             save("activity-\(i)", island(ActivityView(activity: a), size), size: size)
@@ -108,7 +108,7 @@ enum ViewRenderer {
         model.tab = .shelf; model.expanded = true
         save("recording-panel", island(ExpandedView(), NotchModel.expandedSize), size: NotchModel.expandedSize)
         model.expanded = false; ScreenRecorder.shared.since = nil
-        let qr = Activity(symbol: "qrcode", title: "QR code link", subtitle: "https://example.com/a%20b?q=1", tint: .green, actionTitle: "Open link")
+        let qr = Activity(symbol: "qrcode", title: "QR code link", subtitle: "https://example.com/a%20b?q=1", tint: Status.positive, actionTitle: "Open link")
         save("activity-qr", island(ActivityView(activity: qr), CGSize(width: 330, height: 66)), size: CGSize(width: 330, height: 66))
         let hist = (0..<288).map { i in BatterySample(t: Date().addingTimeInterval(Double(i - 287) * 300), level: 20 + abs(i % 120 - 60), charging: i % 120 > 100) }
         let gaugeArea = CGSize(width: 280, height: 76)   // the gauge row it replaces on Home
@@ -122,9 +122,9 @@ enum ViewRenderer {
         save("widgets", DesktopWidgetView(), size: CGSize(width: 330, height: 190))
         let appr = Approval(tool: "Bash", detail: "rm -rf ./build && swift build", respond: { _ in })
         save("approval", island(ApprovalView(approval: appr), CGSize(width: 520, height: 124)), size: CGSize(width: 520, height: 124))
-        let aw = [Activity(symbol: SpaceWatcher.symbol, title: localized("Desktop %d", 3), tint: .cyan),
-                  Activity(symbol: "hand.raised.fill", title: localized("Blocked while focusing"), subtitle: "Discord", tint: .orange, image: BlockedAppsStore.bitmap(NSWorkspace.shared.icon(forFile: "/System/Applications/Messages.app")), actionTitle: localized("Allow 5 min")),
-                  Activity(symbol: "video.fill", title: localized("Camera turned on"), subtitle: localized("Probably %@", "Microsoft Teams (work or school)"), tint: .green)]
+        let aw = [Activity(symbol: SpaceWatcher.symbol, title: localized("Desktop %d", 3), tint: Status.cool),
+                  Activity(symbol: "hand.raised.fill", title: localized("Blocked while focusing"), subtitle: "Discord", tint: Status.caution, image: BlockedAppsStore.bitmap(NSWorkspace.shared.icon(forFile: "/System/Applications/Messages.app")), actionTitle: localized("Allow 5 min")),
+                  Activity(symbol: "video.fill", title: localized("Camera turned on"), subtitle: localized("Probably %@", "Microsoft Teams (work or school)"), tint: Status.positive)]
         for (i, a) in aw.enumerated() { save("awareness-\(i)", island(ActivityView(activity: a), CGSize(width: 330, height: 66)), size: CGSize(width: 330, height: 66)) }
         let dic = DictationService.shared
         dic.text = DictationText(); dic.forceActive(true)
@@ -139,9 +139,9 @@ enum ViewRenderer {
             demo.add(keys: n, clicks: n / 6, metres: Double(n) / 20, on: Calendar.current.date(byAdding: .day, value: i - 6, to: Date())!)
         }
         ActivityCounter.shared.preview(demo)
-        for (i, a) in [Activity(symbol: "chart.bar.fill", title: localized("%@ keys · %@ clicks", 12_345.formatted(), 2_345.formatted()), subtitle: localized("%@ of mouse travel", ActivityCounter.distance(1234)), tint: .cyan),
-                       Activity(symbol: "chart.bar.fill", title: "Activity counter is off", tint: .orange, actionTitle: "Turn on"),
-                       Activity(symbol: "mic.slash.fill", title: "Microphone needed", subtitle: "Also allow speech recognition", tint: .orange, actionTitle: "Settings")].enumerated() {
+        for (i, a) in [Activity(symbol: "chart.bar.fill", title: localized("%@ keys · %@ clicks", 12_345.formatted(), 2_345.formatted()), subtitle: localized("%@ of mouse travel", ActivityCounter.distance(1234)), tint: Status.cool),
+                       Activity(symbol: "chart.bar.fill", title: "Activity counter is off", tint: Status.caution, actionTitle: "Turn on"),
+                       Activity(symbol: "mic.slash.fill", title: "Microphone needed", subtitle: "Also allow speech recognition", tint: Status.caution, actionTitle: "Settings")].enumerated() {
             let size = CGSize(width: 330, height: 66)
             save("activity-today-\(i)", island(ActivityView(activity: a), size), size: size)
         }

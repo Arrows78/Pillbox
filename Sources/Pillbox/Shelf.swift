@@ -56,11 +56,11 @@ final class ShelfService: ObservableObject {
     func airDrop(_ list: [ShelfItem]) {
         let urls = list.map(\.url)
         guard !urls.isEmpty else {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Select items first"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Select items first"), tint: Status.caution))
             return
         }
         guard let svc = NSSharingService(named: .sendViaAirDrop), svc.canPerform(withItems: urls) else {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("AirDrop unavailable"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("AirDrop unavailable"), tint: Status.caution))
             return
         }
         svc.perform(withItems: urls)
@@ -91,7 +91,7 @@ final class ShelfService: ObservableObject {
     func share(_ list: [ShelfItem]) {
         let urls = list.map(\.url)
         guard !urls.isEmpty, let view = NSApp.keyWindow?.contentView else {
-            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Select items first"), tint: .orange))
+            NotchModel.shared.show(Activity(symbol: "exclamationmark.triangle", title: localized("Select items first"), tint: Status.caution))
             return
         }
         NSSharingServicePicker(items: urls).show(relativeTo: .zero, of: view, preferredEdge: .minY)
@@ -143,15 +143,15 @@ final class ShelfService: ObservableObject {
                     MainActor.assumeIsolated {
                         if proc.terminationStatus == 0 {
                             self.add([out])
-                            NotchModel.shared.show(Activity(symbol: "archivebox.fill", title: out.lastPathComponent, tint: .green))
+                            NotchModel.shared.show(Activity(symbol: "archivebox.fill", title: out.lastPathComponent, tint: Status.positive))
                         } else {
-                            NotchModel.shared.show(Activity(symbol: "xmark.octagon", title: localized("Archive failed"), tint: .red))
+                            NotchModel.shared.show(Activity(symbol: "xmark.octagon", title: localized("Archive failed"), tint: Status.alert))
                         }
                     }
                 }
             }
             planned.insert(out.path)
-            do { try p.run() } catch { NotchModel.shared.show(Activity(symbol: "xmark.octagon", title: localized("Archive failed"), tint: .red)) }
+            do { try p.run() } catch { NotchModel.shared.show(Activity(symbol: "xmark.octagon", title: localized("Archive failed"), tint: Status.alert)) }
         }
     }
 }
@@ -194,9 +194,9 @@ extension ShelfService {
                 do {
                     let out = try await Converter.convert(item.url, to: target)
                     add([out])
-                    NotchModel.shared.show(Activity(symbol: "arrow.triangle.2.circlepath", title: localized("Converted"), subtitle: out.lastPathComponent, tint: .green))
+                    NotchModel.shared.show(Activity(symbol: "arrow.triangle.2.circlepath", title: localized("Converted"), subtitle: out.lastPathComponent, tint: Status.positive))
                 } catch {
-                    NotchModel.shared.show(Activity(symbol: "xmark.octagon", title: localized("Conversion failed"), subtitle: error.localizedDescription, tint: .red))
+                    NotchModel.shared.show(Activity(symbol: "xmark.octagon", title: localized("Conversion failed"), subtitle: error.localizedDescription, tint: Status.alert))
                 }
             }
         }

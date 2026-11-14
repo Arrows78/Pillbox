@@ -114,7 +114,7 @@ final class QuickActionsStore: ObservableObject {
                     MainActor.assumeIsolated {
                         NotchModel.shared.show(Activity(symbol: r.status == 0 ? "checkmark.circle.fill" : "xmark.octagon.fill", title: a.name,
                                                         subtitle: r.status == 0 ? String(r.output.suffix(80)) : localized("Failed (status %d)", Int(r.status)),
-                                                        tint: r.status == 0 ? .green : .red, duration: 4))
+                                                        tint: r.status == 0 ? Status.positive : Status.alert, duration: 4))
                     }
                 }
             }
@@ -159,7 +159,7 @@ struct QuickActionsEditor: View {
         TextField(kind == .shell ? "Shell command, e.g. open -a Safari" : "https://…", text: $value)
         HStack {
             Button("Add action") { invalid = !store.add(name: name, kind: kind, value: value); if !invalid { name = ""; value = "" } }.controlSize(.small)
-            if invalid { Text("Check the name and the link").font(.caption).foregroundStyle(.orange) }
+            if invalid { Text("Check the name and the link").font(.caption).foregroundStyle(Status.caution) }
         }
     }
 }

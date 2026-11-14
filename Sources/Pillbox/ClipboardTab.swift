@@ -117,7 +117,7 @@ struct ClipCard: View {
             HStack(spacing: Design.Space.xs) {
                 Image(systemName: item.secret == true ? "key.fill" : kindSymbol).foregroundStyle(Design.secondary)
                     .hoverTip(item.secret == true ? localized("Secret item") : nil)
-                if item.pinned { Image(systemName: "pin.fill").foregroundStyle(.orange) }
+                if item.pinned { Image(systemName: "pin.fill").foregroundStyle(Status.caution) }
                 if let app = sourceApp {
                     Image(nsImage: NSWorkspace.shared.icon(forFile: app.url.path)).resizable().frame(width: Design.Size.s12, height: Design.Size.s12)
                         .hoverTip(app.name).accessibilityLabel(Text(verbatim: app.name))

@@ -295,7 +295,7 @@ final class AppVolumeService: ObservableObject {
         guard let t = AppTap(processes: app.processes, gain: g, muted: m, bands: bands) else {
             Log.audio.error("Could not create the volume tap for an app")
             gains[id] = nil; muted.remove(id)
-            NotchModel.shared.show(Activity(symbol: "speaker.slash", title: localized("Could not change this app's volume"), tint: .orange, duration: 2))
+            NotchModel.shared.show(Activity(symbol: "speaker.slash", title: localized("Could not change this app's volume"), tint: Status.caution, duration: 2))
             return
         }
         taps[id] = t
@@ -309,7 +309,7 @@ final class AppVolumeService: ObservableObject {
             MainActor.assumeIsolated {
                 guard let self, let t, self.taps[id] === t, !t.heard, self.apps.first(where: { $0.id == id })?.playing == true else { return }
                 self.drop(id); self.gains[id] = nil; self.denied.insert(id)
-                NotchModel.shared.show(Activity(symbol: "waveform.slash", title: localized("Allow audio capture for Pillbox"), subtitle: localized("Privacy & Security › Screen & System Audio Recording"), tint: .orange, duration: 3.5))
+                NotchModel.shared.show(Activity(symbol: "waveform.slash", title: localized("Allow audio capture for Pillbox"), subtitle: localized("Privacy & Security › Screen & System Audio Recording"), tint: Status.caution, duration: 3.5))
             }
         }
     }

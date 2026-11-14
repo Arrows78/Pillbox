@@ -53,7 +53,7 @@ final class BluetoothIslands: NSObject {
                 let pct = Self.battery(of: name, in: BluetoothBattery.read())
                 DispatchQueue.main.async {
                     MainActor.assumeIsolated {
-                        NotchModel.shared.show(Activity(symbol: Self.symbol(for: name), title: name, subtitle: pct ?? localized("Connected"), tint: .blue, duration: 4, kind: .bluetooth))
+                        NotchModel.shared.show(Activity(symbol: Self.symbol(for: name), title: name, subtitle: pct ?? localized("Connected"), tint: Status.info, duration: 4, kind: .bluetooth))
                     }
                 }
             }
