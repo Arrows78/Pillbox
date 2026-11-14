@@ -4,7 +4,8 @@ import SwiftUI
 
 struct NotificationsTab: View {
     @ObservedObject var mirror = NotificationMirror.shared
-    @State private var app: String?
+    /// The apps whose notifications are folded to their header.
+    @State private var folded: Set<String> = []
     @State private var query = ""
 
     /// A notification matches a search on its title, its text or its app's name. An empty search matches all.
@@ -20,40 +21,51 @@ struct NotificationsTab: View {
     }
     static func name(_ bundleID: String) -> String { BlockedAppsStore.name(bundleID) }
 
+    /// The notifications split by app, most recent app first, each keeping its own order.
+    nonisolated static func groups(_ items: [NotificationItem]) -> [(app: String, items: [NotificationItem])] {
+        var order: [String] = [], by: [String: [NotificationItem]] = [:]
+        for n in items {
+            if by[n.app] == nil { order.append(n.app) }
+            by[n.app, default: []].append(n)
+        }
+        return order.map { ($0, by[$0] ?? []) }
+    }
+
     var body: some View {
         Group {
             if let items = mirror.items, items.isEmpty {
                 EmptyState(symbol: "bell.slash", title: "No notifications")
             } else if let items = mirror.items {
-                let apps = Self.apps(in: items)
-                let shown = items.filter { (app == nil || $0.app == app) && Self.matches(query, $0, app: Self.name($0.app)) }
+                let shown = items.filter { !mirror.dismissed.contains($0.id) && Self.matches(query, $0, app: Self.name($0.app)) }
                 VStack(spacing: Design.gap) {
-                    TextField(localized("Search notifications"), text: $query)
-                        .textFieldStyle(.roundedBorder).controlSize(.small)
-                    if apps.count > 1 {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: Design.Space.xs) {
-                                FilterChip(symbol: "tray.full", label: localized("All"), selected: app == nil, tint: Tab.notifications.tint) { app = nil }
-                                ForEach(apps, id: \.self) { id in
-                                    Button { app = app == id ? nil : id } label: {
-                                        HStack(spacing: Design.Space.xs) {
-                                            if let i = BlockedAppsStore.icon(id) { Image(nsImage: i).resizable().frame(width: Design.Size.s16, height: Design.Size.s16) }
-                                            Text(verbatim: Self.name(id)).font(Design.captionMedium).lineLimit(1)
-                                            Text(verbatim: "\(items.filter { $0.app == id }.count)").font(Design.micro).foregroundStyle(Design.secondary)
-                                        }
-                                        .padding(.horizontal, Design.Space.s).frame(height: Design.Size.s24)
-                                        .foregroundStyle(app == id ? Tab.notifications.tint : Ink.high)
-                                        .background(app == id ? Tab.notifications.tint.opacity(Level.soft) : Fill.faint, in: Capsule())
-                                    }.buttonStyle(.plain).accessibilityAddTraits(app == id ? .isSelected : [])
-                                }
-                            }
-                        }.frame(height: Design.Size.s24)
+                    HStack(spacing: Design.Space.s) {
+                        TextField(localized("Search notifications"), text: $query)
+                            .textFieldStyle(.roundedBorder).controlSize(.small)
+                        if !shown.isEmpty {
+                            Button("Hide all") { withAnimation(Motion.standard) { mirror.dismiss(shown.map(\.id)) } }
+                                .buttonStyle(PillButtonStyle(tint: Tab.notifications.tint.opacity(Level.bold))).fixedSize()
+                                .hoverTip(localized("Hides them here only: Notification Center keeps them"))
+                        }
                     }
                     ScrollView {
                         VStack(spacing: Design.Space.xs) {
-                            ForEach(shown) { n in
+                            ForEach(Self.groups(shown), id: \.app) { group in
+                              let isFolded = folded.contains(group.app)
+                              HStack(spacing: Design.Space.xs) {
+                                Button { withAnimation(Motion.standard) { if isFolded { folded.remove(group.app) } else { folded.insert(group.app) } } } label: {
+                                    HStack(spacing: Design.Space.xs) {
+                                        Image(systemName: "chevron.right").font(Design.icon(.xs, weight: .semibold)).rotationEffect(.degrees(isFolded ? 0 : 90))
+                                        if let i = BlockedAppsStore.icon(group.app) { Image(nsImage: i).resizable().frame(width: Design.Size.s16, height: Design.Size.s16) }
+                                        SectionHeader(Text(verbatim: Self.name(group.app))).lineLimit(1).fixedSize()
+                                        Text(verbatim: "\(group.items.count)").font(Design.micro).foregroundStyle(Design.tertiary)
+                                    }.foregroundStyle(Design.secondary).contentShape(Rectangle())
+                                }.buttonStyle(.plain).accessibilityValue(Text(isFolded ? "Collapsed" : "Expanded"))
+                                Spacer(minLength: 0)
+                                Button("Hide") { withAnimation(Motion.standard) { mirror.dismiss(group.items.map(\.id)) } }
+                                    .buttonStyle(.plain).font(Design.captionMedium).foregroundStyle(Design.secondary)
+                              }.padding(.top, Design.Space.xs)
+                              if !isFolded { ForEach(group.items) { n in
                                 HStack(spacing: Design.Space.s) {
-                                    if let i = BlockedAppsStore.icon(n.app) { Image(nsImage: i).resizable().frame(width: Design.Size.s24, height: Design.Size.s24) }
                                     VStack(alignment: .leading, spacing: Design.Space.hairline) {
                                         HStack {
                                             Text(verbatim: n.title.isEmpty ? Self.name(n.app) : n.title).font(Design.bodyStrong).lineLimit(1)
@@ -78,6 +90,7 @@ struct NotificationsTab: View {
                                     if let code = NotificationFeed.verificationCode(in: n.body) { Button(LocalizedStringKey(localized("Copy code %@", code))) { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(code, forType: .string) } }
                                     Button("Copy text") { NSPasteboard.general.clearContents(); NSPasteboard.general.setString([n.title, n.body].filter { !$0.isEmpty }.joined(separator: "\n"), forType: .string) }
                                 }
+                              } }
                             }
                         }
                     }
@@ -89,10 +102,6 @@ struct NotificationsTab: View {
             }
         }
         .onAppear { mirror.refresh() }
-        // A filter for an app that no longer has rows would hide every row with no chip left to clear it.
-        .onChange(of: Self.apps(in: mirror.items ?? [])) { _, remaining in
-            if let selected = app, !remaining.contains(selected) { app = nil }
-        }
     }
 
     private func open(_ bundleID: String) {

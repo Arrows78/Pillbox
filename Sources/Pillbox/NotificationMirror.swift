@@ -64,7 +64,15 @@ final class NotificationMirror: ObservableObject {
     @Published private(set) var items: [NotificationItem]?
     /// The database opened but could not be read: a different problem from missing Full Disk Access.
     @Published private(set) var queryFailed = false
+    /// Notifications hidden from the tab. Pillbox only reads Notification Center's database, so it cannot clear them there:
+    /// hiding is local, kept across launches, and capped so the list does not grow for ever.
+    @Published private(set) var dismissed: Set<Int64> = Set((UserDefaults.standard.array(forKey: "dismissedNotifications") as? [Int64]) ?? [])
     private var previewing = false
+
+    func dismiss(_ ids: [Int64]) {
+        dismissed.formUnion(ids)
+        UserDefaults.standard.set(Array(dismissed.sorted().suffix(1000)), forKey: "dismissedNotifications")
+    }
 
     /// For `--render` only: shows these notifications and reads no database.
     func preview(_ list: [NotificationItem]) { previewing = true; items = list; queryFailed = false }
