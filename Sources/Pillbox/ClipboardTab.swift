@@ -115,14 +115,22 @@ struct ClipCard: View {
         VStack(alignment: .leading, spacing: Design.Space.xs) {
             content.frame(width: Design.Size.s156, alignment: .topLeading).frame(maxHeight: .infinity, alignment: .topLeading).clipped()
             HStack(spacing: Design.Space.xs) {
-                Image(systemName: item.secret == true ? "key.fill" : kindSymbol).foregroundStyle(Design.secondary)
+                Image(systemName: item.secret == true ? "lock.fill" : kindSymbol).foregroundStyle(item.secret == true ? Status.caution : Design.secondary)
                     .hoverTip(item.secret == true ? localized("Secret item") : nil)
                 if item.pinned { Image(systemName: "pin.fill").foregroundStyle(Status.caution) }
                 if let app = sourceApp {
                     Image(nsImage: NSWorkspace.shared.icon(forFile: app.url.path)).resizable().frame(width: Design.Size.s12, height: Design.Size.s12)
                         .hoverTip(app.name).accessibilityLabel(Text(verbatim: app.name))
                 }
-                Text(item.date, style: .relative).foregroundStyle(Design.secondary).lineLimit(1)
+                if let left = ClipboardSecrets.remaining(item, minutes: Preferences.clipboardSecretMinutes.value, now: Date()) {
+                    HStack(spacing: Design.Space.hairline) {
+                        Image(systemName: "timer")
+                        Text(Date().addingTimeInterval(left), style: .timer).monospacedDigit()
+                    }.foregroundStyle(Status.caution).lineLimit(1)
+                        .hoverTip(localized("Removed when the timer ends")).accessibilityLabel(Text("Removed when the timer ends"))
+                } else {
+                    Text(item.date, style: .relative).foregroundStyle(Design.secondary).lineLimit(1)
+                }
                 Spacer(minLength: 0)
                 if hovering {
                     if let u = link { cardButton("safari", localized("Open link")) { NSWorkspace.shared.open(u) } }
@@ -132,6 +140,7 @@ struct ClipCard: View {
             }.font(Design.micro).frame(height: Design.Size.s16)
         }
         .padding(Design.Space.s).rowCard(radius: Design.tileRadius)
+        .overlay(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous).strokeBorder(item.secret == true ? Status.caution.opacity(Level.mid) : .clear, lineWidth: 1))
         .onHover { hovering = $0 }
         .onTapGesture(count: 2) { clip.paste(item) }
         .onTapGesture { clip.copy(item); NotchModel.shared.show(Activity(symbol: "doc.on.doc.fill", title: localized("Copied"), duration: 1.2)) }
@@ -191,7 +200,13 @@ struct ClipCard: View {
                 }
             default:
                 VStack(alignment: .leading, spacing: Design.Space.hairline) {
-                    Text(t.trimmingCharacters(in: .whitespacesAndNewlines)).font(Design.label).lineLimit(9)
+                    if item.secret == true && !hovering {
+                        // Hidden until the pointer is over the card; a screen reader says what it is, not the secret.
+                        Text(verbatim: ClipboardSecrets.masked(t)).font(Design.label.monospaced()).foregroundStyle(Design.secondary)
+                            .accessibilityLabel(Text("Secret item")).accessibilityHint(Text("Point at it to show it"))
+                    } else {
+                        Text(t.trimmingCharacters(in: .whitespacesAndNewlines)).font(Design.label).lineLimit(9)
+                    }
                     if t.count > 140 { Text("\(t.count) chars · \(t.split(whereSeparator: \.isWhitespace).count) words").font(Design.micro).foregroundStyle(Design.secondary) }
                 }
             }

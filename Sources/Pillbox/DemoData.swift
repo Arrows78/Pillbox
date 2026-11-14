@@ -80,7 +80,7 @@ enum DemoData {
         ClipboardService.shared.items = [
             ClipItem(text: "Let's meet at 3pm to go over the roadmap and the open questions.", date: ago(2), source: "com.apple.Notes"),
             ClipItem(text: "https://developer.apple.com/design/human-interface-guidelines", date: ago(9), source: "com.apple.Safari"),
-            ClipItem(text: "sk-demo-xxxxxxxxxxxxxxxx", date: ago(11), secret: true, source: "com.apple.Terminal"),
+            ClipItem(text: "sk-demo-xxxxxxxxxxxxxxxx", date: ago(2), secret: true, source: "com.apple.Terminal"),
             ClipItem(text: "swift build -c release --build-system native", date: ago(40), pinned: true, source: "com.apple.Terminal"),
             ClipItem(text: "Order #48213 shipped, arrives Thursday", date: ago(120), source: "com.apple.mail"),
         ]

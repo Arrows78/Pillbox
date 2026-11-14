@@ -90,6 +90,20 @@ enum ClipboardSecrets {
         }
     }
 
+    /// A secret as the card shows it until the pointer is over it: the first characters, which tell what kind of key it is, then a fixed run of dots,
+    /// so the length of the secret is not given away. A card number keeps its last four digits.
+    static func masked(_ text: String) -> String {
+        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if isCardNumber(t) { return "•••• " + t.filter(\.isNumber).suffix(4) }
+        return String(t.prefix(3)) + String(repeating: "•", count: 10)
+    }
+
+    /// Seconds before a secret is removed: nil for an item that is not a secret, is pinned, or when secrets are kept (zero minutes).
+    static func remaining(_ item: ClipItem, minutes: Int, now: Date) -> TimeInterval? {
+        guard minutes > 0, item.secret == true, !item.pinned else { return nil }
+        return max(item.date.addingTimeInterval(Double(minutes) * 60).timeIntervalSince(now), 0)
+    }
+
     /// The ids of secret, unpinned items copied at least `minutes` ago. Zero means secrets are kept until removed by hand.
     static func expiredIDs(_ items: [ClipItem], minutes: Int, now: Date) -> [UUID] {
         guard minutes > 0 else { return [] }
