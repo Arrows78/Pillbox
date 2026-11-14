@@ -48,7 +48,7 @@ struct ShelfTab: View {
 }
 
 struct ShelfCell: View {
-    static let height: CGFloat = 100
+    static let height: CGFloat = Design.Size.s112
     let item: ShelfItem
     @ObservedObject var shelf = ShelfService.shared
 
@@ -58,12 +58,15 @@ struct ShelfCell: View {
             Image(nsImage: NSWorkspace.shared.icon(forFile: item.path)).resizable().frame(width: Design.Size.s48, height: Design.Size.s48)
             Text(verbatim: item.name).font(Design.caption).lineLimit(2).truncationMode(.middle).multilineTextAlignment(.center)
                 .frame(height: Design.Size.s28, alignment: .top)
+            // How long it has been on the shelf: a file left for days is probably one to deal with.
+            Text(item.added, style: .relative).font(Design.micro).foregroundStyle(Design.tertiary).lineLimit(1)
         }
         .padding(.horizontal, Design.Space.xs).frame(maxWidth: .infinity).frame(height: Self.height)
         .rowCard(radius: Design.tileRadius, selected: selected ? Tab.shelf.tint.opacity(Level.mid) : nil)
         .overlay(alignment: .topTrailing) {
             if selected { Image(systemName: "checkmark.circle.fill").font(Design.body).foregroundStyle(Tab.shelf.tint).padding(Design.Space.xs) }
         }
+        .accessibilityElement(children: .combine).accessibilityAddTraits(selected ? .isSelected : [])
         .onTapGesture(count: 2) { NSWorkspace.shared.open(item.url) }
         .onTapGesture { if selected { shelf.selection.remove(item.id) } else { shelf.selection.insert(item.id) } }
         .onDrag { NSItemProvider(object: item.url as NSURL) }
