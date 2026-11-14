@@ -92,6 +92,12 @@ enum ViewRenderer {
             let view = LauncherTab(page: page, query: query).padding(.horizontal, Design.Space.xl).padding(.top, model.geometry.height + Design.Size.s56)
             save("tab-launcher-\(name)", island(view, PanelSize.of(.launcher).size), size: PanelSize.of(.launcher).size)
         }
+        // The teleprompter, a few lines in: what is above the reading line fades, and the controls are away while it runs.
+        let tele = Teleprompter.shared
+        PrompterStore.shared.add()   // a new data folder has no script yet
+        PrompterStore.shared.setText("Good evening, and thank you for joining us.\nTonight we look at three things: the plan, the numbers, and what comes next.\nLet us start with the plan.\nIt has four steps, and each one builds on the last.\nThe first is the simplest, and it is the one most teams skip.")
+        tele.editing = false; tele.textHeight = 400; tele.tick(2)
+        save("teleprompter", TeleprompterView(), size: CGSize(width: Teleprompter.panelWidth, height: Teleprompter.panelHeight))
         let mixer = AppVolumeService.shared
         mixer.preview = true
         mixer.apps = [AppAudio(id: "com.spotify.client", name: "Spotify", icon: nil, processes: [], playing: true),

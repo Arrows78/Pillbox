@@ -82,6 +82,10 @@ final class Teleprompter: ObservableObject {
 
     func restart() { offset = 0 }
 
+    /// Whether the controls show. While the script runs and the pointer is away they step aside, so the text gets their height;
+    /// while editing, paused or under the pointer they are there.
+    nonisolated static func controlsVisible(running: Bool, hovering: Bool, editing: Bool) -> Bool { editing || !running || hovering }
+
     static func measure(_ text: String, width: CGFloat) -> CGFloat {
         let font = NSFont.systemFont(ofSize: 22, weight: .semibold)
         return ceil((text as NSString).boundingRect(with: NSSize(width: width, height: .greatestFiniteMagnitude), options: .usesLineFragmentOrigin, attributes: [.font: font]).height)
@@ -110,8 +114,10 @@ final class Teleprompter: ObservableObject {
 struct TeleprompterView: View {
     @ObservedObject var tele = Teleprompter.shared
     @ObservedObject var store = PrompterStore.shared
+    @State private var hovering = false
 
     var body: some View {
+        let controls = Teleprompter.controlsVisible(running: tele.running, hovering: hovering, editing: tele.editing)
         VStack(spacing: Design.Space.s) {
             if tele.editing {
                 TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) })).font(Design.text(.subtitle)).scrollContentBackground(.hidden)
@@ -122,11 +128,18 @@ struct TeleprompterView: View {
                         .frame(width: g.size.width - 24, alignment: .top)
                         .offset(x: Design.Space.m, y: Design.Size.s40 - tele.offset)
                         .frame(width: g.size.width, height: g.size.height, alignment: .topLeading).clipped()
-                        .overlay(alignment: .top) { Rectangle().fill(Status.caution.opacity(Level.dimmed)).frame(height: Design.Size.s4).offset(y: Design.Size.s36) }
+                        // What has been read fades above the reading line, so the line being read is the one that stands out.
+                        .mask(LinearGradient(stops: [.init(color: .black.opacity(Level.wash), location: 0), .init(color: .black.opacity(Level.mid), location: 0.12), .init(color: .black, location: 0.22)], startPoint: .top, endPoint: .bottom))
+                        // The reading line is marked at the edges, not by a bar across the text, which struck through the words it passed.
+                        .overlay(alignment: .top) {
+                            HStack {
+                                Image(systemName: "arrowtriangle.right.fill"); Spacer(); Image(systemName: "arrowtriangle.left.fill")
+                            }.font(Design.icon(.xs)).foregroundStyle(Status.caution).offset(y: Design.Size.s32 + Design.Space.hairline).accessibilityHidden(true)
+                        }
                         .overlay {
                             if !tele.running {
                                 Label("Click to resume", systemImage: "play.fill").font(Design.labelStrong)
-                                    .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).background(Scrim.dim, in: Capsule())
+                                    .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).background(Scrim.backdrop, in: Capsule())
                             }
                         }
                         .contentShape(Rectangle())
@@ -134,7 +147,7 @@ struct TeleprompterView: View {
                 }
                 .accessibilityAddTraits(.isButton).accessibilityLabel(LocalizedStringKey(tele.running ? "Pause" : "Play"))
             }
-            HStack(spacing: Design.Space.m) {
+            if controls { HStack(spacing: Design.Space.m) {
                 Button { tele.editing.toggle() } label: { Image(systemName: tele.editing ? "checkmark" : "pencil") }.accessibilityLabel(LocalizedStringKey(tele.editing ? "Done editing" : "Edit script"))
                 if !tele.editing {
                     Button { tele.restart() } label: { Image(systemName: "backward.end.fill") }.accessibilityLabel("Restart")
@@ -145,8 +158,10 @@ struct TeleprompterView: View {
                 }
                 Spacer()
                 Button { tele.close() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
-            }.buttonStyle(.plain).font(Design.title)
+            }.buttonStyle(.plain).font(Design.title).transition(.opacity) }
         }
+        .animation(Motion.standard, value: controls)
+        .onHover { hovering = $0 }
         .foregroundStyle(.white)
         .padding(.horizontal, Design.Space.l).padding(.top, Design.Space.m).padding(.bottom, Design.Space.s)
         .frame(width: Teleprompter.panelWidth, height: Teleprompter.panelHeight)
