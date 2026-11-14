@@ -76,7 +76,7 @@ struct TimerTab: View {
     private func chip(_ title: Text, on: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             title.font(Design.labelStrong).monospacedDigit()
-                .foregroundStyle(on ? .white : Ink.mid)
+                .foregroundStyle(on ? Ink.full : Ink.mid)
                 .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                 .background(on ? Tab.timer.tint.opacity(Level.mid) : Design.card, in: Capsule())
                 .overlay(Capsule().strokeBorder(on ? Tab.timer.tint.opacity(Level.solid) : Design.hairline, lineWidth: 0.5))

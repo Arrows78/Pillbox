@@ -181,7 +181,7 @@ struct PrompterTab: View {
                             Button { tele.speed = sp.points } label: {
                                 Text(verbatim: sp.title).font(Design.labelStrong).frame(maxWidth: .infinity).padding(.vertical, Design.Space.xs)
                                     .background(on ? Fill.strong : .clear, in: Capsule())
-                                    .foregroundStyle(on ? .white : Ink.low)
+                                    .foregroundStyle(on ? Ink.full : Ink.low)
                             }.buttonStyle(.plain)
                         }
                     }

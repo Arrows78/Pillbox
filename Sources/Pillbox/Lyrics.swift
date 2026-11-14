@@ -17,7 +17,7 @@ struct LyricWordsText: View {
         let current = line.words.lastIndex { $0.time <= position + 0.2 } ?? -1
         line.words.enumerated().reduce(Text("")) { text, word in
             text + Text(verbatim: (word.offset == 0 ? "" : " ") + word.element.text)
-                .foregroundColor(word.offset <= current ? .white : Ink.faint)
+                .foregroundColor(word.offset <= current ? Ink.full : Ink.faint)
         }
     }
 }

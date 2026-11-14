@@ -129,7 +129,7 @@ struct TeleprompterView: View {
                         .offset(x: Design.Space.m, y: Design.Size.s40 - tele.offset)
                         .frame(width: g.size.width, height: g.size.height, alignment: .topLeading).clipped()
                         // What has been read fades above the reading line, so the line being read is the one that stands out.
-                        .mask(LinearGradient(stops: [.init(color: .black.opacity(Level.wash), location: 0), .init(color: .black.opacity(Level.mid), location: 0.12), .init(color: .black, location: 0.22)], startPoint: .top, endPoint: .bottom))
+                        .mask(LinearGradient(stops: [.init(color: Scrim.solid.opacity(Level.wash), location: 0), .init(color: Scrim.solid.opacity(Level.mid), location: 0.12), .init(color: Scrim.solid, location: 0.22)], startPoint: .top, endPoint: .bottom))
                         // The reading line is marked at the edges, not by a bar across the text, which struck through the words it passed.
                         .overlay(alignment: .top) {
                             HStack {

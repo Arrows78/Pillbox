@@ -43,7 +43,7 @@ final class BatteryService: ObservableObject {
         if newPlugged != wasPlugged {
             NotchModel.shared.show(Activity(symbol: newPlugged ? "bolt.fill" : "battery.50",
                                             title: newPlugged ? localized("Charging") : localized("On battery"), subtitle: "\(newLevel)%",
-                                            tint: newPlugged ? Status.positive : .white))
+                                            tint: newPlugged ? Status.positive : Ink.full))
         }
         if newPlugged && newLevel >= target && !notifiedFull {
             notifiedFull = true

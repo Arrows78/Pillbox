@@ -163,6 +163,6 @@ extension AudioControl {
     func selectOutput(_ d: OutputDevice) {
         let ok = writeValue(AudioObjectID(kAudioObjectSystemObject), audioAddress(kAudioHardwarePropertyDefaultOutputDevice), d.id)
         NotchModel.shared.show(Activity(symbol: ok ? "hifispeaker.fill" : "exclamationmark.triangle", title: ok ? d.name : localized("Could not switch the output"),
-                                        tint: ok ? .white : Status.caution, duration: 2))
+                                        tint: ok ? Ink.full : Status.caution, duration: 2))
     }
 }
