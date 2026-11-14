@@ -22,6 +22,16 @@ struct AgendaDay: Equatable {
 
 /// Pure date helpers behind the Calendar tab, so the grouping can be tested without EventKit.
 enum AgendaGrouping {
+    /// Whether a timed event is going on at `now`. An all-day event is never "now": it would accent the first card of every day.
+    static func isCurrent(_ e: AgendaEvent, now: Date) -> Bool { !e.allDay && e.start <= now && e.end > now }
+
+    /// Where the "now" line goes among a day's events (all-day ones first): before the first timed event that has not ended,
+    /// so the events above it are past and the one right below it is the one going on or coming next. Nil when the day has no timed event.
+    static func nowLineIndex(in events: [AgendaEvent], now: Date) -> Int? {
+        guard events.contains(where: { !$0.allDay }) else { return nil }
+        return events.firstIndex { !$0.allDay && $0.end > now } ?? events.count
+    }
+
     /// The `count` days from the start of `now`'s day. An event belongs to every day it overlaps, so a
     /// multi-day event shows on each of its days and one that is still running counts as today.
     static func days(_ events: [AgendaEvent], count: Int, now: Date, calendar: Calendar = .current) -> [AgendaDay] {
@@ -104,8 +114,8 @@ struct CalendarTab: View {
     /// The calendars the menu shows; the same set Settings edits (CalendarChoice.hiddenKey).
     @State private var hidden = CalendarChoice.hidden
 
-    private var days: [AgendaDay] {
-        AgendaGrouping.days(model.events, count: week ? 7 : 2, now: Date()).filter { !$0.events.isEmpty }
+    private func days(at now: Date) -> [AgendaDay] {
+        AgendaGrouping.days(model.events, count: week ? 7 : 2, now: now).filter { !$0.events.isEmpty }
     }
 
     var body: some View {
@@ -121,7 +131,7 @@ struct CalendarTab: View {
                     header
                     if adding {
                         NewEventForm { adding = false }
-                    } else if days.isEmpty {
+                    } else if days(at: Date()).isEmpty {
                         VStack(spacing: Design.Space.xs) {
                             Image(systemName: "calendar").font(Design.icon(.large)).foregroundStyle(Ink.faint)
                             Text(week ? "No events this week" : "No events today or tomorrow").foregroundStyle(.secondary)
@@ -130,13 +140,21 @@ struct CalendarTab: View {
                             }
                         }.frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: Design.Space.s) {
-                                ForEach(days, id: \.offset) { day in
-                                    SectionHeader(Text(verbatim: dayTitle(day)))
-                                    ForEach(day.events) { row($0) }
-                                }
-                            }.frame(maxWidth: .infinity, alignment: .leading)
+                        // Redrawn every minute: the "now" line moves and an event that has begun takes its accent.
+                        TimelineView(.periodic(from: .now, by: 60)) { context in
+                            ScrollView {
+                                VStack(alignment: .leading, spacing: Design.Space.s) {
+                                    ForEach(days(at: context.date), id: \.offset) { day in
+                                        SectionHeader(Text(verbatim: dayTitle(day)))
+                                        let line = day.offset == 0 ? AgendaGrouping.nowLineIndex(in: day.events, now: context.date) : nil
+                                        ForEach(Array(day.events.enumerated()), id: \.element.id) { i, e in
+                                            if i == line { NowLine(now: context.date) }
+                                            row(e, now: context.date)
+                                        }
+                                        if line == day.events.count { NowLine(now: context.date) }
+                                    }
+                                }.frame(maxWidth: .infinity, alignment: .leading)
+                            }
                         }
                     }
                 }
@@ -185,8 +203,10 @@ struct CalendarTab: View {
         }
     }
 
-    private func row(_ e: AgendaEvent) -> some View {
-        HStack(spacing: Design.Space.s) {
+    private func row(_ e: AgendaEvent, now: Date) -> some View {
+        let current = AgendaGrouping.isCurrent(e, now: now)
+        let shape = RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous)
+        return HStack(spacing: Design.Space.s) {
             RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: Design.Size.s4, height: Design.Size.s32)
             VStack(alignment: .leading, spacing: Design.Space.hairline) {
                 Text(verbatim: e.title).font(Design.bodyMedium).lineLimit(1)
@@ -194,12 +214,30 @@ struct CalendarTab: View {
                     .font(Design.caption).foregroundStyle(.secondary)
             }
             Spacer()
-            if let url = e.join, e.end > Date() {
+            if current { Text("Now").font(Design.captionStrong).foregroundStyle(e.color).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.hairline).background(e.color.opacity(Level.soft), in: Capsule()) }
+            if let url = e.join, e.end > now {
                 Button { NSWorkspace.shared.open(url) } label: { Label("Join", systemImage: "video.fill") }.buttonStyle(PillButtonStyle(tint: Status.positive))
             }
         }
-        .opacity(e.end < Date() && !e.allDay ? 0.4 : 1)
-        .padding(Design.Space.s).background(Design.card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+        .opacity(e.end < now && !e.allDay ? Level.dimmed : 1)
+        .padding(Design.Space.s)
+        .background(current ? e.color.opacity(Level.wash) : Design.card, in: shape)
+        .overlay(shape.strokeBorder(current ? e.color.opacity(Level.strong) : .clear, lineWidth: 1))
+        .accessibilityElement(children: .contain).accessibilityAddTraits(current ? .isSelected : [])
+    }
+}
+
+/// A line across the day's list where the time is now: a dot, a hairline and the time, in red.
+struct NowLine: View {
+    let now: Date
+
+    var body: some View {
+        HStack(spacing: Design.Space.xs) {
+            Circle().fill(Status.alert).frame(width: Design.Size.s8, height: Design.Size.s8)
+            Rectangle().fill(Status.alert).frame(height: Design.Size.hairline)
+            Text(now, format: .dateTime.hour().minute()).font(Design.text(.caption, weight: .semibold, design: .monospaced)).foregroundStyle(Status.alert)
+        }
+        .accessibilityElement(children: .ignore).accessibilityLabel(Text("Now")).accessibilityValue(Text(now, format: .dateTime.hour().minute()))
     }
 }
 
