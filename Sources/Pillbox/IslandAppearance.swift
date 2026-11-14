@@ -26,7 +26,7 @@ struct IslandBackground: View {
             } else {
                 shape.fill(.black)
                 if expanded && theme == .graphite { shape.fill(Fill.base) }
-                if expanded && theme == .accent { shape.fill(Color.accentColor.opacity(0.30)) }
+                if expanded && theme == .accent { shape.fill(Color.accentColor.opacity(Level.mid)) }
             }
         }
         .overlay {

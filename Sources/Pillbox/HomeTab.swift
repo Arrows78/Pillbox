@@ -98,7 +98,7 @@ struct HomeTab: View {
     private func gauge(_ name: LocalizedStringKey, _ fraction: Double, _ tint: Color, icon: String? = nil, detail: String? = nil) -> some View {
         VStack(spacing: Design.Space.xs) {
             ZStack {
-                Circle().stroke(tint.opacity(0.2), lineWidth: 5)
+                Circle().stroke(tint.opacity(Level.soft), lineWidth: 5)
                 Circle().trim(from: 0, to: fraction).stroke(tint, style: StrokeStyle(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90))
                 if let icon { Image(systemName: icon).font(Design.caption).foregroundStyle(tint) }
                 else { Text("\(Int(fraction * 100))").font(Design.text(.label, weight: .semibold, design: .rounded)) }
@@ -145,8 +145,8 @@ struct HomeTab: View {
             }
             .frame(maxWidth: .infinity, minHeight: Design.Size.s44, maxHeight: .infinity)
             .contentShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
-            .background(active ? Status.caution.opacity(0.30) : card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous).strokeBorder(active ? Status.caution.opacity(0.6) : Design.hairline, lineWidth: 0.5))
+            .background(active ? Status.caution.opacity(Level.mid) : card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous).strokeBorder(active ? Status.caution.opacity(Level.strong) : Design.hairline, lineWidth: 0.5))
         }.buttonStyle(.plain)
     }
 }

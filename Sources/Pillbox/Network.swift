@@ -51,7 +51,7 @@ struct NetSparkline: View {
                     let y = size.height - CGFloat(s[keyPath: key] / peak) * (size.height - 1) - 0.5
                     i == 0 ? p.move(to: CGPoint(x: x, y: y)) : p.addLine(to: CGPoint(x: x, y: y))
                 }
-                ctx.stroke(p, with: .color(color.opacity(0.85)), lineWidth: 1)
+                ctx.stroke(p, with: .color(color.opacity(Level.opaque)), lineWidth: 1)
             }
         }
         .frame(minWidth: Design.Size.s20, maxWidth: Design.Size.s56, minHeight: Design.Size.s12, maxHeight: Design.Size.s12)

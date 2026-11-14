@@ -75,8 +75,8 @@ struct TimerTab: View {
             title.font(Design.labelStrong).monospacedDigit()
                 .foregroundStyle(on ? .white : Ink.mid)
                 .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
-                .background(on ? Tab.timer.tint.opacity(0.35) : Design.card, in: Capsule())
-                .overlay(Capsule().strokeBorder(on ? Tab.timer.tint.opacity(0.7) : Design.hairline, lineWidth: 0.5))
+                .background(on ? Tab.timer.tint.opacity(Level.mid) : Design.card, in: Capsule())
+                .overlay(Capsule().strokeBorder(on ? Tab.timer.tint.opacity(Level.solid) : Design.hairline, lineWidth: 0.5))
         }.buttonStyle(.plain).disabled(service.running)
     }
 

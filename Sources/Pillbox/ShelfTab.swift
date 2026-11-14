@@ -23,7 +23,7 @@ struct ShelfTab: View {
                 }
                 HStack(spacing: Design.Space.xs) {
                     let target = shelf.selection.isEmpty ? shelf.items : shelf.selected
-                    Button { shelf.airDrop(target) } label: { Label("AirDrop", systemImage: "dot.radiowaves.left.and.right") }.buttonStyle(PillButtonStyle(tint: Tab.shelf.tint.opacity(0.55)))
+                    Button { shelf.airDrop(target) } label: { Label("AirDrop", systemImage: "dot.radiowaves.left.and.right") }.buttonStyle(PillButtonStyle(tint: Tab.shelf.tint.opacity(Level.strong)))
                     Button("Zip / Unzip") { shelf.zipOrUnzip(target) }.buttonStyle(PillButtonStyle())
                     let kinds = Array(Set(target.flatMap { ConvertTarget.targets(for: $0.url) })).sorted { $0.rawValue < $1.rawValue }
                     if !kinds.isEmpty {
@@ -60,7 +60,7 @@ struct ShelfCell: View {
                 .frame(height: Design.Size.s28, alignment: .top)
         }
         .padding(.horizontal, Design.Space.xs).frame(maxWidth: .infinity).frame(height: Self.height)
-        .rowCard(radius: Design.tileRadius, selected: selected ? Tab.shelf.tint.opacity(0.3) : nil)
+        .rowCard(radius: Design.tileRadius, selected: selected ? Tab.shelf.tint.opacity(Level.mid) : nil)
         .overlay(alignment: .topTrailing) {
             if selected { Image(systemName: "checkmark.circle.fill").font(Design.body).foregroundStyle(Tab.shelf.tint).padding(Design.Space.xs) }
         }

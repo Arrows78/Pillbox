@@ -57,7 +57,7 @@ struct ClipboardTab: View {
 struct ClipboardModePicker: View {
     @Binding var mode: ClipboardPage
     var body: some View {
-        PillSegmented(options: [ClipboardPage.history, .snippets], selection: $mode, tint: Tab.clipboard.tint.opacity(0.45)) { $0 == .history ? "History" : "Snippets" }.frame(width: Design.Size.column)
+        PillSegmented(options: [ClipboardPage.history, .snippets], selection: $mode, tint: Tab.clipboard.tint.opacity(Level.bold)) { $0 == .history ? "History" : "Snippets" }.frame(width: Design.Size.column)
     }
 }
 
@@ -73,7 +73,7 @@ struct SnippetsView: View {
                 ClipboardModePicker(mode: $mode)
                 TextField("Name", text: $store.draftName).pillField().focused($focused)
                 TextField("Text to paste", text: $store.draftText, axis: .vertical).lineLimit(2, reservesSpace: true).pillField().focused($focused)
-                Button("Save snippet") { store.add() }.buttonStyle(PillButtonStyle(tint: Tab.clipboard.tint.opacity(0.45)))
+                Button("Save snippet") { store.add() }.buttonStyle(PillButtonStyle(tint: Tab.clipboard.tint.opacity(Level.bold)))
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .frame(width: Design.Size.s220)

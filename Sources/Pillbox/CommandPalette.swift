@@ -276,7 +276,7 @@ struct PaletteView: View {
                             if let shortcut = c.shortcut { Keycaps(shortcut).opacity(Level.dimmed) }
                         }
                             .padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.xs)
-                            .background(i == model.selection ? Color.accentColor.opacity(0.3) : .clear, in: RoundedRectangle(cornerRadius: Design.chipRadius))
+                            .background(i == model.selection ? Color.accentColor.opacity(Level.mid) : .clear, in: RoundedRectangle(cornerRadius: Design.chipRadius))
                             .contentShape(Rectangle()).onTapGesture { model.selection = i; run(cmds) }
                     }
                 }.padding(Design.Space.xs)

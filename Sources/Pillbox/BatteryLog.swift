@@ -174,12 +174,12 @@ struct BatteryChartCard: View {
                 let day = samples.filter { now.timeIntervalSince($0.t) <= 86_400 }
                 Chart {
                     ForEach(day, id: \.t) { s in
-                        AreaMark(x: .value("Time", s.t), y: .value("Level", s.level)).foregroundStyle(.yellow.opacity(0.18)).interpolationMethod(.monotone)
+                        AreaMark(x: .value("Time", s.t), y: .value("Level", s.level)).foregroundStyle(.yellow.opacity(Level.wash)).interpolationMethod(.monotone)
                         LineMark(x: .value("Time", s.t), y: .value("Level", s.level)).foregroundStyle(.yellow).lineStyle(StrokeStyle(lineWidth: 1.5)).interpolationMethod(.monotone)
                     }
                     ForEach(day.filter(\.charging), id: \.t) { s in
                         RectangleMark(xStart: .value("Time", s.t), xEnd: .value("Time", s.t.addingTimeInterval(BatteryMath.interval)), yStart: .value("Level", 0), yEnd: .value("Level", 6))
-                            .foregroundStyle(.green.opacity(0.8))
+                            .foregroundStyle(.green.opacity(Level.opaque))
                     }
                 }
                 .chartXScale(domain: now.addingTimeInterval(-86_400)...now)

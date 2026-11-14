@@ -58,7 +58,7 @@ struct SnapZonesView: View {
         HStack(spacing: SnapZones.gap) {
             ForEach(SnapZones.zones, id: \.self) { z in
                 ZStack {
-                    RoundedRectangle(cornerRadius: Design.tileRadius).fill(zones.hover == z ? Color.accentColor.opacity(0.6) : Fill.hover)
+                    RoundedRectangle(cornerRadius: Design.tileRadius).fill(zones.hover == z ? Color.accentColor.opacity(Level.strong) : Fill.hover)
                     zoneGlyph(z).padding(Design.Space.s)
                 }.frame(width: SnapZones.tile.width, height: SnapZones.tile.height)
             }

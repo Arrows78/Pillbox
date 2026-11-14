@@ -237,7 +237,7 @@ struct ActivityCounterCard: View {
                         }
                         .frame(width: Design.Size.s88, alignment: .leading)
                         .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
-                        .background(metric == m ? SettingsStyle.accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: Design.rowRadius))
+                        .background(metric == m ? SettingsStyle.accent.opacity(Level.wash) : .clear, in: RoundedRectangle(cornerRadius: Design.rowRadius))
                     }.buttonStyle(.plain)
                 }
             }
@@ -246,7 +246,7 @@ struct ActivityCounterCard: View {
                 ForEach(week, id: \.day) { d in
                     VStack(spacing: Design.Space.hairline) {
                         RoundedRectangle(cornerRadius: Design.barRadius)
-                            .fill(d.day == today.day ? SettingsStyle.accent : SettingsStyle.accent.opacity(0.45))
+                            .fill(d.day == today.day ? SettingsStyle.accent : SettingsStyle.accent.opacity(Level.bold))
                             .frame(width: Design.Size.s12, height: max(2, 40 * metric.value(d) / top))
                         Text(verbatim: Self.weekday(d.day)).font(Design.micro).foregroundStyle(SettingsStyle.dim)
                     }

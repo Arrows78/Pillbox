@@ -43,7 +43,7 @@ struct NotificationsTab: View {
                                         }
                                         .padding(.horizontal, Design.Space.s).frame(height: Design.Size.s24)
                                         .foregroundStyle(app == id ? Tab.notifications.tint : Ink.high)
-                                        .background(app == id ? Tab.notifications.tint.opacity(0.22) : Fill.faint, in: Capsule())
+                                        .background(app == id ? Tab.notifications.tint.opacity(Level.soft) : Fill.faint, in: Capsule())
                                     }.buttonStyle(.plain).accessibilityAddTraits(app == id ? .isSelected : [])
                                 }
                             }
