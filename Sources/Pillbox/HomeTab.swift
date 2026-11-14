@@ -85,17 +85,18 @@ struct HomeTab: View {
     /// One gauge of the row; the battery keeps its tap for the history chart.
     @ViewBuilder private func gaugeView(_ item: HomeLayout.Gauge) -> some View {
         switch item {
-        case .cpu: gauge("CPU", stats.cpu, .green)
-        case .memory: gauge("RAM", stats.memory, .blue)
-        case .disk: gauge("Disk", HomeLayout.diskUsed, .orange, detail: HomeLayout.diskFree)
+        case .cpu: gauge("CPU", stats.cpu, Load.tone(stats.cpu, base: Status.positive), loaded: true)
+        case .memory: gauge("RAM", stats.memory, Load.tone(stats.memory, base: Status.info), loaded: true)
+        case .disk: gauge("Disk", HomeLayout.diskUsed, Load.tone(HomeLayout.diskUsed, base: Status.cool), detail: HomeLayout.diskFree, loaded: true)
         case .battery:
-            gauge("Batt", Double(battery.level) / 100, battery.level < 20 ? .red : .yellow, icon: battery.pluggedIn ? "bolt.fill" : nil, detail: batteryLog.remaining)
+            gauge("Batt", Double(battery.level) / 100, battery.level < 20 ? Status.alert : Status.notice, icon: battery.pluggedIn ? "bolt.fill" : nil, detail: batteryLog.remaining)
                 .contentShape(Rectangle()).onTapGesture { batteryChart = true }.hoverTip(localized("Battery history"))
                 .accessibilityAddTraits(.isButton).accessibilityAction { batteryChart = true }
         }
     }
 
-    private func gauge(_ name: LocalizedStringKey, _ fraction: Double, _ tint: Color, icon: String? = nil, detail: String? = nil) -> some View {
+    /// `loaded` is true when a high value is the bad one (CPU, memory, disk), so a screen reader hears when it is high.
+    private func gauge(_ name: LocalizedStringKey, _ fraction: Double, _ tint: Color, icon: String? = nil, detail: String? = nil, loaded: Bool = false) -> some View {
         VStack(spacing: Design.Space.xs) {
             ZStack {
                 Circle().stroke(tint.opacity(Level.soft), lineWidth: 5)
@@ -106,7 +107,7 @@ struct HomeTab: View {
             (Text(name) + Text(verbatim: detail.map { " · " + $0 } ?? "")).font(Design.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
         }.frame(maxWidth: .infinity).padding(.vertical, Design.Space.s)
         .background(card, in: RoundedRectangle(cornerRadius: Design.radius, style: .continuous))
-        .accessibilityElement(children: .ignore).accessibilityLabel(Text(name)).accessibilityValue("\(Int(fraction * 100))%")
+        .accessibilityElement(children: .ignore).accessibilityLabel(Text(name)).accessibilityValue(Text(verbatim: "\(Int(fraction * 100))%" + (loaded ? Load.spoken(fraction) : "")))
     }
 
     /// One quick tile, with its action and whether it is on.

@@ -158,12 +158,13 @@ struct VolumeBar: View {
 /// A bar that seeks on release. Without `onSeek` it only shows the value.
 struct ProgressBar: View {
     let value: Double, total: Double
+    var tint: Color = .white
     var onSeek: ((Double) -> Void)? = nil
     var body: some View {
         GeometryReader { g in
             let bar = ZStack(alignment: .leading) {
                 Capsule().fill(Fill.strong)
-                Capsule().fill(.white).frame(width: g.size.width * (total > 0 ? min(value / total, 1) : 0))
+                Capsule().fill(tint).frame(width: g.size.width * (total > 0 ? min(value / total, 1) : 0))
             }
             .contentShape(Rectangle())
             if let onSeek {

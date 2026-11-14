@@ -327,6 +327,37 @@ struct DeltaPill: View {
     }
 }
 
+/// How full something is, as a colour: its own colour until 80 %, orange from 80 %, red from 90 %.
+enum Load {
+    static let warning = 0.8, critical = 0.9
+
+    static func tone(_ fraction: Double, base: Color) -> Color {
+        fraction >= critical ? Status.alert : fraction >= warning ? Status.caution : base
+    }
+
+    /// What a screen reader adds to the figure, as the colour is not the only sign. Nothing under the warning threshold.
+    static func spoken(_ fraction: Double) -> String {
+        fraction >= critical ? ", " + localized("Critical") : fraction >= warning ? ", " + localized("High") : ""
+    }
+}
+
+/// One figure as a small card: its name above, the value below. Three of them side by side take the height of one StatTile.
+struct StatCard: View {
+    let label: LocalizedStringKey
+    let value: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Design.Space.hairline) {
+            Text(label).font(Design.label).foregroundStyle(Design.secondary).lineLimit(1)
+            Text(verbatim: value).font(Design.value).monospacedDigit()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Design.Space.s)
+        .background(Design.card, in: RoundedRectangle(cornerRadius: Design.rowRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// Card behind a list row or tile: soft fill, hairline edge, brighter under the pointer.
 struct RowCard: ViewModifier {
     var radius: CGFloat = Design.rowRadius
