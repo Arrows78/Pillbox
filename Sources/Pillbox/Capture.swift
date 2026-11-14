@@ -164,7 +164,7 @@ struct RecordingStopButton: View {
                 HStack(spacing: Design.Space.xs) {
                     Image(systemName: "stop.fill").font(Design.icon(.xs))
                     Text(s, style: .timer).font(Design.text(.caption, weight: .semibold, design: .monospaced)).lineLimit(1)
-                }.foregroundStyle(.white).padding(.horizontal, Design.Space.xs).padding(.vertical, Design.Space.hairline).background(Status.alert, in: Capsule()).fixedSize()
+                }.foregroundStyle(Ink.full).padding(.horizontal, Design.Space.xs).padding(.vertical, Design.Space.hairline).background(Status.alert, in: Capsule()).fixedSize()
                     .frame(height: Design.Size.s28).contentShape(Rectangle())
             }.buttonStyle(.plain).hoverTip(localized("Stop recording")).accessibilityLabel("Stop recording")
         }

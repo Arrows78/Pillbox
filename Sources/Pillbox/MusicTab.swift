@@ -170,7 +170,7 @@ struct VolumeBar: View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
                 Capsule().fill(Fill.strong)
-                Capsule().fill(.white).frame(width: g.size.width * min(max(value, 0), 1))
+                Capsule().fill(Ink.full).frame(width: g.size.width * min(max(value, 0), 1))
             }
             .frame(height: Design.Size.s4).frame(maxHeight: .infinity)
             .contentShape(Rectangle())

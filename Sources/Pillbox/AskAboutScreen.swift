@@ -93,7 +93,7 @@ struct AskView: View {
                 Text("Add an Anthropic API key in Settings to ask questions. Only the recognised text is sent.").font(.caption).foregroundStyle(.secondary)
             }
         }
-        .padding(Design.Space.m).frame(width: Design.Size.s520).foregroundStyle(.white).background(.black).environment(\.colorScheme, .dark)
+        .padding(Design.Space.m).frame(width: Design.Size.s520).foregroundStyle(Ink.full).background(.black).environment(\.colorScheme, .dark)
     }
 }
 

@@ -49,10 +49,10 @@ struct EdgeBarView: View {
             GeometryReader { g in
                 ZStack(alignment: .bottom) {
                     Capsule().fill(Fill.strong)
-                    Capsule().fill(.white).frame(height: EdgeHUD.fill(for: model.level, trackHeight: g.size.height))
+                    Capsule().fill(Ink.full).frame(height: EdgeHUD.fill(for: model.level, trackHeight: g.size.height))
                 }
             }.frame(width: Design.Size.s8)
-            Image(systemName: model.symbol).font(Design.icon(.medium)).foregroundStyle(.white)
+            Image(systemName: model.symbol).font(Design.icon(.medium)).foregroundStyle(Ink.full)
         }
         .padding(.vertical, Design.Space.m).frame(width: EdgeHUD.barSize.width, height: EdgeHUD.barSize.height)
         .background(Scrim.backdrop, in: RoundedRectangle(cornerRadius: Design.shellRadius))

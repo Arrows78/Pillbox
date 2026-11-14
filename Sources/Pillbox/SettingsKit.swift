@@ -167,7 +167,7 @@ struct SettingsPage<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Design.Space.xl) {
                 HStack(spacing: Design.Space.s) {
-                    Image(systemName: pane.symbol).font(Design.icon(.medium, weight: .semibold)).foregroundStyle(.white)
+                    Image(systemName: pane.symbol).font(Design.icon(.medium, weight: .semibold)).foregroundStyle(Ink.full)
                         .frame(width: Design.Size.s28, height: Design.Size.s28).background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(pane.tint.gradient))
                     Text(pane.title).font(Design.text(.titleLarge, weight: .bold)).foregroundStyle(.primary)
                 }
@@ -198,7 +198,7 @@ struct SettingsSidebar: View {
             ForEach(panes) { p in
                 Button { pane = p } label: {
                     HStack(spacing: Design.Space.s) {
-                        Image(systemName: p.symbol).font(Design.labelStrong).foregroundStyle(.white)
+                        Image(systemName: p.symbol).font(Design.labelStrong).foregroundStyle(Ink.full)
                             .frame(width: Design.Size.s24, height: Design.Size.s24).background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(p.tint.gradient))
                         Text(p.title).font(Design.title).foregroundStyle(Color.primary.opacity(pane == p ? 1 : 0.8))
                         Spacer()

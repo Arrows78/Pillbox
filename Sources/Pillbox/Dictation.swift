@@ -274,6 +274,6 @@ struct DictationView: View {
         .padding(.horizontal, Design.Space.l)
         .padding(.top, model.geometry.height)
         .padding(.bottom, Design.Space.xs)
-        .foregroundStyle(.white)
+        .foregroundStyle(Ink.full)
     }
 }

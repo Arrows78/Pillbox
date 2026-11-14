@@ -61,7 +61,7 @@ struct LyricsScreenView: View {
             Text(verbatim: music.hasTrack ? "\(music.title) · \(music.artist)" : "").font(Design.text(.heading)).foregroundStyle(.secondary)
             Text("Press Esc or click to close").font(Design.label).foregroundStyle(Design.tertiary)
         }
-        .foregroundStyle(.white).padding(Design.Space.huge).frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(Ink.full).padding(Design.Space.huge).frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Scrim.backdrop)
         .environment(\.colorScheme, .dark)
     }

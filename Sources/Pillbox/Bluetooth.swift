@@ -65,7 +65,7 @@ final class BluetoothIslands: NSObject {
             note.unregister()
             if let a = device.addressString { disconnectNotes[a] = nil }
             let name = device.name ?? localized("Bluetooth device")
-            NotchModel.shared.show(Activity(symbol: Self.symbol(for: name), title: name, subtitle: localized("Disconnected"), tint: .white, duration: 3, kind: .bluetooth))
+            NotchModel.shared.show(Activity(symbol: Self.symbol(for: name), title: name, subtitle: localized("Disconnected"), tint: Ink.full, duration: 3, kind: .bluetooth))
         }
     }
 }

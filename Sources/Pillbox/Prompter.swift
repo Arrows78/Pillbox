@@ -188,7 +188,7 @@ struct PrompterTab: View {
                     .padding(Design.Space.hairline).background(Fill.base, in: Capsule())
                     Button { tele.voice.toggle() } label: {
                         Image(systemName: tele.voice ? "mic.fill" : "mic.slash.fill").frame(width: Design.Size.s32, height: Design.Size.s28)
-                            .background(tele.voice ? Color.pink.opacity(Level.mid) : Fill.base, in: Capsule())
+                            .background(tele.voice ? Tab.prompter.tint.opacity(Level.mid) : Fill.base, in: Capsule())
                     }.buttonStyle(.plain).help("Follow my voice").accessibilityLabel("Follow my voice")
                     Button { tele.begin() } label: { Label("Start", systemImage: "play.fill") }
                         .buttonStyle(PillButtonStyle(tint: Tab.prompter.tint)).disabled(store.current?.text.isEmpty ?? true)

@@ -46,8 +46,11 @@ struct NotesTab: View {
                     VStack(spacing: Design.Space.xs) {
                         ForEach(store.notes) { n in
                             HStack(spacing: Design.Space.s) {
-                                Button { store.toggle(n) } label: { Image(systemName: n.done ? "checkmark.circle.fill" : "circle").foregroundStyle(n.done ? Color.yellow : Design.secondary) }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(n.done ? "Mark as not done" : "Mark as done"))
-                                Text(n.text).strikethrough(n.done).foregroundStyle(n.done ? Design.secondary : .white).lineLimit(2)
+                                Button { store.toggle(n) } label: { Image(systemName: n.done ? "checkmark.circle.fill" : "circle").foregroundStyle(n.done ? Tab.notes.tint : Design.secondary) }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(n.done ? "Mark as not done" : "Mark as done"))
+                                VStack(alignment: .leading, spacing: Design.Space.hairline) {
+                                    Text(n.text).strikethrough(n.done).foregroundStyle(n.done ? Design.secondary : .white).lineLimit(2)
+                                    Text(n.date, style: .relative).font(Design.micro).foregroundStyle(Design.tertiary)
+                                }
                                 Spacer(minLength: 0)
                                 IconButton(symbol: "trash", label: localized("Delete")) { store.remove(n) }
                             }

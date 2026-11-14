@@ -57,7 +57,7 @@ enum KeyboardBacklight {
         }
         let v = min(max(now + delta, 0), 1)
         set(v)
-        NotchModel.shared.show(Activity(symbol: v > 0 ? "light.max" : "light.min", title: localized("Keyboard backlight"), tint: .white, progress: Double(v), duration: 1.4))
+        NotchModel.shared.show(Activity(symbol: v > 0 ? "light.max" : "light.min", title: localized("Keyboard backlight"), tint: Ink.full, progress: Double(v), duration: 1.4))
     }
 }
 
@@ -78,7 +78,7 @@ final class KeyboardBacklightHUD {
         guard let v = KeyboardBacklight.level else { return }
         defer { last = v }
         guard KeyboardBacklight.shouldShow(previous: last, current: v, appliedByApp: KeyboardBacklight.lastApplied) else { return }
-        NotchModel.shared.show(Activity(symbol: v > 0 ? "light.max" : "light.min", title: localized("Keyboard backlight"), tint: .white,
+        NotchModel.shared.show(Activity(symbol: v > 0 ? "light.max" : "light.min", title: localized("Keyboard backlight"), tint: Ink.full,
                                         progress: Double(v), duration: 1.4, priority: .low))
     }
 }

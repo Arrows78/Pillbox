@@ -100,7 +100,7 @@ struct Equalizer: View {
             let levels: [Float]? = spectrum.running ? spectrum.bands : nil
             HStack(alignment: .bottom, spacing: Design.Space.hairline) {
                 ForEach(0..<4, id: \.self) { i in
-                    Capsule().fill(.white).frame(width: Design.Size.s2, height: Self.barHeight(index: i, time: t, levels: levels))
+                    Capsule().fill(Ink.full).frame(width: Design.Size.s2, height: Self.barHeight(index: i, time: t, levels: levels))
                 }
             }.frame(height: Design.Size.s16).accessibilityHidden(true)
         }
@@ -141,7 +141,7 @@ struct ActivityView: View {
         .padding(.horizontal, Design.Space.l)
         .padding(.top, model.geometry.height)
         .padding(.bottom, Design.Space.xs)
-        .foregroundStyle(.white)
+        .foregroundStyle(Ink.full)
         .onTapGesture { model.dismissActivity() }
     }
 }
@@ -200,7 +200,7 @@ struct ExpandedView: View {
             .padding(.bottom, Design.Space.l)
             .transition(.opacity)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Ink.full)
         .onChange(of: model.tab) { _, new in model.pinnedOpen = new == .terminal }
         .onDrop(of: [.fileURL], isTargeted: $model.dropTargeted) { providers in
             model.tab = .shelf
@@ -237,6 +237,6 @@ struct ApprovalView: View {
             }.controlSize(.small)
         }
         .padding(.horizontal, Design.Space.xl).padding(.top, model.geometry.height).padding(.bottom, Design.Space.s)
-        .foregroundStyle(.white)
+        .foregroundStyle(Ink.full)
     }
 }

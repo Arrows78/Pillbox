@@ -181,7 +181,7 @@ struct WingItemView: View {
             } else if side == .left {
                 if music.hasTrack && music.isPlaying {
                     if let art = music.artwork { Image(nsImage: art).resizable().frame(width: Design.Size.s20, height: Design.Size.s20).clipShape(RoundedRectangle(cornerRadius: Design.chipRadius)) }
-                    else { Image(systemName: "music.note").foregroundStyle(.white) }
+                    else { Image(systemName: "music.note").foregroundStyle(Ink.full) }
                 }
             } else if music.hasTrack && music.isPlaying {
                 Equalizer()

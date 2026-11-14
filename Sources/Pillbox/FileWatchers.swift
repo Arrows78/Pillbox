@@ -121,7 +121,7 @@ final class DriveWatcher {
 
     private func mounted(_ url: URL) {
         guard Defaults.bool("driveEject", default: true), Self.isEjectable(url) else { return }
-        NotchModel.shared.show(Activity(symbol: "externaldrive.fill", title: localized("Drive connected"), subtitle: url.lastPathComponent, tint: .white,
+        NotchModel.shared.show(Activity(symbol: "externaldrive.fill", title: localized("Drive connected"), subtitle: url.lastPathComponent, tint: Ink.full,
                                         actionTitle: localized("Eject"), action: {
             do {
                 try NSWorkspace.shared.unmountAndEjectDevice(at: url)

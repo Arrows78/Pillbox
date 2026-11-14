@@ -70,6 +70,8 @@ extension Design {
 
 /// Text on the island's black: four levels, from the main text down to a hint.
 enum Ink {
+    /// Full white: the main text, a bar being filled.
+    static let full = Color.white
     static let high = Color.white.opacity(0.8)
     static let mid = Color.white.opacity(0.62)
     static let low = Color.white.opacity(0.5)
@@ -86,6 +88,8 @@ enum Fill {
 
 /// Black over the desktop or behind a panel.
 enum Scrim {
+    /// The island's own black.
+    static let solid = Color.black
     static let backdrop = Color.black.opacity(0.88)
     static let dim = Color.black.opacity(0.6)
     static let soft = Color.black.opacity(0.4)

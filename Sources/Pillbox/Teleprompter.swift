@@ -162,7 +162,7 @@ struct TeleprompterView: View {
         }
         .animation(Motion.standard, value: controls)
         .onHover { hovering = $0 }
-        .foregroundStyle(.white)
+        .foregroundStyle(Ink.full)
         .padding(.horizontal, Design.Space.l).padding(.top, Design.Space.m).padding(.bottom, Design.Space.s)
         .frame(width: Teleprompter.panelWidth, height: Teleprompter.panelHeight)
         .background(UnevenRoundedRectangle(bottomLeadingRadius: Design.shellRadius, bottomTrailingRadius: Design.shellRadius).fill(.black))

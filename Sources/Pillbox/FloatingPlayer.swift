@@ -42,7 +42,7 @@ struct FloatingPlayerView: View {
                 Button { music.next() } label: { Image(systemName: "forward.fill") }.accessibilityLabel("Next track")
             }.buttonStyle(.plain)
         }
-        .foregroundStyle(.white).padding(Design.Space.l)
+        .foregroundStyle(Ink.full).padding(Design.Space.l)
         .background(Scrim.backdrop, in: RoundedRectangle(cornerRadius: Design.islandRadius))
         .contextMenu {
             ForEach(PlayerSize.allCases) { s in Button { size = s.rawValue } label: { Text(verbatim: (s.rawValue == size ? "✓ " : "") + s.title) } }
