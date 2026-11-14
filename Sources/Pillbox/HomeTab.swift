@@ -115,7 +115,7 @@ struct HomeTab: View {
         let title = LocalizedStringKey(tile.title)
         switch tile {
         case .awake:
-            quick(tile.symbol, title, active: caffeine.active) { caffeine.toggle() }
+            quick(tile.symbol, title, active: caffeine.active, tint: Status.notice) { caffeine.toggle() }
                 .contextMenu {
                     Button("30 minutes") { caffeine.start(minutes: 30) }
                     Button("1 hour") { caffeine.start(minutes: 60) }
@@ -126,11 +126,11 @@ struct HomeTab: View {
                 }
         case .color: quick(tile.symbol, title) { SystemActions.pickColor() }
         case .capture: quick(tile.symbol, title) { SystemActions.captureArea() }
-        case .mute: quick(tile.symbol, title, active: audio.micMuted) { audio.toggleMic() }
+        case .mute: quick(tile.symbol, title, active: audio.micMuted, tint: Status.alert) { audio.toggleMic() }
         case .mirror: quick(tile.symbol, title) { CameraMirror.shared.toggle() }
-        case .focus: quick(tile.symbol, title, active: timer.running) { timer.mode = .focus; timer.toggle() }
-        case .record: quick(tile.symbol, title, active: recorder.recording) { recorder.toggle() }
-        case .dictate: quick(tile.symbol, title, active: dictation.active) { dictation.toggle() }
+        case .focus: quick(tile.symbol, title, active: timer.running, tint: Tab.timer.tint) { timer.mode = .focus; timer.toggle() }
+        case .record: quick(tile.symbol, title, active: recorder.recording, tint: Status.alert) { recorder.toggle() }
+        case .dictate: quick(tile.symbol, title, active: dictation.active, tint: Status.info) { dictation.toggle() }
         case .palette: quick(tile.symbol, title) { PaletteController.shared.show() }
         case .eyes: quick(tile.symbol, title) { EyeBreaks.shared.begin() }
         case .lyrics: quick(tile.symbol, title) { LyricsScreen.shared.show() }
@@ -138,7 +138,8 @@ struct HomeTab: View {
         }
     }
 
-    private func quick(_ symbol: String, _ title: LocalizedStringKey, active: Bool = false, action: @escaping () -> Void) -> some View {
+    /// A quick tile. When it is on, it takes `tint`: one colour per function, so the tiles that are on do not all look alike.
+    private func quick(_ symbol: String, _ title: LocalizedStringKey, active: Bool = false, tint: Color = Status.caution, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: Design.Space.hairline) {
                 Image(systemName: symbol).font(Design.icon(.medium)).frame(height: Design.Size.s20)
@@ -146,9 +147,9 @@ struct HomeTab: View {
             }
             .frame(maxWidth: .infinity, minHeight: Design.Size.s44, maxHeight: .infinity)
             .contentShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
-            .background(active ? Status.caution.opacity(Level.mid) : card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous).strokeBorder(active ? Status.caution.opacity(Level.strong) : Design.hairline, lineWidth: 0.5))
-        }.buttonStyle(.plain)
+            .background(active ? tint.opacity(Level.mid) : card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous).strokeBorder(active ? tint.opacity(Level.strong) : Design.hairline, lineWidth: 0.5))
+        }.buttonStyle(.plain).accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 
