@@ -273,7 +273,7 @@ struct PaletteView: View {
                             Image(systemName: c.symbol).frame(width: Design.Size.s24)
                             Text(c.title).lineLimit(1)
                             Spacer()
-                            if let shortcut = c.shortcut { Keycaps(shortcut).opacity(0.7) }
+                            if let shortcut = c.shortcut { Keycaps(shortcut).opacity(Level.dimmed) }
                         }
                             .padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.xs)
                             .background(i == model.selection ? Color.accentColor.opacity(0.3) : .clear, in: RoundedRectangle(cornerRadius: Design.chipRadius))

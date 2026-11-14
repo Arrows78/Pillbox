@@ -158,6 +158,8 @@ extension Design {
 /// Levels that are neither colour nor size: the opacity of an empty day, the base and span of a level meter.
 enum Level {
     static let empty = 0.15
+    /// A secondary label or a key hint, dimmer than the text beside it.
+    static let dimmed = 0.7
 }
 
 /// Semantic colours: a state says what it means, the value comes from here.

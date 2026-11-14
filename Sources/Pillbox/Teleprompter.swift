@@ -120,9 +120,9 @@ struct TeleprompterView: View {
                 GeometryReader { g in
                     Text(verbatim: tele.script).font(Design.text(.titleLarge, weight: .semibold)).multilineTextAlignment(.center)
                         .frame(width: g.size.width - 24, alignment: .top)
-                        .offset(x: 12, y: 40 - tele.offset)
+                        .offset(x: Design.Space.m, y: Design.Size.s40 - tele.offset)
                         .frame(width: g.size.width, height: g.size.height, alignment: .topLeading).clipped()
-                        .overlay(alignment: .top) { Rectangle().fill(.orange.opacity(0.7)).frame(height: Design.Size.s4).offset(y: 36) }
+                        .overlay(alignment: .top) { Rectangle().fill(Status.caution.opacity(Level.dimmed)).frame(height: Design.Size.s4).offset(y: Design.Size.s36) }
                         .overlay {
                             if !tele.running {
                                 Label("Click to resume", systemImage: "play.fill").font(Design.labelStrong)
