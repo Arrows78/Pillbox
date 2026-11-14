@@ -180,7 +180,7 @@ struct WingItemView: View {
                 if music.hasTrack { Text(verbatim: music.title).font(Design.captionStrong).foregroundStyle(.white.opacity(0.85)).lineLimit(1) }
             } else if side == .left {
                 if music.hasTrack && music.isPlaying {
-                    if let art = music.artwork { Image(nsImage: art).resizable().frame(width: 20, height: 20).clipShape(RoundedRectangle(cornerRadius: 5)) }
+                    if let art = music.artwork { Image(nsImage: art).resizable().frame(width: 20, height: 20).clipShape(RoundedRectangle(cornerRadius: Design.chipRadius)) }
                     else { Image(systemName: "music.note").foregroundStyle(.white) }
                 }
             } else if music.hasTrack && music.isPlaying {

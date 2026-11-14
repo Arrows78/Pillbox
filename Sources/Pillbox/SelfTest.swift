@@ -73,7 +73,7 @@ enum ViewRenderer {
         }
         func island<V: View>(_ v: V, _ size: CGSize) -> some View {
             ZStack(alignment: .top) {
-                UnevenRoundedRectangle(bottomLeadingRadius: 28, bottomTrailingRadius: 28).fill(.black)
+                UnevenRoundedRectangle(bottomLeadingRadius: Design.islandRadius, bottomTrailingRadius: Design.islandRadius).fill(.black)
                 v.foregroundStyle(.white)
             }.frame(width: size.width, height: size.height)
         }

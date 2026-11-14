@@ -26,7 +26,7 @@ struct FloatingPlayerView: View {
             Group {
                 if let a = music.artwork { Image(nsImage: a).resizable().scaledToFill() } else { Rectangle().fill(.white.opacity(0.1)).overlay(Image(systemName: "music.note")) }
             }
-            .frame(width: side, height: side).clipShape(RoundedRectangle(cornerRadius: 16))
+            .frame(width: side, height: side).clipShape(RoundedRectangle(cornerRadius: Design.panelRadius))
             .gesture(DragGesture(minimumDistance: 20).onEnded { v in
                 switch swipeAction(dx: v.translation.width, dy: v.translation.height) { case .next: music.next(); case .previous: music.previous(); case nil: break }
             })
@@ -43,7 +43,7 @@ struct FloatingPlayerView: View {
             }.buttonStyle(.plain)
         }
         .foregroundStyle(.white).padding(16)
-        .background(.black.opacity(0.88), in: RoundedRectangle(cornerRadius: 26))
+        .background(.black.opacity(0.88), in: RoundedRectangle(cornerRadius: Design.islandRadius))
         .contextMenu {
             ForEach(PlayerSize.allCases) { s in Button { size = s.rawValue } label: { Text(verbatim: (s.rawValue == size ? "✓ " : "") + s.title) } }
             Divider()

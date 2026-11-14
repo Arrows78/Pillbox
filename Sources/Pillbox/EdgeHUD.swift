@@ -55,7 +55,7 @@ struct EdgeBarView: View {
             Image(systemName: model.symbol).font(.system(size: 14)).foregroundStyle(.white)
         }
         .padding(.vertical, 12).frame(width: EdgeHUD.barSize.width, height: EdgeHUD.barSize.height)
-        .background(.black.opacity(0.85), in: RoundedRectangle(cornerRadius: 22))
+        .background(.black.opacity(0.85), in: RoundedRectangle(cornerRadius: Design.shellRadius))
         .environment(\.colorScheme, .dark)
     }
 }

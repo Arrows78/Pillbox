@@ -182,7 +182,7 @@ struct CalendarTab: View {
 
     private func row(_ e: AgendaEvent) -> some View {
         HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 2).fill(e.color).frame(width: 4, height: 30)
+            RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: 4, height: 30)
             VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: e.title).font(Design.bodyMedium).lineLimit(1)
                 Text(verbatim: e.allDay ? localized("All day") : "\(e.start.formatted(date: .omitted, time: .shortened)) – \(e.end.formatted(date: .omitted, time: .shortened))")

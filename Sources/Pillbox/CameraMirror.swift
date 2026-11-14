@@ -58,7 +58,7 @@ final class CameraMirror {
         p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = true; p.level = .mainMenu + 2
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         p.contentView = NSHostingView(rootView: CameraPreview(session: s)
-            .clipShape(RoundedRectangle(cornerRadius: 18))
+            .clipShape(RoundedRectangle(cornerRadius: Design.panelRadius))
             .overlay(alignment: .topTrailing) {
                 Button { CameraMirror.shared.close() } label: { Image(systemName: "xmark.circle.fill").font(.system(size: 18)) }.accessibilityLabel("Close")
                     .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).padding(8)

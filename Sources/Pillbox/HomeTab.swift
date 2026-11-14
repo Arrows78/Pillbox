@@ -200,7 +200,7 @@ struct HomeUpNext: View {
             }
             ForEach(upcoming) { e in
                 HStack(spacing: 8) {
-                    RoundedRectangle(cornerRadius: 2).fill(e.color).frame(width: 3, height: 28)
+                    RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: 3, height: 28)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(verbatim: e.title).font(Design.bodyStrong).lineLimit(1)
                         Group {

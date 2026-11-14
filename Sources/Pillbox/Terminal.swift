@@ -186,7 +186,7 @@ struct TerminalTab: View {
                 .buttonStyle(.plain).font(Design.label).foregroundStyle(.white.opacity(0.8))
             }
             TerminalHost(view: store.selected?.view)
-                .clipShape(RoundedRectangle(cornerRadius: Design.rowRadius))
+                .clipShape(RoundedRectangle(cornerRadius: Design.radius))
         }
     }
 

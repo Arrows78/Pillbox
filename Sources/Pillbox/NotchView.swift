@@ -62,13 +62,13 @@ struct NotchRootView: View {
                 else if restingWings { WingRow(left: resting.left, right: resting.right, resting: true) }
             }
             .frame(width: size.width, height: size.height, alignment: .top)
-            .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 28, bottomTrailingRadius: 28))
+            .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: Design.islandRadius, bottomTrailingRadius: Design.islandRadius))
         }
         .frame(width: size.width, height: size.height)
         .overlay { if !model.expanded && model.activity == nil && model.approval == nil && !dictation.active { PillGestures() } }
         .overlay(alignment: .bottom) {
             if model.dropTargeted && model.expanded {
-                RoundedRectangle(cornerRadius: 22).strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [6]))
+                RoundedRectangle(cornerRadius: Design.shellRadius).strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [6]))
                     .padding(8)
             }
         }

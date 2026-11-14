@@ -57,7 +57,7 @@ struct DesktopWidgetView: View {
                 }
             }
             .padding(16).frame(width: 330, alignment: .leading)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22))
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Design.shellRadius))
         }
         .environment(\.colorScheme, .dark)
     }

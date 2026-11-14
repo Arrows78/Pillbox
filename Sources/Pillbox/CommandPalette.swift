@@ -239,14 +239,14 @@ struct PaletteView: View {
                             if let shortcut = c.shortcut { Keycaps(shortcut).opacity(0.7) }
                         }
                             .padding(.horizontal, 12).padding(.vertical, 6)
-                            .background(i == model.selection ? Color.accentColor.opacity(0.3) : .clear, in: RoundedRectangle(cornerRadius: 6))
+                            .background(i == model.selection ? Color.accentColor.opacity(0.3) : .clear, in: RoundedRectangle(cornerRadius: Design.chipRadius))
                             .contentShape(Rectangle()).onTapGesture { model.selection = i; run(cmds) }
                     }
                 }.padding(6)
             }
         }
         .frame(width: 560, height: 360)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: Design.panelRadius))
         .onAppear { focus = true }
     }
 

@@ -72,7 +72,7 @@ struct AskView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ScrollView { Text(verbatim: m.text.isEmpty ? "—" : m.text).font(Design.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
-                .frame(height: 110).padding(8).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                .frame(height: 110).padding(8).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
             HStack {
                 Button("Copy text") { Pasteboard.copy(m.text) }
                 Button("Search") { if let r = WebSearch.resolve(String(m.text.prefix(120))) { NSWorkspace.shared.open(r.url) } }
@@ -121,7 +121,7 @@ enum AskAboutScreen {
         let p = NotchPanel(contentRect: NSRect(x: 0, y: 0, width: 520, height: 300), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         p.styleAsOverlay(level: .floating)
         // Weak: the close button lives in the panel's own hosting view, so a strong capture would keep the panel, model and view alive.
-        let host = NSHostingView(rootView: AskView(m: model) { [weak p] in p?.orderOut(nil) }.clipShape(RoundedRectangle(cornerRadius: 16)))
+        let host = NSHostingView(rootView: AskView(m: model) { [weak p] in p?.orderOut(nil) }.clipShape(RoundedRectangle(cornerRadius: Design.panelRadius)))
         p.contentView = host
         let size = host.fittingSize
         p.setFrame(NSRect(x: max(r.minX, 20), y: max(r.minY - size.height - 10, 40), width: 520, height: size.height), display: true)

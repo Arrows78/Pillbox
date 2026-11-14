@@ -15,6 +15,14 @@ enum Design {
     static let tileRadius: CGFloat = 10
     /// Album art and other pictures.
     static let artworkRadius: CGFloat = 14
+    /// Event bars and other slivers of a card.
+    static let barRadius: CGFloat = 2
+    /// Floating panels: the command palette, the floating player, the camera mirror.
+    static let panelRadius: CGFloat = 16
+    /// Full-width shells that hang from the notch: the HUD, the widgets, the teleprompter, the snap zones.
+    static let shellRadius: CGFloat = 22
+    /// The island's own bottom corners, the largest radius of the scale.
+    static let islandRadius: CGFloat = 28
     static let gap: CGFloat = 8
     static let secondary = Color.white.opacity(0.62)
     static let tertiary = Color.white.opacity(0.5)

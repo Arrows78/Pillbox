@@ -26,7 +26,7 @@ struct Keycaps: View {
         HStack(spacing: 3) {
             ForEach(Array(keys.enumerated()), id: \.offset) { _, k in
                 Text(String(k)).font(.system(size: 12, weight: .medium, design: .rounded)).frame(minWidth: 22, minHeight: 22)
-                    .background(Color.primary.opacity(0.1), in: RoundedRectangle(cornerRadius: 5))
+                    .background(Color.primary.opacity(0.1), in: RoundedRectangle(cornerRadius: Design.chipRadius))
             }
         }
     }

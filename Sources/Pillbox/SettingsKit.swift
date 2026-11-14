@@ -97,8 +97,8 @@ struct SettingsCard<Content: View>: View {
             }
             VStack(spacing: 0) { content }
                 .background(Color.primary.opacity(0.05))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.primary.opacity(0.07)))
+                .clipShape(RoundedRectangle(cornerRadius: Design.tileRadius))
+                .overlay(RoundedRectangle(cornerRadius: Design.tileRadius).stroke(Color.primary.opacity(0.07)))
         }
     }
 }
@@ -168,7 +168,7 @@ struct SettingsPage<Content: View>: View {
             VStack(alignment: .leading, spacing: 20) {
                 HStack(spacing: 10) {
                     Image(systemName: pane.symbol).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
-                        .frame(width: 28, height: 28).background(RoundedRectangle(cornerRadius: 7).fill(pane.tint.gradient))
+                        .frame(width: 28, height: 28).background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(pane.tint.gradient))
                     Text(pane.title).font(.system(size: 20, weight: .bold)).foregroundStyle(.primary)
                 }
                 content
@@ -199,12 +199,12 @@ struct SettingsSidebar: View {
                 Button { pane = p } label: {
                     HStack(spacing: 9) {
                         Image(systemName: p.symbol).font(Design.labelStrong).foregroundStyle(.white)
-                            .frame(width: 22, height: 22).background(RoundedRectangle(cornerRadius: 6).fill(p.tint.gradient))
+                            .frame(width: 22, height: 22).background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(p.tint.gradient))
                         Text(p.title).font(Design.title).foregroundStyle(Color.primary.opacity(pane == p ? 1 : 0.8))
                         Spacer()
                     }
                     .padding(.horizontal, 8).padding(.vertical, 5)
-                    .background(RoundedRectangle(cornerRadius: 7).fill(Color.primary.opacity(pane == p ? 0.12 : 0)))
+                    .background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(Color.primary.opacity(pane == p ? 0.12 : 0)))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

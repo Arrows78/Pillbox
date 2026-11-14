@@ -115,7 +115,7 @@ struct TeleprompterView: View {
         VStack(spacing: 8) {
             if tele.editing {
                 TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) })).font(.system(size: 14)).scrollContentBackground(.hidden)
-                    .padding(6).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                    .padding(6).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
             } else {
                 GeometryReader { g in
                     Text(verbatim: tele.script).font(.system(size: 22, weight: .semibold)).multilineTextAlignment(.center)
@@ -150,7 +150,7 @@ struct TeleprompterView: View {
         .foregroundStyle(.white)
         .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 10)
         .frame(width: Teleprompter.panelWidth, height: Teleprompter.panelHeight)
-        .background(UnevenRoundedRectangle(bottomLeadingRadius: 22, bottomTrailingRadius: 22).fill(.black))
+        .background(UnevenRoundedRectangle(bottomLeadingRadius: Design.shellRadius, bottomTrailingRadius: Design.shellRadius).fill(.black))
         .environment(\.colorScheme, .dark)
     }
 }
