@@ -40,6 +40,14 @@ final class PaletteModel: ObservableObject {
     @Published var selection = 0
     /// The rows for the current query. Built when the query changes or the palette opens, not on every redraw.
     private(set) var commands: [PaletteCommand] = []
+
+    /// What is searched for, without the prefix that picks a kind of result (">", "/", "f ", "w "): the letters the rows highlight.
+    var searchText: String {
+        switch PalettePrefix(query) {
+        case .commands(let rest), .clipboard(let rest), .files(let rest), .windows(let rest): rest
+        case .none: query.trimmingCharacters(in: .whitespaces)
+        }
+    }
     /// The files Spotlight found for the "f " prefix, once its search has gathered.
     private var fileHits: [URL] = []
 
@@ -271,7 +279,7 @@ struct PaletteView: View {
                         }
                         HStack {
                             Image(systemName: c.symbol).frame(width: Design.Size.s24)
-                            Text(c.title).lineLimit(1)
+                            Text(FuzzyMatch.highlight(c.title, query: model.searchText)).lineLimit(1)
                             Spacer()
                             if let shortcut = c.shortcut { Keycaps(shortcut).opacity(Level.dimmed) }
                         }
