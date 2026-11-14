@@ -7,6 +7,8 @@ struct RemindersTab: View {
     @ObservedObject var model = NotchModel.shared
     @FocusState private var focused: Bool
     @State private var filter: ReminderFilter = .all
+    /// Reminders ticked a moment ago: they fade before the list drops them.
+    @State private var completing: Set<String> = []
 
     var body: some View {
         if !rem.authorized {
@@ -35,21 +37,49 @@ struct RemindersTab: View {
                     EmptyState(symbol: filter.symbol, title: "Nothing here", message: "No reminder matches this filter")
                 } else {
                     ScrollView {
-                        VStack(spacing: Design.Space.xs) {
-                            ForEach(shown) { r in
-                                HStack(spacing: Design.Space.s) {
-                                    Button { rem.complete(r) } label: { Image(systemName: "circle").foregroundStyle(Design.secondary) }.buttonStyle(.plain).accessibilityLabel("Complete")
-                                    Text(r.title).lineLimit(1)
-                                    Spacer()
-                                    if let d = r.due { Text(d, format: .dateTime.day().month(.abbreviated).hour().minute()).foregroundStyle(r.overdue ? Status.alert : Design.secondary) }
-                                }
-                                .font(Design.body).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).rowCard()
-                                .contextMenu { Button("Complete") { rem.complete(r) } }
+                        VStack(alignment: .leading, spacing: Design.Space.xs) {
+                            ForEach(ReminderGrouping.sections(shown), id: \.section) { group in
+                                HStack(spacing: Design.Space.xs) {
+                                    SectionHeader(group.section.title).fixedSize()
+                                    Text(verbatim: "\(group.items.count)").font(Design.micro).foregroundStyle(Design.tertiary)
+                                    Spacer(minLength: 0)
+                                }.padding(.top, Design.Space.xs)
+                                ForEach(group.items) { r in row(r, in: group.section) }
                             }
                         }
                     }
+                    .animation(Motion.standard, value: rem.items)
                 }
             }
         }
+    }
+
+    /// One reminder: its circle, its title, and its date. Overdue ones carry an icon as well as the colour; today's show the time only.
+    private func row(_ r: ReminderItem, in section: ReminderSection) -> some View {
+        let done = completing.contains(r.id)
+        return HStack(spacing: Design.Space.s) {
+            Button { complete(r) } label: {
+                Image(systemName: done ? "checkmark.circle.fill" : "circle").foregroundStyle(done ? Tab.reminders.tint : Design.secondary)
+            }.buttonStyle(.plain).accessibilityLabel("Complete")
+            Text(r.title).lineLimit(1).strikethrough(done)
+            Spacer()
+            if let d = r.due {
+                HStack(spacing: Design.Space.xs) {
+                    if section == .overdue { Image(systemName: "exclamationmark.circle.fill").font(Design.icon(.xs)).accessibilityLabel("Overdue") }
+                    if section == .today { Text(d, format: .dateTime.hour().minute()) }
+                    else { Text(d, format: .dateTime.day().month(.abbreviated).hour().minute()) }
+                }.foregroundStyle(section == .overdue ? Status.alert : Design.secondary)
+            }
+        }
+        .font(Design.body).opacity(done ? Level.dimmed : 1)
+        .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).rowCard()
+        .contextMenu { Button("Complete") { complete(r) } }
+        .transition(.opacity)
+    }
+
+    /// Ticks the circle, lets the row fade, then completes the reminder.
+    private func complete(_ r: ReminderItem) {
+        withAnimation(Motion.standard) { _ = completing.insert(r.id) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { rem.complete(r); completing.remove(r.id) }
     }
 }

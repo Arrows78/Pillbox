@@ -1,5 +1,6 @@
 import EventKit
 import Foundation
+import SwiftUI
 
 struct ReminderItem: Identifiable, Equatable {
     var id: String
@@ -34,6 +35,37 @@ enum ReminderFilter: String, CaseIterable {
         case .all: true
         case .today: item.due.map { calendar.isDate($0, inSameDayAs: now) } ?? false
         case .overdue: item.due.map { $0 < now } ?? false
+        }
+    }
+}
+
+/// The sections of the reminders list, in the order they are shown.
+enum ReminderSection: CaseIterable {
+    case overdue, today, later, undated
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .overdue: "Overdue"
+        case .today: "Today"
+        case .later: "Later"
+        case .undated: "No date"
+        }
+    }
+}
+
+enum ReminderGrouping {
+    /// The reminders split into the sections that are not empty. Overdue is what is due before `now`, today is the rest of today's,
+    /// later is any other day, and a reminder without a date has its own section. Dated ones are sorted by their date.
+    static func sections(_ items: [ReminderItem], now: Date = Date(), calendar: Calendar = .current) -> [(section: ReminderSection, items: [ReminderItem])] {
+        func section(of item: ReminderItem) -> ReminderSection {
+            guard let due = item.due else { return .undated }
+            if due < now { return .overdue }
+            return calendar.isDate(due, inSameDayAs: now) ? .today : .later
+        }
+        let grouped = Dictionary(grouping: items, by: section(of:))
+        return ReminderSection.allCases.compactMap { s in
+            guard let list = grouped[s], !list.isEmpty else { return nil }
+            return (s, s == .undated ? list : list.sorted { ($0.due ?? .distantFuture) < ($1.due ?? .distantFuture) })
         }
     }
 }
