@@ -16,8 +16,8 @@ enum Design {
     /// Album art and other pictures.
     static let artworkRadius: CGFloat = 14
     static let gap: CGFloat = 8
-    static let secondary = Color.white.opacity(0.55)
-    static let tertiary = Color.white.opacity(0.35)
+    static let secondary = Color.white.opacity(0.62)
+    static let tertiary = Color.white.opacity(0.5)
 
     // Type scale: the sizes the island already used, named so a tab asks for a role, not a number.
     /// Fine print: units, timestamps, badges.

@@ -79,7 +79,7 @@ struct LauncherActionsGrid: View {
     var query = ""
     var body: some View {
         ScrollView {
-            if store.actions.isEmpty { Text("Add shell commands, links and web mini-apps in Settings › Quick actions").font(Design.label).foregroundStyle(.tertiary).frame(maxWidth: .infinity, alignment: .leading) }
+            if store.actions.isEmpty { Text("Add shell commands, links and web mini-apps in Settings › Quick actions").font(Design.label).foregroundStyle(Design.tertiary).frame(maxWidth: .infinity, alignment: .leading) }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: 6)], spacing: 6) {
                 ForEach(LauncherFilter.filter(store.actions, query: query) { $0.name }) { a in
                     Button { store.run(a) } label: {
