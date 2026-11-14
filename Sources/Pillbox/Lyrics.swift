@@ -52,7 +52,7 @@ struct LyricsScreenView: View {
                         Group {
                             if i == idx { LiveLyricLine(line: music.lyrics[i]) } else { Text(verbatim: music.lyrics[i].text) }
                         }.multilineTextAlignment(.center)
-                            .font(Design.text(i == idx ? .jumbo : .display, weight: .bold)).opacity(i == idx ? 1 : 0.35)
+                            .font(Design.text(i == idx ? .jumbo : .display, weight: .bold)).opacity(i == idx ? 1 : Level.disabled)
                             .animation(Motion.standard, value: idx)
                     }
                 }

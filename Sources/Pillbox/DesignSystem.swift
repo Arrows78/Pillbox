@@ -102,6 +102,8 @@ enum Adaptive {
     static let faint = Color.primary.opacity(0.45)
     static let fill = Color.primary.opacity(0.08)
     static let fillFaint = Color.primary.opacity(0.05)
+    /// The selected row of a list in the Settings window.
+    static let selected = Color.primary.opacity(0.12)
 }
 
 extension Design {
@@ -164,6 +166,10 @@ enum Level {
     static let empty = 0.15
     /// A secondary label or a key hint, dimmer than the text beside it.
     static let dimmed = 0.7
+    /// A control that is off or unavailable, or a line that is not the current one.
+    static let disabled = 0.4
+    /// Something still usable but set back: a row while the timer runs.
+    static let reduced = 0.6
     /// Tints of a colour, from a faint wash to an almost opaque mark. A tab's colour, a status or the accent takes one of these.
     static let wash = 0.16, soft = 0.22, mid = 0.3, bold = 0.45, strong = 0.6, solid = 0.7, opaque = 0.85
 }

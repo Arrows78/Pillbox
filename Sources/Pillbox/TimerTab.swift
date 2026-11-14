@@ -12,7 +12,7 @@ struct TimerTab: View {
             ZStack {
                 Circle().stroke(Fill.hover, lineWidth: 7)
                 Circle().trim(from: 0, to: service.progress).stroke(Tab.timer.tint, style: StrokeStyle(lineWidth: 7, lineCap: .round))
-                    .rotationEffect(.degrees(-90)).shadow(color: Status.caution.opacity(service.running ? 0.55 : 0), radius: 5)
+                    .rotationEffect(.degrees(-90)).shadow(color: Status.caution.opacity(service.running ? Level.strong : 0), radius: 5)
                 VStack(spacing: Design.Space.none) {
                     if let emoji = Mascot.emoji(for: Mascot.current, progress: service.progress) { Text(emoji).font(Design.text(.titleLarge)).scaleEffect(service.running ? 1.08 : 1).animation(service.running ? Motion.slow.repeatForever() : .default, value: service.running) }
                     Text(service.display).font(Design.text(.display, weight: .semibold, design: .monospaced))
@@ -39,7 +39,7 @@ struct TimerTab: View {
                         }
                         .buttonStyle(.plain).font(Design.text(.label, weight: .bold)).foregroundStyle(Ink.high)
                         .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).background(Design.card, in: Capsule())
-                        .disabled(service.running).opacity(service.running ? 0.4 : 1)
+                        .disabled(service.running).opacity(service.running ? Level.disabled : 1)
                     }
                 }
                 HStack(spacing: Design.Space.xs) {
@@ -49,7 +49,7 @@ struct TimerTab: View {
                     if !service.mode.presets.isEmpty { chip(Text("Custom"), on: showStepper) { customOpen.toggle() } }
                     if service.mode == .stopwatch { Text("Counts up until you stop it").font(Design.label).foregroundStyle(Design.secondary) }
                     Spacer(minLength: 0)
-                }.opacity(service.running ? 0.6 : 1)
+                }.opacity(service.running ? Level.reduced : 1)
                 // The foot: what is about the timer rather than the countdown, quiet, on one line under the ring's controls.
                 HStack(spacing: Design.Space.s) {
                     TextField("Name this timer", text: $service.label).pillField().frame(minWidth: Design.Size.s120)

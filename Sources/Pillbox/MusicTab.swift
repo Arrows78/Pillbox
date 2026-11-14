@@ -129,7 +129,7 @@ struct AppVolumeRow: View {
                         .frame(width: Design.Size.s20)
                 }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(muted ? "Unmute" : "Mute")).hoverTip(localized(muted ? "Unmute" : "Mute"))
                 VolumeBar(value: Double(muted ? 0 : g) / Double(AppVolumeMath.maxGain)) { mixer.setGain(Float($0) * AppVolumeMath.maxGain, for: app.id) }
-                    .opacity(muted ? 0.4 : 1).accessibilityLabel(Text(verbatim: app.name))
+                    .opacity(muted ? Level.disabled : 1).accessibilityLabel(Text(verbatim: app.name))
                 Text(verbatim: "\(Int((muted ? 0 : g) * 100)) %").font(Design.text(.caption, design: .monospaced)).foregroundStyle(.secondary)
                     .frame(width: Design.Size.s40, alignment: .trailing)
                 Button { editing.toggle() } label: {

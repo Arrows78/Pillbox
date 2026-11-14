@@ -163,7 +163,7 @@ struct IslandKindRow: View {
                     Stepper("", value: $duration, in: 1...30, step: 0.5).labelsHidden()
                 }
                 .disabled(!on)
-                .opacity(on ? 1 : 0.5)
+                .opacity(on ? 1 : Level.disabled)
                 Toggle("", isOn: $on).labelsHidden().toggleStyle(.switch).tint(SettingsStyle.accent)
             }
             .buttonStyle(.borderless).controlSize(.small)

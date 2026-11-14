@@ -200,11 +200,11 @@ struct SettingsSidebar: View {
                     HStack(spacing: Design.Space.s) {
                         Image(systemName: p.symbol).font(Design.labelStrong).foregroundStyle(Ink.full)
                             .frame(width: Design.Size.s24, height: Design.Size.s24).background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(p.tint.gradient))
-                        Text(p.title).font(Design.title).foregroundStyle(Color.primary.opacity(pane == p ? 1 : 0.8))
+                        Text(p.title).font(Design.title).foregroundStyle(pane == p ? Color.primary : Adaptive.strong)
                         Spacer()
                     }
                     .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
-                    .background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(Color.primary.opacity(pane == p ? 0.12 : 0)))
+                    .background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(pane == p ? Adaptive.selected : Color.clear))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

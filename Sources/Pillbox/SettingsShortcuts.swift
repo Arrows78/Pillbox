@@ -18,7 +18,7 @@ struct SettingsShortcutsPane: View {
                     if s == .dictate {
                         SettingsRow(title: LocalizedStringKey(s.title), subtitle: "Speak, then press it again or Escape: the text is pasted and copied. Needs the microphone.") {
                             HStack(spacing: Design.Space.s) {
-                                Keycaps(s.keycaps).opacity(dictationShortcut ? 1 : 0.4)
+                                Keycaps(s.keycaps).opacity(dictationShortcut ? 1 : Level.disabled)
                                 Toggle("", isOn: $dictationShortcut).labelsHidden().toggleStyle(.switch).controlSize(.small).tint(SettingsStyle.accent)
                             }
                         }
