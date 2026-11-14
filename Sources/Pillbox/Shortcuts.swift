@@ -7,6 +7,10 @@ final class ShortcutsService: ObservableObject {
     static let shared = ShortcutsService()
     @Published private(set) var names: [String] = []
     @Published private(set) var running: String?
+    private var previewing = false
+
+    /// For `--render` only: shows these shortcuts and runs the `shortcuts` command for none.
+    func preview(_ list: [String]) { previewing = true; names = list }
     private nonisolated static let tool = "/usr/bin/shortcuts"
 
     nonisolated static func parseList(_ output: String) -> [String] {
@@ -14,7 +18,7 @@ final class ShortcutsService: ObservableObject {
     }
 
     func refresh() {
-        guard FileManager.default.isExecutableFile(atPath: Self.tool) else { return }
+        guard !previewing, FileManager.default.isExecutableFile(atPath: Self.tool) else { return }
         DispatchQueue.global(qos: .utility).async {
             let out = Self.exec(["list"], timeout: 30).output
             let list = Self.parseList(out)

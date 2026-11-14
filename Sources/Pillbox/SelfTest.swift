@@ -88,6 +88,10 @@ enum ViewRenderer {
         }
         let openStocks = StocksTab(expanded: "AAPL").padding(.horizontal, Design.Space.xl).padding(.top, model.geometry.height + Design.Size.s56)
         save("tab-stocks-open", island(openStocks, PanelSize.of(.stocks).size), size: PanelSize.of(.stocks).size)
+        for (name, page, query) in [("shortcuts", LauncherPage.shortcuts, ""), ("search", LauncherPage.apps, "e")] {
+            let view = LauncherTab(page: page, query: query).padding(.horizontal, Design.Space.xl).padding(.top, model.geometry.height + Design.Size.s56)
+            save("tab-launcher-\(name)", island(view, PanelSize.of(.launcher).size), size: PanelSize.of(.launcher).size)
+        }
         let mixer = AppVolumeService.shared
         mixer.preview = true
         mixer.apps = [AppAudio(id: "com.spotify.client", name: "Spotify", icon: nil, processes: [], playing: true),

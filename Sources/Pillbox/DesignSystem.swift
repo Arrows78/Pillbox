@@ -376,6 +376,34 @@ struct StatCard: View {
     }
 }
 
+/// The icon of something that has none: a coloured square with the first letter of its name. The colour depends only on the name, so the same
+/// name keeps its colour, and it is one of those on which white reaches 3:1, the least for large text.
+struct MonogramIcon: View {
+    let name: String
+    var running = false
+
+    static let palette: [Color] = [Identity.blue, Identity.violet, Identity.rose, Identity.purple, Identity.crimson]
+
+    static func letter(_ name: String) -> String {
+        name.trimmingCharacters(in: .whitespacesAndNewlines).first.map { String($0).uppercased() } ?? "?"
+    }
+
+    /// The same name always gives the same index (a sum over its characters: unlike hashValue, it does not change between launches).
+    static func index(_ name: String) -> Int {
+        Int(name.unicodeScalars.reduce(UInt64(5381)) { ($0 &* 33) &+ UInt64($1.value) } % UInt64(palette.count))
+    }
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: Design.artworkRadius, style: .continuous).fill(Self.palette[Self.index(name)].gradient)
+            .frame(width: Design.Size.s48, height: Design.Size.s48)
+            .overlay {
+                if running { Image(systemName: "hourglass").font(Design.icon(.large)).foregroundStyle(.white) }
+                else { Text(verbatim: Self.letter(name)).font(Design.text(.titleLarge, weight: .bold, design: .rounded)).foregroundStyle(.white) }
+            }
+            .accessibilityHidden(true)
+    }
+}
+
 /// Card behind a list row or tile: soft fill, hairline edge, brighter under the pointer.
 struct RowCard: ViewModifier {
     var radius: CGFloat = Design.rowRadius
