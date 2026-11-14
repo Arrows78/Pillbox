@@ -306,6 +306,27 @@ struct ListRow<Leading: View, Trailing: View>: View {
     }
 }
 
+/// A change as a pill: an arrow gives the direction, so it reads without the colour, then the value. Green up, red down, neutral when flat.
+struct DeltaPill: View {
+    /// A fraction: 0.0192 is +1.92 %.
+    let change: Double
+
+    private var tone: Color { change > 0 ? Status.positive : change < 0 ? Status.alert : Ink.mid }
+    private var arrow: String { change > 0 ? "arrowtriangle.up.fill" : change < 0 ? "arrowtriangle.down.fill" : "minus" }
+    private var text: String { String(format: "%@%.2f%%", change > 0 ? "+" : "", change * 100) }
+
+    var body: some View {
+        HStack(spacing: Design.Space.hairline) {
+            Image(systemName: arrow).font(Design.icon(.xs, weight: .bold))
+            Text(verbatim: text).font(Design.text(.caption, weight: .semibold, design: .monospaced))
+        }
+        .foregroundStyle(tone)
+        .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.hairline)
+        .background(tone.opacity(Level.wash), in: Capsule())
+        .accessibilityElement(children: .ignore).accessibilityLabel(Text(verbatim: text))
+    }
+}
+
 /// Card behind a list row or tile: soft fill, hairline edge, brighter under the pointer.
 struct RowCard: ViewModifier {
     var radius: CGFloat = Design.rowRadius
