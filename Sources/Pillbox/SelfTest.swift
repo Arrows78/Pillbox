@@ -79,6 +79,7 @@ enum ViewRenderer {
         }
         // Drawn under a real 32 pt notch, so the header takes the room it takes on a MacBook.
         model.geometry = NotchGeometry(width: 185, height: 32, notch: true)
+        DemoData.install()
         for tab in Tab.allCases where tab != .terminal {
             model.tab = tab; model.expanded = true
             model.panelSize = PanelSize.of(tab)

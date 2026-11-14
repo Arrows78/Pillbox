@@ -11,7 +11,13 @@ MainActor.assumeIsolated {
         exit(code)
     }
     if let i = CommandLine.arguments.firstIndex(of: "--render"), CommandLine.arguments.indices.contains(i + 1) {
-        exit(ViewRenderer.run(into: CommandLine.arguments[i + 1]))
+        // Like --selftest, on a throwaway data folder: the render shows sample data and must neither read nor write the real files.
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("pillbox-data-\(UUID().uuidString)")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        setenv("PILLBOX_DATA_DIR", dir.path, 1)
+        let code = ViewRenderer.run(into: CommandLine.arguments[i + 1])
+        try? FileManager.default.removeItem(at: dir)
+        exit(code)
     }
     if CommandLine.arguments.contains("--usage") {   // prints the AI usage scan and how long it took
         for scan in [{ AIUsageService.scanClaude() }, { AIUsageService.scanCodex() }] {

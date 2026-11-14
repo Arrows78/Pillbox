@@ -26,7 +26,11 @@ final class AIUsageService: ObservableObject {
     static let shared = AIUsageService()
     @Published private(set) var providers: [ProviderUsage] = []
     @Published private(set) var loading = false
+    private var previewing = false
     var alertState = UsageAlertState()
+
+    /// For `--render` only: shows these providers and reads no log.
+    func preview(_ list: [ProviderUsage]) { previewing = true; providers = list; loading = false }
     private var timer: Timer?
 
     func start() {
@@ -37,6 +41,7 @@ final class AIUsageService: ObservableObject {
     }
 
     func refresh() {
+        guard !previewing else { return }
         guard !loading else { return }
         loading = true
         let copilot = UserDefaults.standard.bool(forKey: Self.copilotKey)

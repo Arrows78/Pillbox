@@ -46,7 +46,11 @@ final class RemindersService: ObservableObject {
     @Published var draft = ""
     private let store = EKEventStore()
 
-    var authorized: Bool { EKEventStore.authorizationStatus(for: .reminder) == .fullAccess }
+    var authorized: Bool { previewing || EKEventStore.authorizationStatus(for: .reminder) == .fullAccess }
+    private var previewing = false
+
+    /// For `--render` only: shows these reminders and reads nothing.
+    func preview(_ list: [ReminderItem]) { previewing = true; items = list }
 
     private var observing = false
     private var watchdog: Timer?
@@ -78,6 +82,7 @@ final class RemindersService: ObservableObject {
     }
 
     func refresh() {
+        guard !previewing else { return }
         guard authorized else { items = []; return }
         let pred = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: nil)
         store.fetchReminders(matching: pred) { found in

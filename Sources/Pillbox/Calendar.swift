@@ -68,10 +68,15 @@ final class AgendaModel: ObservableObject {
     static let shared = AgendaModel()
     @Published private(set) var events: [AgendaEvent] = []
     @Published private(set) var denied = false
+    private var previewing = false
+
+    /// For `--render` only: shows these events and reads no calendar.
+    func preview(_ list: [AgendaEvent]) { previewing = true; denied = false; events = list }
     private var observer: NSObjectProtocol?
     private var feedChanges: AnyCancellable?
 
     func refresh() {
+        guard !previewing else { return }
         denied = EKEventStore.authorizationStatus(for: .event) != .fullAccess && ICSFeeds.shared.feeds.isEmpty
         let own = EKEventStore.authorizationStatus(for: .event) == .fullAccess ? CalendarService.shared.agenda() : []
         events = (own + ICSFeeds.shared.events).sorted { ($0.allDay ? 0 : 1, $0.start) < ($1.allDay ? 0 : 1, $1.start) }

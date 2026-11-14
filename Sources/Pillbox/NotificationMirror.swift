@@ -64,7 +64,13 @@ final class NotificationMirror: ObservableObject {
     @Published private(set) var items: [NotificationItem]?
     /// The database opened but could not be read: a different problem from missing Full Disk Access.
     @Published private(set) var queryFailed = false
+    private var previewing = false
+
+    /// For `--render` only: shows these notifications and reads no database.
+    func preview(_ list: [NotificationItem]) { previewing = true; items = list; queryFailed = false }
+
     func refresh() {
+        guard !previewing else { return }
         DispatchQueue.global(qos: .utility).async {
             let result = NotificationReader.load()
             DispatchQueue.main.async {

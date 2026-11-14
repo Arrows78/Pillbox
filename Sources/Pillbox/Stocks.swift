@@ -23,6 +23,8 @@ final class StocksService: ObservableObject {
     @Published var quotes: [String: Quote] = [:]
     /// Symbols whose last request failed, so the row can say so instead of waiting forever.
     @Published private(set) var failed: Set<String> = []
+    /// For `--render` only: the quotes are samples and nothing is fetched.
+    var previewing = false
     @Published var pinned: String? = UserDefaults.standard.string(forKey: "pinnedStock") {
         didSet { UserDefaults.standard.set(pinned, forKey: "pinnedStock") }
     }
@@ -64,6 +66,7 @@ final class StocksService: ObservableObject {
     /// The timer skips the polling while every symbol's market is closed: the prices cannot move, so Yahoo is not asked.
     /// A symbol without a quote yet is always fetched, so the first reading still arrives.
     func refresh(onlyIfMarketOpen: Bool = false) {
+        guard !previewing else { return }
         if onlyIfMarketOpen, !watchlist.isEmpty, watchlist.allSatisfy({ quotes[$0.symbol]?.state == "Closed" }) { return }
         for w in watchlist { fetch(w.symbol) }
     }

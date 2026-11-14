@@ -118,6 +118,10 @@ final class PullRequestsService: ObservableObject {
     @Published private(set) var review: [PullRequest] = []
     @Published private(set) var failed = false
     @Published private(set) var loading = false
+    private var previewing = false
+
+    /// For `--render` only: shows these pull requests and reads nothing.
+    func preview(mine: [PullRequest], review: [PullRequest]) { previewing = true; self.mine = mine; self.review = review; failed = false; loading = false }
 
     /// The message when nothing can be read, for the services turned on in Settings.
     var needsSetup: LocalizedStringKey {
@@ -130,7 +134,7 @@ final class PullRequestsService: ObservableObject {
     }
 
     func refresh() {
-        guard !loading else { return }
+        guard !loading, !previewing else { return }
         loading = true
         DispatchQueue.global(qos: .utility).async {
             // Each enabled service contributes its lists; GitHub's pull requests get their checks and review state,
