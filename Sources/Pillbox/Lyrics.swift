@@ -42,7 +42,7 @@ struct LyricsScreenView: View {
 
     var body: some View {
         let idx = Self.currentIndex(music.lyrics, at: music.position)
-        VStack(spacing: 22) {
+        VStack(spacing: Design.Space.xl) {
             Spacer()
             if music.lyrics.isEmpty {
                 Text(verbatim: music.hasTrack ? localized("No synced lyrics for this track") : localized("Nothing playing")).font(Design.text(.display)).foregroundStyle(.secondary)
@@ -53,7 +53,7 @@ struct LyricsScreenView: View {
                             if i == idx { LiveLyricLine(line: music.lyrics[i]) } else { Text(verbatim: music.lyrics[i].text) }
                         }.multilineTextAlignment(.center)
                             .font(Design.text(i == idx ? .jumbo : .display, weight: .bold)).opacity(i == idx ? 1 : 0.35)
-                            .animation(.easeInOut(duration: 0.3), value: idx)
+                            .animation(Motion.standard, value: idx)
                     }
                 }
             }
@@ -61,7 +61,7 @@ struct LyricsScreenView: View {
             Text(verbatim: music.hasTrack ? "\(music.title) · \(music.artist)" : "").font(Design.text(.heading)).foregroundStyle(.secondary)
             Text("Press Esc or click to close").font(Design.label).foregroundStyle(Design.tertiary)
         }
-        .foregroundStyle(.white).padding(60).frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(.white).padding(Design.Space.huge).frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black.opacity(0.94))
         .environment(\.colorScheme, .dark)
     }

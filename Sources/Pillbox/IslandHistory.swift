@@ -40,7 +40,7 @@ struct HomeRecentIslands: View {
     @ObservedObject var history = IslandHistory.shared
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Design.Space.xs) {
             HStack {
                 Text("Recent islands").font(Design.captionStrong).foregroundStyle(.secondary)
                 Spacer()
@@ -52,9 +52,9 @@ struct HomeRecentIslands: View {
                 Text("No island yet").font(Design.bodyMedium).foregroundStyle(.secondary).lineLimit(1)
             }
             ForEach(history.entries.prefix(3)) { entry in
-                HStack(spacing: 8) {
+                HStack(spacing: Design.Space.s) {
                     Image(systemName: entry.symbol).font(Design.body).frame(width: 16)
-                    VStack(alignment: .leading, spacing: 1) {
+                    VStack(alignment: .leading, spacing: Design.Space.hairline) {
                         Text(verbatim: entry.title).font(Design.bodyMedium).lineLimit(1)
                         Text(entry.date, format: .dateTime.hour().minute()).font(Design.caption).foregroundStyle(.secondary)
                     }
@@ -64,7 +64,7 @@ struct HomeRecentIslands: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding(10)
+        .padding(Design.Space.s)
         .background(Design.card, in: RoundedRectangle(cornerRadius: Design.radius, style: .continuous))
     }
 }

@@ -19,8 +19,8 @@ struct HomeTab: View {
     @AppStorage(HomeLayout.gaugesKey) private var gaugesRaw = ""
 
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            VStack(alignment: .leading, spacing: 6) {
+        HStack(alignment: .top, spacing: Design.Space.m) {
+            VStack(alignment: .leading, spacing: Design.Space.xs) {
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
                     Text(ctx.date, format: .dateTime.hour().minute()).font(Design.display)
                 }
@@ -43,7 +43,7 @@ struct HomeTab: View {
                 }
             }.frame(width: 190, alignment: .leading)
 
-            VStack(spacing: 8) {
+            VStack(spacing: Design.Space.s) {
                 ForEach(Array(HomeLayout.parse(cardsRaw, slots: HomeLayout.cardSlots, defaults: HomeLayout.defaultCards).enumerated()), id: \.offset) { _, card in
                     switch card {
                     case .nowPlaying: HomeNowPlaying()
@@ -53,8 +53,8 @@ struct HomeTab: View {
                 }
             }.frame(maxWidth: .infinity)
 
-            VStack(spacing: 8) {
-                HStack(spacing: 8) {
+            VStack(spacing: Design.Space.s) {
+                HStack(spacing: Design.Space.s) {
                     ForEach(Array(HomeLayout.gauges(gaugesRaw).enumerated()), id: \.offset) { _, item in
                         gaugeView(item)
                     }
@@ -69,9 +69,9 @@ struct HomeTab: View {
                     }
                 }
                 let tiles = HomeLayout.parse(tilesRaw, slots: HomeLayout.tileSlots, defaults: HomeLayout.defaultTiles)
-                VStack(spacing: 8) {
+                VStack(spacing: Design.Space.s) {
                     ForEach([0, 3], id: \.self) { row in
-                        HStack(spacing: 8) {
+                        HStack(spacing: Design.Space.s) {
                             ForEach(row..<row + 3, id: \.self) { i in tile(tiles[i]) }
                         }
                     }
@@ -96,7 +96,7 @@ struct HomeTab: View {
     }
 
     private func gauge(_ name: LocalizedStringKey, _ fraction: Double, _ tint: Color, icon: String? = nil, detail: String? = nil) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Design.Space.xs) {
             ZStack {
                 Circle().stroke(tint.opacity(0.2), lineWidth: 5)
                 Circle().trim(from: 0, to: fraction).stroke(tint, style: StrokeStyle(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90))
@@ -104,7 +104,7 @@ struct HomeTab: View {
                 else { Text("\(Int(fraction * 100))").font(Design.text(.label, weight: .semibold, design: .rounded)) }
             }.frame(width: 46, height: 46)
             (Text(name) + Text(verbatim: detail.map { " · " + $0 } ?? "")).font(Design.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
-        }.frame(maxWidth: .infinity).padding(.vertical, 8)
+        }.frame(maxWidth: .infinity).padding(.vertical, Design.Space.s)
         .background(card, in: RoundedRectangle(cornerRadius: Design.radius, style: .continuous))
         .accessibilityElement(children: .ignore).accessibilityLabel(Text(name)).accessibilityValue("\(Int(fraction * 100))%")
     }
@@ -139,14 +139,14 @@ struct HomeTab: View {
 
     private func quick(_ symbol: String, _ title: LocalizedStringKey, active: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 3) {
+            VStack(spacing: Design.Space.hairline) {
                 Image(systemName: symbol).font(Design.icon(.medium)).frame(height: 20)
-                Text(title).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).padding(.horizontal, 2)
+                Text(title).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).padding(.horizontal, Design.Space.hairline)
             }
             .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
             .contentShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
-            .background(active ? Color.orange.opacity(0.30) : card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous).strokeBorder(active ? Color.orange.opacity(0.6) : Design.hairline, lineWidth: 0.5))
+            .background(active ? Status.caution.opacity(0.30) : card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous).strokeBorder(active ? Status.caution.opacity(0.6) : Design.hairline, lineWidth: 0.5))
         }.buttonStyle(.plain)
     }
 }
@@ -156,22 +156,22 @@ struct HomeNowPlaying: View {
     @ObservedObject var music = MusicService.shared
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Design.Space.s) {
             Group {
                 if let a = music.artwork { Image(nsImage: a).resizable() }
                 else { Rectangle().fill(.white.opacity(0.08)).overlay(Image(systemName: "music.note").foregroundStyle(.secondary)) }
             }
             .frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: Design.Space.hairline) {
                 Text(verbatim: music.hasTrack ? music.title : localized(music.automationDenied == nil ? "Nothing playing" : "Music is open")).font(Design.titleStrong).lineLimit(1).minimumScaleFactor(music.hasTrack ? 1 : 0.8)
                 Text(verbatim: music.hasTrack ? music.artist : (music.automationDenied.map { localized("Allow Automation for %@ in Settings", $0.rawValue) } ?? localized("Start Spotify or Apple Music"))).font(Design.label).foregroundStyle(.secondary).lineLimit(music.hasTrack ? 1 : 2)
                 if music.hasTrack {
-                    ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }.frame(height: 4).padding(.top, 4)
+                    ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }.frame(height: 4).padding(.top, Design.Space.xs)
                 }
             }
             Spacer(minLength: 4)
             if music.hasTrack {
-                HStack(spacing: 14) {
+                HStack(spacing: Design.Space.m) {
                     Button { music.previous() } label: { Image(systemName: "backward.fill") }.accessibilityLabel("Previous track")
                     Button { music.playPause() } label: { Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(Design.icon(.medium)) }
                         .accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
@@ -179,7 +179,7 @@ struct HomeNowPlaying: View {
                 }.buttonStyle(.plain).font(Design.body)
             }
         }
-        .padding(10).frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Design.Space.s).frame(maxWidth: .infinity, alignment: .leading)
         .background(card, in: RoundedRectangle(cornerRadius: Design.radius, style: .continuous))
         .contentShape(Rectangle())
         .onTapGesture { NotchModel.shared.tab = .music }
@@ -193,15 +193,15 @@ struct HomeUpNext: View {
 
     var body: some View {
         let upcoming = Array(agenda.events.filter { !$0.allDay && $0.end > Date() }.prefix(3))
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Design.Space.s) {
             SectionHeader("Up next")
             if upcoming.isEmpty {
                 Text(agenda.denied ? "Calendar access is off" : "No upcoming events").font(Design.bodyMedium).foregroundStyle(.secondary).lineLimit(1)
             }
             ForEach(upcoming) { e in
-                HStack(spacing: 8) {
+                HStack(spacing: Design.Space.s) {
                     RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: 3, height: 28)
-                    VStack(alignment: .leading, spacing: 1) {
+                    VStack(alignment: .leading, spacing: Design.Space.hairline) {
                         Text(verbatim: e.title).font(Design.bodyStrong).lineLimit(1)
                         Group {
                             if e.start > Date() { Text(e.start, style: .relative) } else { Text("Now") }
@@ -215,7 +215,7 @@ struct HomeUpNext: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(Design.Space.s).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(card, in: RoundedRectangle(cornerRadius: Design.radius, style: .continuous))
         .contentShape(Rectangle())
         .onTapGesture { NotchModel.shared.tab = .calendar }

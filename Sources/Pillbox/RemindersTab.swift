@@ -13,16 +13,16 @@ struct RemindersTab: View {
             EmptyState(symbol: "checklist", title: "Pillbox needs access to your reminders", actionTitle: "Allow", tint: Tab.reminders.tint) { PermissionsCenter.shared.request(.reminders) }
         } else {
             VStack(spacing: Design.gap) {
-                HStack(spacing: 6) {
+                HStack(spacing: Design.Space.xs) {
                     Image(systemName: "plus.circle.fill").foregroundStyle(Tab.reminders.tint)
                     TextField("Add a reminder, e.g. call mum tomorrow at 9am", text: $rem.draft).textFieldStyle(.plain).font(Design.body).focused($focused)
                         .onSubmit { rem.add() }
                         .keepsIslandOpen(while: focused, in: model)
                 }
-                .padding(.horizontal, 10).padding(.vertical, 6)
+                .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                 .background(Design.card, in: RoundedRectangle(cornerRadius: Design.rowRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: Design.rowRadius, style: .continuous).strokeBorder(Design.hairline, lineWidth: 0.5))
-                HStack(spacing: 4) {
+                HStack(spacing: Design.Space.xs) {
                     ForEach(ReminderFilter.allCases, id: \.self) { f in
                         FilterChip(symbol: f.symbol, label: localized(f.title), selected: filter == f, tint: Tab.reminders.tint) { filter = f }
                     }
@@ -35,15 +35,15 @@ struct RemindersTab: View {
                     EmptyState(symbol: filter.symbol, title: "Nothing here", message: "No reminder matches this filter")
                 } else {
                     ScrollView {
-                        VStack(spacing: 4) {
+                        VStack(spacing: Design.Space.xs) {
                             ForEach(shown) { r in
-                                HStack(spacing: 8) {
+                                HStack(spacing: Design.Space.s) {
                                     Button { rem.complete(r) } label: { Image(systemName: "circle").foregroundStyle(Design.secondary) }.buttonStyle(.plain).accessibilityLabel("Complete")
                                     Text(r.title).lineLimit(1)
                                     Spacer()
                                     if let d = r.due { Text(d, format: .dateTime.day().month(.abbreviated).hour().minute()).foregroundStyle(r.overdue ? .red : Design.secondary) }
                                 }
-                                .font(Design.body).padding(.horizontal, 10).padding(.vertical, 5).rowCard()
+                                .font(Design.body).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).rowCard()
                                 .contextMenu { Button("Complete") { rem.complete(r) } }
                             }
                         }

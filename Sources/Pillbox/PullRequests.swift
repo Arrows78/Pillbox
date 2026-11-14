@@ -171,7 +171,7 @@ struct PullRequestsTab: View {
             } else if svc.loading && svc.mine.isEmpty && svc.review.isEmpty {
                 EmptyState(symbol: "arrow.triangle.pull", title: "Loading pull requests…")
             } else {
-                HStack(alignment: .top, spacing: 12) {
+                HStack(alignment: .top, spacing: Design.Space.m) {
                     column("To review", svc.review)
                     column("Yours", svc.mine)
                 }
@@ -180,31 +180,31 @@ struct PullRequestsTab: View {
     }
 
     private func column(_ title: LocalizedStringKey, _ list: [PullRequest]) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: Design.Space.xs) {
+            HStack(spacing: Design.Space.xs) {
                 SectionHeader(title).fixedSize()
-                if !list.isEmpty { Text(verbatim: "\(list.count)").font(Design.captionStrong).padding(.horizontal, 6).padding(.vertical, 1).background(Design.card, in: Capsule()) }
+                if !list.isEmpty { Text(verbatim: "\(list.count)").font(Design.captionStrong).padding(.horizontal, Design.Space.xs).padding(.vertical, Design.Space.hairline).background(Design.card, in: Capsule()) }
                 Spacer()
                 if svc.loading { ProgressView().controlSize(.mini) }
             }.frame(height: 16)
             ScrollView {
-                VStack(spacing: 4) {
+                VStack(spacing: Design.Space.xs) {
                     if list.isEmpty && !svc.loading {
                         Label("Nothing open", systemImage: "checkmark.circle").font(Design.label).foregroundStyle(Design.tertiary)
-                            .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 10).padding(.vertical, 8)
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.s)
                             .background(RoundedRectangle(cornerRadius: Design.rowRadius, style: .continuous).strokeBorder(Design.hairline, style: StrokeStyle(lineWidth: 1, dash: [3])))
                     }
                     ForEach(Self.byRepo(list), id: \.repo) { group in
-                        SectionHeader(Text(verbatim: group.repo)).lineLimit(1).truncationMode(.middle).padding(.top, 2)
+                        SectionHeader(Text(verbatim: group.repo)).lineLimit(1).truncationMode(.middle).padding(.top, Design.Space.hairline)
                     ForEach(group.items) { pr in
                         Button { if let u = URL(string: pr.url) { NSWorkspace.shared.open(u) } } label: {
-                            VStack(alignment: .leading, spacing: 1) {
+                            VStack(alignment: .leading, spacing: Design.Space.hairline) {
                                 Text(verbatim: pr.title).font(Design.body).lineLimit(1)
-                                HStack(spacing: 6) {
+                                HStack(spacing: Design.Space.xs) {
                                     Text(verbatim: "#\(pr.number)" + (pr.draft ? " · draft" : "")).font(Design.micro).foregroundStyle(.secondary)
                                     PRStateChips(checks: pr.checks, review: pr.review)
                                 }
-                            }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 10).padding(.vertical, 5)
+                            }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                             .rowCard()
                         }.buttonStyle(.plain)
                         .contextMenu {
@@ -237,7 +237,7 @@ struct PRStateChips: View {
     let review: PRReview
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Design.Space.xs) {
             switch checks {
             case .passing: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
             case .failing: Image(systemName: "xmark.circle.fill").foregroundStyle(.red)

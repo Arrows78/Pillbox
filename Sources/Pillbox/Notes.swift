@@ -43,15 +43,15 @@ struct NotesTab: View {
                 EmptyState(symbol: "note.text", title: "No notes yet", message: "Quick notes and to-dos stay here until you check them off")
             } else {
                 ScrollView {
-                    VStack(spacing: 4) {
+                    VStack(spacing: Design.Space.xs) {
                         ForEach(store.notes) { n in
-                            HStack(spacing: 8) {
+                            HStack(spacing: Design.Space.s) {
                                 Button { store.toggle(n) } label: { Image(systemName: n.done ? "checkmark.circle.fill" : "circle").foregroundStyle(n.done ? Color.yellow : Design.secondary) }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(n.done ? "Mark as not done" : "Mark as done"))
                                 Text(n.text).strikethrough(n.done).foregroundStyle(n.done ? Design.secondary : .white).lineLimit(2)
                                 Spacer(minLength: 0)
                                 IconButton(symbol: "trash", label: localized("Delete")) { store.remove(n) }
                             }
-                            .font(Design.body).padding(.leading, 10).padding(.trailing, 4).padding(.vertical, 3).rowCard()
+                            .font(Design.body).padding(.leading, Design.Space.s).padding(.trailing, Design.Space.xs).padding(.vertical, Design.Space.hairline).rowCard()
                             .contextMenu {
                                 Button("Copy") { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(n.text, forType: .string) }
                                 Button(LocalizedStringKey(n.done ? "Mark as not done" : "Mark as done")) { store.toggle(n) }

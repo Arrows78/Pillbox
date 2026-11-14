@@ -56,7 +56,7 @@ struct SettingsAlertsPane: View {
                 SettingsToggle("Brightness island", isOn: $brightnessHUD)
                 SettingsToggle("Extra brightness on XDR screens", "Lifts the built-in XDR screen slightly above standard white. Uses more power.", isOn: $extraBrightness)
                 SettingsRow(title: "Charged island", subtitle: "Shows when the battery reaches this level while plugged in.") {
-                    HStack(spacing: 6) {
+                    HStack(spacing: Design.Space.xs) {
                         Text(verbatim: "\(fullCharge)%").monospacedDigit().foregroundStyle(SettingsStyle.dim)
                         Stepper("", value: $fullCharge, in: 80...100, step: 5).labelsHidden()
                     }
@@ -95,7 +95,7 @@ struct SettingsAlertsPane: View {
                     }.labelsHidden().frame(width: 170)
                 }
                 SettingsRow(title: "Timer sound", subtitle: "Plays when a timer or a focus session ends.") {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Design.Space.s) {
                         Picker("", selection: $timerSound) { ForEach(FocusExport.sounds, id: \.self) { Text(verbatim: $0).tag($0) } }
                             .labelsHidden().frame(width: 130)
                         Button("Try") { NSSound(named: timerSound)?.play() }.controlSize(.small)
@@ -125,7 +125,7 @@ struct SettingsAlertsPane: View {
             SettingsCard(title: "Activity counter") {
                 SettingsToggle("Count clicks, keystrokes and mouse distance", "Needs Input Monitoring. Only totals per day are kept, on this Mac, for 7 days. Never which keys.", isOn: $activityCounter, needs: .inputMonitoring)
                 if activityCounter {
-                    ActivityCounterCard().overlay(alignment: .top) { Rectangle().fill(Color.primary.opacity(0.06)).frame(height: 0.5).padding(.leading, 12) }
+                    ActivityCounterCard().overlay(alignment: .top) { Rectangle().fill(Color.primary.opacity(0.06)).frame(height: 0.5).padding(.leading, Design.Space.m) }
                     SettingsRow(title: "Reset the counts") { Button("Reset", role: .destructive) { ActivityCounter.shared.reset() }.controlSize(.small) }
                 }
             }
@@ -152,12 +152,12 @@ struct IslandKindRow: View {
 
     var body: some View {
         SettingsRow(title: kind.title) {
-            HStack(spacing: 10) {
+            HStack(spacing: Design.Space.s) {
                 Picker("", selection: $priority) {
                     ForEach(Activity.Priority.all, id: \.key) { Text($0.title).tag($0.key) }
                 }
                 .labelsHidden().frame(width: 96).disabled(!on)
-                HStack(spacing: 4) {
+                HStack(spacing: Design.Space.xs) {
                     Text(verbatim: "\(duration.formatted(.number.precision(.fractionLength(0...1)))) s")
                         .monospacedDigit().foregroundStyle(SettingsStyle.dim).frame(width: 52, alignment: .trailing)
                     Stepper("", value: $duration, in: 1...30, step: 0.5).labelsHidden()
@@ -188,7 +188,7 @@ struct AIUsageOrderRows: View {
     var body: some View {
         ForEach(Array(names.enumerated()), id: \.element) { index, name in
             SettingsRow(title: LocalizedStringKey(name)) {
-                HStack(spacing: 6) {
+                HStack(spacing: Design.Space.xs) {
                     Button { move(index, by: -1) } label: { Image(systemName: "chevron.up") }
                         .disabled(index == 0).accessibilityLabel(Text("Move up"))
                     Button { move(index, by: 1) } label: { Image(systemName: "chevron.down") }

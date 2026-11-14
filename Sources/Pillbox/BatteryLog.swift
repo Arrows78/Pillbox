@@ -159,8 +159,8 @@ struct BatteryChartCard: View {
     var now = Date()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: Design.Space.hairline) {
+            HStack(spacing: Design.Space.xs) {
                 if hasBattery { Text(verbatim: "\(level)%").font(Design.text(.label, weight: .semibold, design: .rounded)) }
                 if let r = remaining { Text("\(r) left").foregroundStyle(.secondary) }
                 Spacer(minLength: 0)
@@ -189,7 +189,7 @@ struct BatteryChartCard: View {
                 .overlay { if day.count < 2 { Text("Collecting data…").font(Design.micro).foregroundStyle(.secondary) } }
             }
         }
-        .padding(.horizontal, 8).padding(.vertical, 6)
+        .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
         .background(Design.card, in: RoundedRectangle(cornerRadius: Design.radius, style: .continuous))
         .accessibilityElement(children: .combine)
     }

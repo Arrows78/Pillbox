@@ -161,10 +161,10 @@ struct RecordingStopButton: View {
     var body: some View {
         if let s = rec.since {
             Button { rec.stop() } label: {
-                HStack(spacing: 4) {
+                HStack(spacing: Design.Space.xs) {
                     Image(systemName: "stop.fill").font(Design.icon(.xs))
                     Text(s, style: .timer).font(Design.text(.caption, weight: .semibold, design: .monospaced)).lineLimit(1)
-                }.foregroundStyle(.white).padding(.horizontal, 6).padding(.vertical, 3).background(.red, in: Capsule()).fixedSize()
+                }.foregroundStyle(.white).padding(.horizontal, Design.Space.xs).padding(.vertical, Design.Space.hairline).background(.red, in: Capsule()).fixedSize()
                     .frame(height: 26).contentShape(Rectangle())
             }.buttonStyle(.plain).hoverTip(localized("Stop recording")).accessibilityLabel("Stop recording")
         }

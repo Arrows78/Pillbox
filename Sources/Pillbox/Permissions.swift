@@ -251,9 +251,9 @@ struct PermissionsCard: View {
                 ForEach(PermissionKind.allCases.filter { $0.group == group }) { k in
                     let st = center.states[k] ?? .notDetermined
                     SettingsRow(title: LocalizedStringKey(k.title), subtitle: LocalizedStringKey(k.reason)) {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Design.Space.s) {
                             Image(systemName: st == .granted ? "checkmark.circle.fill" : st == .denied ? "xmark.circle.fill" : "circle.dashed")
-                                .foregroundStyle(st == .granted ? Color.green : st == .denied ? Color.red : Color.secondary)
+                                .foregroundStyle(st == .granted ? Status.positive : st == .denied ? Status.alert : Color.secondary)
                             if st != .granted {
                                 Button(LocalizedStringKey(st == .denied || st == .unavailable ? "Open Settings" : "Allow")) { center.request(k) }.controlSize(.small)
                             }

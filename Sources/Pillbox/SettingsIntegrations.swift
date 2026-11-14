@@ -59,7 +59,7 @@ struct SettingsIntegrationsPane: View {
                     }
                 }
             }
-            SettingsCard { VStack(alignment: .leading, spacing: 8) { QuickActionsEditor() }.padding(12) }
+            SettingsCard { VStack(alignment: .leading, spacing: Design.Space.s) { QuickActionsEditor() }.padding(Design.Space.m) }
             SettingsCard(title: "Ask about screen") {
                 SettingsRow(title: "Anthropic API key", subtitle: keySaved ? "A key is saved in your Keychain" : "No key saved") {
                     HStack {
@@ -73,7 +73,7 @@ struct SettingsIntegrationsPane: View {
             SettingsNote("Only the text recognised in the area you pick is sent to Anthropic, never the picture. Needs Screen Recording.")
             SettingsCard(title: "Terminal") {
                 SettingsRow(title: "Font size", subtitle: "In points, from 10 to 18. Applies to every terminal session.") {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Design.Space.s) {
                         Text(verbatim: "\(terminalFontSize) pt").font(Design.body).monospacedDigit().foregroundStyle(SettingsStyle.dim)
                         Stepper("", value: $terminalFontSize, in: TerminalLook.fontSizes).labelsHidden()
                     }

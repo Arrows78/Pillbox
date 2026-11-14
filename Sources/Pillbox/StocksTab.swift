@@ -9,7 +9,7 @@ struct StocksTab: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Design.Space.s) {
             HStack(spacing: Design.gap) {
                 TextField("Add a symbol (AAPL, ^GSPC, BTC-USD…)", text: $symbol).pillField().focused($focused)
                     .onSubmit { stocks.add(symbol); symbol = "" }
@@ -20,7 +20,7 @@ struct StocksTab: View {
                 EmptyState(symbol: "chart.line.uptrend.xyaxis", title: "Your watchlist is empty", message: "Type a symbol above and press Return")
             } else {
                 ScrollView {
-                    VStack(spacing: 4) {
+                    VStack(spacing: Design.Space.xs) {
                         ForEach(stocks.watchlist, id: \.symbol) { w in row(w) }
                     }
                 }
@@ -31,9 +31,9 @@ struct StocksTab: View {
     private func row(_ watch: Watch) -> some View {
         let quote = stocks.quotes[watch.symbol]
         let up = (quote?.change ?? 0) >= 0
-        return HStack(spacing: 10) {
+        return HStack(spacing: Design.Space.s) {
             VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 4) {
+                HStack(spacing: Design.Space.xs) {
                     Text(watch.symbol).font(Design.bodyStrong)
                     if stocks.pinned == watch.symbol { Image(systemName: "pin.fill").font(Design.icon(.xs)).foregroundStyle(.orange) }
                     if watch.above != nil { Image(systemName: "bell.fill").font(Design.icon(.xs)).foregroundStyle(.yellow) }
@@ -48,7 +48,7 @@ struct StocksTab: View {
                 }.frame(width: 80, alignment: .trailing)
             }
         }
-        .padding(.horizontal, 10).padding(.vertical, 4)
+        .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
         .rowCard()
         .onTapGesture {
             // Symbols such as ^GSPC or BTC-USD need escaping to make a valid address.

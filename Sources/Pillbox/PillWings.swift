@@ -154,7 +154,7 @@ struct WingItemView: View {
                     .foregroundStyle(.white.opacity(0.85))
             }
         case .battery:
-            HStack(spacing: 3) {
+            HStack(spacing: Design.Space.hairline) {
                 Image(systemName: battery.pluggedIn ? "battery.100percent.bolt" : battery.level <= 20 ? "battery.25percent" : "battery.75percent")
                     .font(Design.caption).foregroundStyle(battery.level <= 20 && !battery.pluggedIn ? .red : .white.opacity(0.8))
                 Text(verbatim: "\(battery.level)%").font(Design.text(.caption, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.8))
@@ -166,7 +166,7 @@ struct WingItemView: View {
             }
         case .weather:
             if let t = weather.temperature {
-                HStack(spacing: 3) {
+                HStack(spacing: Design.Space.hairline) {
                     Image(systemName: weather.symbol).font(Design.caption).foregroundStyle(.white.opacity(0.8))
                     Text(verbatim: "\(t)°").font(Design.text(.caption, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.8))
                 }
@@ -212,7 +212,7 @@ struct WingItemView: View {
             else if let d = downloads.items.first { Text(verbatim: DownloadProgress.size(d.bytes)).font(Design.text(.caption, weight: .semibold, design: .monospaced)).foregroundStyle(.blue) }
         case .privacy:
             if privacy.live {
-                HStack(spacing: 4) {
+                HStack(spacing: Design.Space.xs) {
                     if privacy.micLive { Image(systemName: "mic.fill").foregroundStyle(.orange) }
                     if privacy.cameraLive { Image(systemName: "video.fill").foregroundStyle(.green) }
                 }.font(Design.label)

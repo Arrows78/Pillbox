@@ -11,7 +11,7 @@ enum SettingsStyle {
     static let sidebar = NSColor(name: nil) { appearance in
         NSColor.black.withAlphaComponent(appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? 0.18 : 0.04)
     }
-    static let accent = Color(red: 0.357, green: 0.549, blue: 1)
+    static let accent = Identity.blue
     static let dim = Color.primary.opacity(0.45)
 
     /// The window's appearance for the saved theme: nil follows macOS.
@@ -60,16 +60,16 @@ enum SettingsPane: String, CaseIterable, Identifiable {
 
     var tint: Color {
         switch self {
-        case .general: Color(red: 0.557, green: 0.557, blue: 0.576)
-        case .island: Color(red: 0.357, green: 0.549, blue: 1)
-        case .tabs: Color(red: 0.608, green: 0.42, blue: 1)
-        case .alerts: Color(red: 1, green: 0.353, blue: 0.322)
-        case .audio: Color(red: 0.941, green: 0.373, blue: 0.459)
-        case .windows: Color(red: 1, green: 0.624, blue: 0.04)
-        case .integrations: Color(red: 0.745, green: 0.353, blue: 0.949)
-        case .shortcuts: Color(red: 0.173, green: 0.694, blue: 0.737)
-        case .permissions: Color(red: 0.898, green: 0.282, blue: 0.302)
-        case .about: Color(red: 0.357, green: 0.549, blue: 1)
+        case .general: Identity.grey
+        case .island: Identity.blue
+        case .tabs: Identity.violet
+        case .alerts: Identity.red
+        case .audio: Identity.rose
+        case .windows: Identity.amber
+        case .integrations: Identity.purple
+        case .shortcuts: Identity.teal
+        case .permissions: Identity.crimson
+        case .about: Identity.blue
         }
     }
 
@@ -91,9 +91,9 @@ struct SettingsCard<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Design.Space.xs) {
             if let title {
-                Text(title).font(Design.labelStrong).foregroundStyle(SettingsStyle.dim).textCase(.uppercase).padding(.leading, 4)
+                Text(title).font(Design.labelStrong).foregroundStyle(SettingsStyle.dim).textCase(.uppercase).padding(.leading, Design.Space.xs)
             }
             VStack(spacing: 0) { content }
                 .background(Color.primary.opacity(0.05))
@@ -110,8 +110,8 @@ struct SettingsRow<Control: View>: View {
     @ViewBuilder var control: Control
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(alignment: .center, spacing: Design.Space.m) {
+            VStack(alignment: .leading, spacing: Design.Space.hairline) {
                 Text(title).font(Design.title).foregroundStyle(Color.primary.opacity(0.92))
                 if let subtitle {
                     Text(subtitle).font(Design.label).foregroundStyle(SettingsStyle.dim).fixedSize(horizontal: false, vertical: true)
@@ -120,8 +120,8 @@ struct SettingsRow<Control: View>: View {
             Spacer(minLength: 12)
             control
         }
-        .padding(.horizontal, 12).padding(.vertical, 9)
-        .overlay(alignment: .top) { Rectangle().fill(Color.primary.opacity(0.06)).frame(height: 0.5).padding(.leading, 12) }
+        .padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.s)
+        .overlay(alignment: .top) { Rectangle().fill(Color.primary.opacity(0.06)).frame(height: 0.5).padding(.leading, Design.Space.m) }
     }
 }
 
@@ -145,7 +145,7 @@ struct SettingsToggle: View {
             if let needs, PermissionsCenter.shared.state(of: needs) != .granted {
                 Label(localized("Needs %@ permission", needs.title), systemImage: "exclamationmark.triangle.fill")
                     .font(Design.label).foregroundStyle(.orange)
-                    .padding(.horizontal, 12).padding(.bottom, 8)
+                    .padding(.horizontal, Design.Space.m).padding(.bottom, Design.Space.s)
             }
         }
     }
@@ -165,8 +165,8 @@ struct SettingsPage<Content: View>: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: Design.Space.xl) {
+                HStack(spacing: Design.Space.s) {
                     Image(systemName: pane.symbol).font(Design.icon(.medium, weight: .semibold)).foregroundStyle(.white)
                         .frame(width: 28, height: 28).background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(pane.tint.gradient))
                     Text(pane.title).font(Design.text(.titleLarge, weight: .bold)).foregroundStyle(.primary)
@@ -174,10 +174,10 @@ struct SettingsPage<Content: View>: View {
                 content
                 if !(SettingsPane.preferenceKeys[pane] ?? []).isEmpty {
                     Button("Reset this pane", role: .destructive) { pane.resetPreferences() }.controlSize(.small)
-                        .padding(.top, 8)
+                        .padding(.top, Design.Space.s)
                 }
             }
-            .padding(.horizontal, 24).padding(.top, 34).padding(.bottom, 24)
+            .padding(.horizontal, Design.Space.xxl).padding(.top, Design.Space.xxxl).padding(.bottom, Design.Space.xxl)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -191,19 +191,19 @@ struct SettingsSidebar: View {
     private var panes: [SettingsPane] { SettingsPane.matching(query) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Design.Space.hairline) {
             TextField(localized("Search settings"), text: $query)
                 .textFieldStyle(.roundedBorder).controlSize(.small)
-                .padding(.horizontal, 4).padding(.bottom, 8)
+                .padding(.horizontal, Design.Space.xs).padding(.bottom, Design.Space.s)
             ForEach(panes) { p in
                 Button { pane = p } label: {
-                    HStack(spacing: 9) {
+                    HStack(spacing: Design.Space.s) {
                         Image(systemName: p.symbol).font(Design.labelStrong).foregroundStyle(.white)
                             .frame(width: 22, height: 22).background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(p.tint.gradient))
                         Text(p.title).font(Design.title).foregroundStyle(Color.primary.opacity(pane == p ? 1 : 0.8))
                         Spacer()
                     }
-                    .padding(.horizontal, 8).padding(.vertical, 5)
+                    .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                     .background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(Color.primary.opacity(pane == p ? 0.12 : 0)))
                     .contentShape(Rectangle())
                 }
@@ -212,12 +212,12 @@ struct SettingsSidebar: View {
                 if p == .windows { Spacer().frame(height: 8) }
             }
             if panes.isEmpty {
-                Text(localized("No matching settings")).font(Design.body).foregroundStyle(SettingsStyle.dim).padding(.horizontal, 8)
+                Text(localized("No matching settings")).font(Design.body).foregroundStyle(SettingsStyle.dim).padding(.horizontal, Design.Space.s)
             }
             Spacer()
             SettingsSidebarFooter()
         }
-        .padding(.horizontal, 10).padding(.top, 38)
+        .padding(.horizontal, Design.Space.s).padding(.top, Design.Space.xxxl)
         .frame(width: 190)
         .background(Color(nsColor: SettingsStyle.sidebar))
         .onChange(of: query) { _, _ in
@@ -232,16 +232,16 @@ struct SettingsSidebarFooter: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Divider().overlay(Color.primary.opacity(0.08)).padding(.horizontal, 2).padding(.bottom, 10)
-            HStack(spacing: 9) {
+            Divider().overlay(Color.primary.opacity(0.08)).padding(.horizontal, Design.Space.hairline).padding(.bottom, Design.Space.s)
+            HStack(spacing: Design.Space.s) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 30, height: 30)
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: Design.Space.hairline) {
                     Text(verbatim: "Pillbox").font(Design.bodyStrong).foregroundStyle(Color.primary.opacity(0.9))
                     Text(verbatim: localized("Version %@", version)).font(Design.label).foregroundStyle(SettingsStyle.dim)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 6).padding(.bottom, 12)
+            .padding(.horizontal, Design.Space.xs).padding(.bottom, Design.Space.m)
         }
     }
 }

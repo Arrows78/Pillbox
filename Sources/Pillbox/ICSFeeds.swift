@@ -184,7 +184,7 @@ struct CalendarsSettings: View {
                     Button("Remove") { feeds.remove(f) }.controlSize(.small)
                 }
             }
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: Design.Space.xs) {
                 HStack {
                     TextField("Name", text: $name).frame(width: 140)
                     TextField("https://… or webcal://… private .ics link", text: $link)
@@ -192,7 +192,7 @@ struct CalendarsSettings: View {
                 }.controlSize(.small)
                 Text(invalid ? "Check the link: it must start with https:// or webcal://" : "The private address of a Google, Notion, Luma or Outlook calendar. Read every 30 minutes; recurring events show only when the feed expands them.")
                     .font(Design.label).foregroundStyle(invalid ? .orange : SettingsStyle.dim).fixedSize(horizontal: false, vertical: true)
-            }.padding(12)
+            }.padding(Design.Space.m)
         }
     }
 }

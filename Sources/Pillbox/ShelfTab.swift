@@ -21,7 +21,7 @@ struct ShelfTab: View {
                         }.buttonStyle(.plain).rowCard(radius: Design.tileRadius).hoverTip(localized("Add files…")).accessibilityLabel("Add files…")
                     }
                 }
-                HStack(spacing: 6) {
+                HStack(spacing: Design.Space.xs) {
                     let target = shelf.selection.isEmpty ? shelf.items : shelf.selected
                     Button { shelf.airDrop(target) } label: { Label("AirDrop", systemImage: "dot.radiowaves.left.and.right") }.buttonStyle(PillButtonStyle(tint: Tab.shelf.tint.opacity(0.55)))
                     Button("Zip / Unzip") { shelf.zipOrUnzip(target) }.buttonStyle(PillButtonStyle())
@@ -31,7 +31,7 @@ struct ShelfTab: View {
                             ForEach(kinds) { k in Button(LocalizedStringKey(k.rawValue)) { shelf.convert(target.filter { ConvertTarget.targets(for: $0.url).contains(k) }, to: k) } }
                         } label: { Text("Convert").font(Design.labelStrong) }
                             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-                            .padding(.horizontal, 12).padding(.vertical, 5).background(Color.white.opacity(0.12), in: Capsule())
+                            .padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.xs).background(Color.white.opacity(0.12), in: Capsule())
                     }
                     Button("Reveal") { shelf.reveal(target) }.buttonStyle(PillButtonStyle())
                     if target.count == 1, let one = target.first, Annotator.canAnnotate(one.url) { Button("Annotate") { Annotator.open(one.url) }.buttonStyle(PillButtonStyle()) }
@@ -54,15 +54,15 @@ struct ShelfCell: View {
 
     var body: some View {
         let selected = shelf.selection.contains(item.id)
-        VStack(spacing: 4) {
+        VStack(spacing: Design.Space.xs) {
             Image(nsImage: NSWorkspace.shared.icon(forFile: item.path)).resizable().frame(width: 48, height: 48)
             Text(verbatim: item.name).font(Design.caption).lineLimit(2).truncationMode(.middle).multilineTextAlignment(.center)
                 .frame(height: 28, alignment: .top)
         }
-        .padding(.horizontal, 6).frame(maxWidth: .infinity).frame(height: Self.height)
+        .padding(.horizontal, Design.Space.xs).frame(maxWidth: .infinity).frame(height: Self.height)
         .rowCard(radius: Design.tileRadius, selected: selected ? Tab.shelf.tint.opacity(0.3) : nil)
         .overlay(alignment: .topTrailing) {
-            if selected { Image(systemName: "checkmark.circle.fill").font(Design.body).foregroundStyle(Tab.shelf.tint).padding(5) }
+            if selected { Image(systemName: "checkmark.circle.fill").font(Design.body).foregroundStyle(Tab.shelf.tint).padding(Design.Space.xs) }
         }
         .onTapGesture(count: 2) { NSWorkspace.shared.open(item.url) }
         .onTapGesture { if selected { shelf.selection.remove(item.id) } else { shelf.selection.insert(item.id) } }

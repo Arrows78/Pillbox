@@ -23,7 +23,7 @@ struct Keycaps: View {
     let keys: String
     init(_ keys: String) { self.keys = keys }
     var body: some View {
-        HStack(spacing: 3) {
+        HStack(spacing: Design.Space.hairline) {
             ForEach(Array(keys.enumerated()), id: \.offset) { _, k in
                 Text(String(k)).font(Design.text(.body, weight: .medium, design: .rounded)).frame(minWidth: 22, minHeight: 22)
                     .background(Color.primary.opacity(0.1), in: RoundedRectangle(cornerRadius: Design.chipRadius))
@@ -67,7 +67,7 @@ struct TabsPicker: View {
         }
         ForEach(Array(movable.enumerated()), id: \.element) { index, tab in
             SettingsRow(title: LocalizedStringKey(tab.title)) {
-                HStack(spacing: 6) {
+                HStack(spacing: Design.Space.xs) {
                     Button { move(movable, index, by: -1) } label: { Image(systemName: "chevron.up") }
                         .disabled(index == 0).accessibilityLabel(Text("Move up"))
                     Button { move(movable, index, by: 1) } label: { Image(systemName: "chevron.down") }

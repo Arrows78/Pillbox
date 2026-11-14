@@ -109,7 +109,7 @@ struct AwarenessSettings: View {
             if focusBlocking {
                 ForEach(blocked.ids, id: \.self) { id in
                     SettingsRow(title: LocalizedStringKey(BlockedAppsStore.name(id))) {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Design.Space.s) {
                             if let i = BlockedAppsStore.icon(id) { Image(nsImage: i).resizable().frame(width: 18, height: 18) }
                             Button("Remove") { blocked.remove(id) }.controlSize(.small)
                         }

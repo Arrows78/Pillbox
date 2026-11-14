@@ -46,7 +46,7 @@ struct SettingsAudioPane: View {
             }
             SettingsCard(title: "Sounds") {
                 SettingsRow(title: "Typing sounds", subtitle: "A click on every key press, made on the Mac. Needs Input Monitoring. Which keys you press is never kept.") {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Design.Space.s) {
                         Picker("", selection: $typingProfile) { ForEach(TypingSounds.Profile.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: 110)
                         Button("Try") { TypingSounds.shared.preview(TypingSounds.Profile(rawValue: typingProfile) ?? .soft) }.controlSize(.small).disabled(typingProfile == "off")
                     }

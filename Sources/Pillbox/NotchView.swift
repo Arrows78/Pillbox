@@ -69,11 +69,11 @@ struct NotchRootView: View {
         .overlay(alignment: .bottom) {
             if model.dropTargeted && model.expanded {
                 RoundedRectangle(cornerRadius: Design.shellRadius).strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [6]))
-                    .padding(8)
+                    .padding(Design.Space.s)
             }
         }
         .frame(width: NotchModel.windowSize.width, height: NotchModel.windowSize.height, alignment: .top)
-        .animation(.spring(response: 0.38, dampingFraction: 0.8), value: size)
+        .animation(Motion.spring, value: size)
         .onChange(of: wings) { _, _ in NotificationCenter.default.post(name: .notchStateChanged, object: nil) }
         .preferredColorScheme(.dark)
         .environment(\.colorScheme, .dark)
@@ -98,7 +98,7 @@ struct Equalizer: View {
         TimelineView(.animation(minimumInterval: 0.12)) { ctx in
             let t: Double = ctx.date.timeIntervalSinceReferenceDate
             let levels: [Float]? = spectrum.running ? spectrum.bands : nil
-            HStack(alignment: .bottom, spacing: 2) {
+            HStack(alignment: .bottom, spacing: Design.Space.hairline) {
                 ForEach(0..<4, id: \.self) { i in
                     Capsule().fill(.white).frame(width: 3, height: Self.barHeight(index: i, time: t, levels: levels))
                 }
@@ -112,10 +112,10 @@ struct ActivityView: View {
     @ObservedObject var model = NotchModel.shared
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Design.Space.s) {
             if let cg = activity.image?.cgImage(forProposedRect: nil, context: nil, hints: nil) { Image(decorative: cg, scale: 2).resizable().frame(width: 24, height: 24) }
             else { Image(systemName: activity.symbol).font(Design.icon(.medium, weight: .semibold)).foregroundStyle(activity.tint) }
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: Design.Space.hairline) {
                 Text(verbatim: activity.title).font(Design.titleStrong).lineLimit(1)
                 if let s = activity.subtitle { Text(LocalizedStringKey(s)).font(Design.label).foregroundStyle(.secondary).lineLimit(1) }
             }
@@ -138,9 +138,9 @@ struct ActivityView: View {
                     .buttonStyle(.borderedProminent).controlSize(.small)
             }
         }
-        .padding(.horizontal, 18)
+        .padding(.horizontal, Design.Space.l)
         .padding(.top, model.geometry.height)
-        .padding(.bottom, 4)
+        .padding(.bottom, Design.Space.xs)
         .foregroundStyle(.white)
         .onTapGesture { model.dismissActivity() }
     }
@@ -174,7 +174,7 @@ struct ExpandedView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 10) {
+            HStack(spacing: Design.Space.s) {
                 TabStrip()
                 RecordingStopButton()
                 Menu {
@@ -186,18 +186,18 @@ struct ExpandedView: View {
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().hoverTip(localized("Sound output")).accessibilityLabel("Sound output")
                 HeaderButton(symbol: "gearshape.fill", label: localized("Settings")) { SettingsWindow.show() }
             }
-            .padding(.horizontal, 22)
+            .padding(.horizontal, Design.Space.xl)
             .padding(.top, model.geometry.notch ? model.geometry.height + 6 : max(model.geometry.height - 6, 8))
-            .padding(.bottom, 8)
+            .padding(.bottom, Design.Space.s)
             .zIndex(1)
 
-            Rectangle().fill(Design.hairline).frame(height: 0.5).padding(.horizontal, 22)
+            Rectangle().fill(Design.hairline).frame(height: 0.5).padding(.horizontal, Design.Space.xl)
 
             TabContent(tab: model.tab)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(.horizontal, 22)
-            .padding(.top, 10)
-            .padding(.bottom, 16)
+            .padding(.horizontal, Design.Space.xl)
+            .padding(.top, Design.Space.s)
+            .padding(.bottom, Design.Space.l)
             .transition(.opacity)
         }
         .foregroundStyle(.white)
@@ -219,15 +219,15 @@ struct ApprovalView: View {
     @ObservedObject var model = NotchModel.shared
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Design.Space.s) {
+            HStack(spacing: Design.Space.s) {
                 Image(systemName: "hand.raised.fill").foregroundStyle(.orange)
                 Text(verbatim: approval.title).font(Design.titleStrong)
                 Spacer()
             }
             Text(approval.detail).font(Design.text(.label, design: .monospaced)).foregroundStyle(.white.opacity(0.8))
                 .lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
-                .padding(6).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.chipRadius))
+                .padding(Design.Space.xs).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.chipRadius))
             HStack {
                 Button("Ask in terminal") { model.resolveApproval("ask") }
                 Spacer()
@@ -236,7 +236,7 @@ struct ApprovalView: View {
                     .keyboardShortcut(.return, modifiers: [])
             }.controlSize(.small)
         }
-        .padding(.horizontal, 20).padding(.top, model.geometry.height).padding(.bottom, 8)
+        .padding(.horizontal, Design.Space.xl).padding(.top, model.geometry.height).padding(.bottom, Design.Space.s)
         .foregroundStyle(.white)
     }
 }

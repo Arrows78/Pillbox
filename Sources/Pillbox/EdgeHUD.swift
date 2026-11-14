@@ -45,7 +45,7 @@ final class EdgeModel: ObservableObject {
 struct EdgeBarView: View {
     @ObservedObject var model: EdgeModel
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Design.Space.s) {
             GeometryReader { g in
                 ZStack(alignment: .bottom) {
                     Capsule().fill(.white.opacity(0.2))
@@ -54,7 +54,7 @@ struct EdgeBarView: View {
             }.frame(width: 8)
             Image(systemName: model.symbol).font(Design.icon(.medium)).foregroundStyle(.white)
         }
-        .padding(.vertical, 12).frame(width: EdgeHUD.barSize.width, height: EdgeHUD.barSize.height)
+        .padding(.vertical, Design.Space.m).frame(width: EdgeHUD.barSize.width, height: EdgeHUD.barSize.height)
         .background(.black.opacity(0.85), in: RoundedRectangle(cornerRadius: Design.shellRadius))
         .environment(\.colorScheme, .dark)
     }

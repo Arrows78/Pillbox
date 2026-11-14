@@ -243,11 +243,11 @@ struct AnnotatorView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 10) {
+            HStack(spacing: Design.Space.s) {
                 Picker("Tool", selection: $m.tool) {
                     ForEach(Mark.Kind.allCases) { k in Image(systemName: k.symbol).help(LocalizedStringKey(k.title)).accessibilityLabel(LocalizedStringKey(k.title)).tag(k) }
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
-                HStack(spacing: 4) {
+                HStack(spacing: Design.Space.xs) {
                     ForEach(Annotator.colors.indices, id: \.self) { i in
                         Circle().fill(Color(nsColor: Annotator.colors[i])).frame(width: 16, height: 16)
                             .overlay(Circle().strokeBorder(Color.primary, lineWidth: m.color == i ? 2 : 0.5))
@@ -262,7 +262,7 @@ struct AnnotatorView: View {
                 Button("Copy") { m.copy() }.keyboardShortcut("c", modifiers: [.command, .shift])
                 Button("Save") { m.save() }.keyboardShortcut("s").buttonStyle(.borderedProminent)
             }
-            .controlSize(.small).padding(.horizontal, 12).padding(.vertical, 8)
+            .controlSize(.small).padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.s)
             Divider()
             GeometryReader { geo in
                 let k = min(geo.size.width / m.size.width, geo.size.height / m.size.height)

@@ -112,10 +112,10 @@ struct TeleprompterView: View {
     @ObservedObject var store = PrompterStore.shared
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Design.Space.s) {
             if tele.editing {
                 TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) })).font(Design.text(.subtitle)).scrollContentBackground(.hidden)
-                    .padding(6).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
+                    .padding(Design.Space.xs).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
             } else {
                 GeometryReader { g in
                     Text(verbatim: tele.script).font(Design.text(.titleLarge, weight: .semibold)).multilineTextAlignment(.center)
@@ -126,7 +126,7 @@ struct TeleprompterView: View {
                         .overlay {
                             if !tele.running {
                                 Label("Click to resume", systemImage: "play.fill").font(Design.labelStrong)
-                                    .padding(.horizontal, 10).padding(.vertical, 5).background(.black.opacity(0.75), in: Capsule())
+                                    .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).background(.black.opacity(0.75), in: Capsule())
                             }
                         }
                         .contentShape(Rectangle())
@@ -134,7 +134,7 @@ struct TeleprompterView: View {
                 }
                 .accessibilityAddTraits(.isButton).accessibilityLabel(LocalizedStringKey(tele.running ? "Pause" : "Play"))
             }
-            HStack(spacing: 14) {
+            HStack(spacing: Design.Space.m) {
                 Button { tele.editing.toggle() } label: { Image(systemName: tele.editing ? "checkmark" : "pencil") }.accessibilityLabel(LocalizedStringKey(tele.editing ? "Done editing" : "Edit script"))
                 if !tele.editing {
                     Button { tele.restart() } label: { Image(systemName: "backward.end.fill") }.accessibilityLabel("Restart")
@@ -148,7 +148,7 @@ struct TeleprompterView: View {
             }.buttonStyle(.plain).font(Design.title)
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 10)
+        .padding(.horizontal, Design.Space.l).padding(.top, Design.Space.m).padding(.bottom, Design.Space.s)
         .frame(width: Teleprompter.panelWidth, height: Teleprompter.panelHeight)
         .background(UnevenRoundedRectangle(bottomLeadingRadius: Design.shellRadius, bottomTrailingRadius: Design.shellRadius).fill(.black))
         .environment(\.colorScheme, .dark)

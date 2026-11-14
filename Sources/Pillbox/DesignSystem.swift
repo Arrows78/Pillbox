@@ -52,6 +52,55 @@ enum Design {
     static let display = Font.system(size: 32, weight: .semibold, design: .rounded)
 }
 
+extension Design {
+    /// Spacing on a 4 pt grid, with a 2 pt step for hairlines. A value between two steps takes the lower one: the island is dense.
+    enum Space {
+        static let hairline: CGFloat = 2
+        static let xs: CGFloat = 4
+        static let s: CGFloat = 8
+        static let m: CGFloat = 12
+        static let l: CGFloat = 16
+        static let xl: CGFloat = 20
+        static let xxl: CGFloat = 24
+        static let xxxl: CGFloat = 32
+        static let huge: CGFloat = 40
+    }
+}
+
+/// Semantic colours: a state says what it means, the value comes from here.
+enum Status {
+    static let alert = Color.red
+    static let caution = Color.orange
+    static let positive = Color.green
+    static let info = Color.blue
+}
+
+/// Identity colours: each Settings pane and the teleprompter keep one, written once here.
+enum Identity {
+    static let blue = Color(red: 0.357, green: 0.549, blue: 1)
+    static let grey = Color(red: 0.557, green: 0.557, blue: 0.576)
+    static let violet = Color(red: 0.608, green: 0.42, blue: 1)
+    static let red = Color(red: 1, green: 0.353, blue: 0.322)
+    static let rose = Color(red: 0.941, green: 0.373, blue: 0.459)
+    static let amber = Color(red: 1, green: 0.624, blue: 0.04)
+    static let purple = Color(red: 0.745, green: 0.353, blue: 0.949)
+    static let teal = Color(red: 0.173, green: 0.694, blue: 0.737)
+    static let crimson = Color(red: 0.898, green: 0.282, blue: 0.302)
+    static let lilac = Color(red: 0.78, green: 0.45, blue: 1)
+}
+
+/// Motion of the island: one curve per kind of change, so a hover, a panel and a spring move alike everywhere.
+enum Motion {
+    /// Hover and selection: a short ease-out.
+    static let quick = Animation.easeOut(duration: 0.12)
+    /// Panels and rows that slide or fade in: a standard ease-in-out.
+    static let standard = Animation.easeInOut(duration: 0.25)
+    /// Slow pulses and progress that should not catch the eye.
+    static let slow = Animation.easeInOut(duration: 0.8)
+    /// Springs for the island's own shape changes.
+    static let spring = Animation.spring(response: 0.34, dampingFraction: 0.8)
+}
+
 /// Every text size of the island, by role. A view asks for a role and gives the weight and the design it needs.
 enum TextRole: CGFloat {
     case micro = 8, caption = 10, label = 11, body = 12, title = 13, subtitle = 14, heading = 16, titleLarge = 20, display = 32, hero = 40, jumbo = 56
@@ -264,7 +313,7 @@ extension Tab {
         case .shelf: .cyan
         case .launcher: .indigo
         case .terminal: .green
-        case .prompter: Color(red: 0.78, green: 0.45, blue: 1)
+        case .prompter: Identity.lilac
         case .calendar: .red
         }
     }

@@ -14,16 +14,16 @@ struct ClipboardHistory: View {
     var body: some View {
         VStack(spacing: Design.gap) {
             HStack(spacing: Design.gap) {
-                HStack(spacing: 6) {
+                HStack(spacing: Design.Space.xs) {
                     Image(systemName: "magnifyingglass").font(Design.label).foregroundStyle(Design.secondary)
                     TextField("Search text and screenshots", text: $clip.query).textFieldStyle(.plain).font(Design.body).focused($focused)
                     if !clip.query.isEmpty {
                         Button { clip.query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Design.secondary) }.buttonStyle(.plain).accessibilityLabel("Clear search")
                     }
                 }
-                .padding(.horizontal, 10).frame(height: 28)
+                .padding(.horizontal, Design.Space.s).frame(height: 28)
                 .background(Design.card, in: Capsule()).overlay(Capsule().strokeBorder(Design.hairline, lineWidth: 0.5))
-                HStack(spacing: 2) {
+                HStack(spacing: Design.Space.hairline) {
                     ForEach(ClipFilter.allCases) { f in
                         FilterChip(symbol: f.symbol, label: localized(f.label), selected: clip.filter == f, tint: Tab.clipboard.tint) { clip.filter = f }
                     }
@@ -40,7 +40,7 @@ struct ClipboardHistory: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: Design.gap) {
                         ForEach(items) { item in ClipCard(item: item) }
-                    }.padding(.trailing, 24)
+                    }.padding(.trailing, Design.Space.xxl)
                 }.trailingFade()
             }
         }
@@ -68,7 +68,7 @@ struct SnippetsView: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Design.Space.m) {
             VStack(spacing: Design.gap) {
                 ClipboardModePicker(mode: $mode)
                 TextField("Name", text: $store.draftName).pillField().focused($focused)
@@ -82,17 +82,17 @@ struct SnippetsView: View {
                 EmptyState(symbol: "text.quote", title: "No snippets yet", message: "Save text you paste often, then paste it from the palette")
             } else {
                 ScrollView {
-                    VStack(spacing: 4) {
+                    VStack(spacing: Design.Space.xs) {
                         ForEach(store.snippets) { sn in
                             HStack {
-                                VStack(alignment: .leading, spacing: 1) {
+                                VStack(alignment: .leading, spacing: Design.Space.hairline) {
                                     Text(sn.name).font(Design.bodyMedium).lineLimit(1)
                                     Text(sn.text).font(Design.caption).foregroundStyle(Design.secondary).lineLimit(1)
                                 }
                                 Spacer()
                                 IconButton(symbol: "trash", label: localized("Delete")) { store.remove(sn) }
                             }
-                            .padding(.leading, 10).padding(.trailing, 4).padding(.vertical, 4).rowCard()
+                            .padding(.leading, Design.Space.s).padding(.trailing, Design.Space.xs).padding(.vertical, Design.Space.xs).rowCard()
                             .onTapGesture { store.paste(sn) }
                             .contextMenu {
                                 Button("Paste") { store.paste(sn) }
@@ -112,9 +112,9 @@ struct ClipCard: View {
     @State private var hovering = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Design.Space.xs) {
             content.frame(width: 156, alignment: .topLeading).frame(maxHeight: .infinity, alignment: .topLeading).clipped()
-            HStack(spacing: 5) {
+            HStack(spacing: Design.Space.xs) {
                 Image(systemName: item.secret == true ? "key.fill" : kindSymbol).foregroundStyle(Design.secondary)
                     .hoverTip(item.secret == true ? localized("Secret item") : nil)
                 if item.pinned { Image(systemName: "pin.fill").foregroundStyle(.orange) }
@@ -131,7 +131,7 @@ struct ClipCard: View {
                 }
             }.font(Design.micro).frame(height: 14)
         }
-        .padding(10).rowCard(radius: Design.tileRadius)
+        .padding(Design.Space.s).rowCard(radius: Design.tileRadius)
         .onHover { hovering = $0 }
         .onTapGesture(count: 2) { clip.paste(item) }
         .onTapGesture { clip.copy(item); NotchModel.shared.show(Activity(symbol: "doc.on.doc.fill", title: localized("Copied"), duration: 1.2)) }
@@ -181,7 +181,7 @@ struct ClipCard: View {
         } else if let t = item.text {
             switch ClipboardService.kind(of: t) {
             case .color(let swatch, let hex):
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Design.Space.xs) {
                     RoundedRectangle(cornerRadius: Design.chipRadius).fill(Color(nsColor: swatch)).overlay(RoundedRectangle(cornerRadius: Design.chipRadius).strokeBorder(Design.hairline, lineWidth: 0.5))
                         .frame(maxHeight: 96)
                     Text(hex.uppercased()).font(Design.label.weight(.medium).monospaced())
@@ -190,7 +190,7 @@ struct ClipCard: View {
                         .font(Design.caption.monospaced()).foregroundStyle(Design.secondary)
                 }
             default:
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: Design.Space.hairline) {
                     Text(t.trimmingCharacters(in: .whitespacesAndNewlines)).font(Design.label).lineLimit(9)
                     if t.count > 140 { Text("\(t.count) chars · \(t.split(whereSeparator: \.isWhitespace).count) words").font(Design.micro).foregroundStyle(Design.secondary) }
                 }

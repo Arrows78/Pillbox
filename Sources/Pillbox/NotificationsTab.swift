@@ -32,16 +32,16 @@ struct NotificationsTab: View {
                         .textFieldStyle(.roundedBorder).controlSize(.small)
                     if apps.count > 1 {
                         ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 4) {
+                            HStack(spacing: Design.Space.xs) {
                                 FilterChip(symbol: "tray.full", label: localized("All"), selected: app == nil, tint: Tab.notifications.tint) { app = nil }
                                 ForEach(apps, id: \.self) { id in
                                     Button { app = app == id ? nil : id } label: {
-                                        HStack(spacing: 4) {
+                                        HStack(spacing: Design.Space.xs) {
                                             if let i = BlockedAppsStore.icon(id) { Image(nsImage: i).resizable().frame(width: 14, height: 14) }
                                             Text(verbatim: Self.name(id)).font(Design.captionMedium).lineLimit(1)
                                             Text(verbatim: "\(items.filter { $0.app == id }.count)").font(Design.micro).foregroundStyle(Design.secondary)
                                         }
-                                        .padding(.horizontal, 8).frame(height: 22)
+                                        .padding(.horizontal, Design.Space.s).frame(height: 22)
                                         .foregroundStyle(app == id ? Tab.notifications.tint : .white.opacity(0.75))
                                         .background(app == id ? Tab.notifications.tint.opacity(0.22) : .white.opacity(0.06), in: Capsule())
                                     }.buttonStyle(.plain).accessibilityAddTraits(app == id ? .isSelected : [])
@@ -50,11 +50,11 @@ struct NotificationsTab: View {
                         }.frame(height: 22)
                     }
                     ScrollView {
-                        VStack(spacing: 4) {
+                        VStack(spacing: Design.Space.xs) {
                             ForEach(shown) { n in
-                                HStack(spacing: 8) {
+                                HStack(spacing: Design.Space.s) {
                                     if let i = BlockedAppsStore.icon(n.app) { Image(nsImage: i).resizable().frame(width: 22, height: 22) }
-                                    VStack(alignment: .leading, spacing: 1) {
+                                    VStack(alignment: .leading, spacing: Design.Space.hairline) {
                                         HStack {
                                             Text(verbatim: n.title.isEmpty ? Self.name(n.app) : n.title).font(Design.bodyStrong).lineLimit(1)
                                             Spacer()
@@ -64,7 +64,7 @@ struct NotificationsTab: View {
                                         if n.app == MessageReply.app { SMSReplyField(sender: n.sender) }
                                     }
                                 }
-                                .padding(.horizontal, 10).padding(.vertical, 5).frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).frame(maxWidth: .infinity, alignment: .leading)
                                 .rowCard()
                                 .onTapGesture { if n.app != MessageReply.app { open(n.app) } }
                                 .contextMenu {

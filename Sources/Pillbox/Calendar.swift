@@ -106,18 +106,18 @@ struct CalendarTab: View {
     var body: some View {
         Group {
             if model.denied {
-                VStack(spacing: 8) {
+                VStack(spacing: Design.Space.s) {
                     Image(systemName: "calendar.badge.exclamationmark").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
                     Text("Calendar access is off").foregroundStyle(.secondary)
                     Button("Allow Calendar Access") { PermissionsCenter.shared.request(.calendar) }.buttonStyle(PillButtonStyle(tint: .red))
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                VStack(spacing: 8) {
+                VStack(spacing: Design.Space.s) {
                     header
                     if adding {
                         NewEventForm { adding = false }
                     } else if days.isEmpty {
-                        VStack(spacing: 6) {
+                        VStack(spacing: Design.Space.xs) {
                             Image(systemName: "calendar").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
                             Text(week ? "No events this week" : "No events today or tomorrow").foregroundStyle(.secondary)
                             if !feeds.failed.isEmpty {
@@ -126,7 +126,7 @@ struct CalendarTab: View {
                         }.frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
                         ScrollView {
-                            VStack(alignment: .leading, spacing: 10) {
+                            VStack(alignment: .leading, spacing: Design.Space.s) {
                                 ForEach(days, id: \.offset) { day in
                                     SectionHeader(Text(verbatim: dayTitle(day)))
                                     ForEach(day.events) { row($0) }
@@ -141,7 +141,7 @@ struct CalendarTab: View {
     }
 
     private var header: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Design.Space.s) {
             Picker("", selection: $week) {
                 Text("Two days").tag(false)
                 Text("Week").tag(true)
@@ -181,9 +181,9 @@ struct CalendarTab: View {
     }
 
     private func row(_ e: AgendaEvent) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Design.Space.s) {
             RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: 4, height: 30)
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: Design.Space.hairline) {
                 Text(verbatim: e.title).font(Design.bodyMedium).lineLimit(1)
                 Text(verbatim: e.allDay ? localized("All day") : "\(e.start.formatted(date: .omitted, time: .shortened)) – \(e.end.formatted(date: .omitted, time: .shortened))")
                     .font(Design.caption).foregroundStyle(.secondary)
@@ -194,7 +194,7 @@ struct CalendarTab: View {
             }
         }
         .opacity(e.end < Date() && !e.allDay ? 0.4 : 1)
-        .padding(8).background(Design.card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+        .padding(Design.Space.s).background(Design.card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
     }
 }
 
@@ -208,14 +208,14 @@ struct NewEventForm: View {
     @State private var error: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Design.Space.s) {
             TextField("Event title", text: $title).textFieldStyle(.roundedBorder)
-            HStack(spacing: 8) {
+            HStack(spacing: Design.Space.s) {
                 DatePicker("", selection: $day, displayedComponents: .date).labelsHidden()
                 Text("Start").font(Design.label).foregroundStyle(.secondary)
                 DatePicker("", selection: $time, displayedComponents: .hourAndMinute).labelsHidden()
             }
-            HStack(spacing: 8) {
+            HStack(spacing: Design.Space.s) {
                 Picker("", selection: $minutes) {
                     Text(localized("%d min", 30)).tag(30)
                     Text(localized("%d min", 60)).tag(60)

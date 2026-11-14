@@ -9,9 +9,9 @@ struct SettingsAboutPane: View {
 
     var body: some View {
         SettingsPage(pane: .about) {
-            HStack(spacing: 16) {
+            HStack(spacing: Design.Space.l) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 64, height: 64)
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: Design.Space.hairline) {
                     Text(verbatim: "Pillbox").font(Design.text(.titleLarge, weight: .bold))
                     Text(verbatim: localized("Version %@", Diagnostics.version)).font(Design.body).foregroundStyle(SettingsStyle.dim)
                     Text("A notch island for macOS: music, timers, clipboard, files and system alerts.").font(Design.body).foregroundStyle(Color.primary.opacity(0.6))
@@ -41,7 +41,7 @@ struct SettingsAboutPane: View {
             }
             SettingsCard(title: "Privacy") {
                 Text("Pillbox has no account and no analytics. It only uses the network when you use a feature: synced lyrics (LRCLIB), weather (Open-Meteo), stock quotes (Yahoo Finance), Spotify album art, Ask about screen (the recognised text only, to Anthropic, with your own key) and Check for updates (GitHub). Everything else stays on this Mac.")
-                    .font(Design.body).foregroundStyle(Color.primary.opacity(0.7)).fixedSize(horizontal: false, vertical: true).padding(12)
+                    .font(Design.body).foregroundStyle(Color.primary.opacity(0.7)).fixedSize(horizontal: false, vertical: true).padding(Design.Space.m)
             }
         }
     }

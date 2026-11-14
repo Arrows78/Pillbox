@@ -56,13 +56,13 @@ struct ShortcutsGrid: View {
     var query = ""
     var body: some View {
         ScrollView {
-            if svc.names.isEmpty { EmptyState(symbol: "bolt", title: "No shortcuts found. Create some in the Shortcuts app.").padding(.top, 12) }
+            if svc.names.isEmpty { EmptyState(symbol: "bolt", title: "No shortcuts found. Create some in the Shortcuts app.").padding(.top, Design.Space.m) }
             LazyVGrid(columns: tileColumns, spacing: Design.gap) {
                 ForEach(LauncherFilter.filter(svc.names, query: query) { $0 }, id: \.self) { n in
                     Button { svc.run(n) } label: {
-                        VStack(spacing: 3) {
+                        VStack(spacing: Design.Space.hairline) {
                             Image(systemName: svc.running == n ? "hourglass" : "bolt.fill").font(Design.icon(.large)).foregroundStyle(.orange).frame(width: 46, height: 46)
-                            Text(verbatim: n).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.middle).padding(.horizontal, 4)
+                            Text(verbatim: n).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.middle).padding(.horizontal, Design.Space.xs)
                         }
                         .frame(maxWidth: .infinity).frame(height: tileHeight)
                         .rowCard(radius: Design.tileRadius)
@@ -80,13 +80,13 @@ struct LauncherActionsGrid: View {
     var body: some View {
         ScrollView {
             if store.actions.isEmpty { Text("Add shell commands, links and web mini-apps in Settings › Quick actions").font(Design.label).foregroundStyle(Design.tertiary).frame(maxWidth: .infinity, alignment: .leading) }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: 6)], spacing: 6) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: Design.Space.xs)], spacing: Design.Space.xs) {
                 ForEach(LauncherFilter.filter(store.actions, query: query) { $0.name }) { a in
                     Button { store.run(a) } label: {
-                        HStack(spacing: 6) {
+                        HStack(spacing: Design.Space.xs) {
                             Image(systemName: a.kind == .shell ? "terminal" : a.kind == .web ? "macwindow" : "link").foregroundStyle(.orange)
                             Text(verbatim: a.name).lineLimit(1)
-                        }.font(Design.label).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 8).padding(.vertical, 7)
+                        }.font(Design.label).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                         .rowCard()
                     }.buttonStyle(.plain).contextMenu { Button("Remove") { store.remove(a) } }
                 }
@@ -108,14 +108,14 @@ struct AppsGrid: View {
         ScrollView {
             if store.paths.isEmpty {
                 Text("Pin the apps you open most with +, drag to reorder").font(Design.label).foregroundStyle(Design.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 2)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, Design.Space.hairline)
             }
             LazyVGrid(columns: tileColumns, spacing: Design.gap) {
                 ForEach(shown, id: \.self) { path in
-                    VStack(spacing: 3) {
+                    VStack(spacing: Design.Space.hairline) {
                         Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable().frame(width: 46, height: 46)
                         Text(Self.name(path))
-                            .font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.middle).padding(.horizontal, 4)
+                            .font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.middle).padding(.horizontal, Design.Space.xs)
                     }
                     .frame(maxWidth: .infinity).frame(height: tileHeight)
                     .rowCard(radius: Design.tileRadius)

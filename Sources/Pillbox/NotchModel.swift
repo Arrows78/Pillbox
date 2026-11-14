@@ -211,14 +211,14 @@ final class NotchModel: ObservableObject {
     func expand(_ tab: Tab? = nil) {
         if let tab { self.tab = tab }
         if !expanded { Haptics.tap(); panelSize = PanelSize.of(self.tab) }
-        withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) { expanded = true }
+        withAnimation(Motion.spring) { expanded = true }
         NotificationCenter.default.post(name: .notchStateChanged, object: nil)
     }
 
     func collapse() {
         pinnedOpen = false
         if expanded { Haptics.tap() }
-        withAnimation(.spring(response: 0.34, dampingFraction: 0.85)) { expanded = false }
+        withAnimation(Motion.spring) { expanded = false }
         NotificationCenter.default.post(name: .notchStateChanged, object: nil)
     }
 
@@ -246,7 +246,7 @@ final class NotchModel: ObservableObject {
         activityTask?.cancel()
         guard let a = queue.current else { return }
         IslandHistory.shared.record(a)
-        withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) { self.activity = a }
+        withAnimation(Motion.spring) { self.activity = a }
         NotificationCenter.default.post(name: .notchStateChanged, object: nil)
         activityTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(a.duration * 1_000_000_000))
@@ -261,7 +261,7 @@ final class NotchModel: ObservableObject {
     func requestApproval(tool: String, detail: String, agent: String? = nil, timeout: TimeInterval = 120, respond: @escaping (String) -> Void) {
         resolveApproval("ask")   // a newer request supersedes the previous one
         approvalTask?.cancel()
-        withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) { approval = Approval(tool: tool, detail: detail, agent: agent, respond: respond) }
+        withAnimation(Motion.spring) { approval = Approval(tool: tool, detail: detail, agent: agent, respond: respond) }
         NotificationCenter.default.post(name: .notchStateChanged, object: nil)
         NSSound(named: "Pop")?.play()
         approvalTask = Task { [weak self] in
@@ -274,7 +274,7 @@ final class NotchModel: ObservableObject {
     func resolveApproval(_ decision: String) {
         guard let a = approval else { return }
         approvalTask?.cancel()
-        withAnimation(.spring(response: 0.34, dampingFraction: 0.85)) { approval = nil }
+        withAnimation(Motion.spring) { approval = nil }
         NotificationCenter.default.post(name: .notchStateChanged, object: nil)
         a.respond(decision)
     }
@@ -283,7 +283,7 @@ final class NotchModel: ObservableObject {
         queue.advance()
         if queue.current != nil { present(); return }
         activityTask?.cancel()
-        withAnimation(.spring(response: 0.34, dampingFraction: 0.85)) { activity = nil }
+        withAnimation(Motion.spring) { activity = nil }
         NotificationCenter.default.post(name: .notchStateChanged, object: nil)
     }
 }

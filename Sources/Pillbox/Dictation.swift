@@ -184,7 +184,7 @@ final class DictationService: ObservableObject {
             return
         }
         NotchModel.shared.collapse()
-        withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) { active = true }
+        withAnimation(Motion.spring) { active = true }
         NotificationCenter.default.post(name: .notchStateChanged, object: nil)
         escape = HotKey(keyCode: UInt32(kVK_Escape), modifiers: 0, id: Self.escapeID) { DictationService.shared.finish() }
     }
@@ -227,7 +227,7 @@ final class DictationService: ObservableObject {
         deliverTask?.cancel(); deliverTask = nil
         escape?.unregister(); escape = nil
         finishing = false; meter.level = 0
-        withAnimation(.spring(response: 0.34, dampingFraction: 0.85)) { active = false }
+        withAnimation(Motion.spring) { active = false }
         NotificationCenter.default.post(name: .notchStateChanged, object: nil)
     }
 }
@@ -237,13 +237,13 @@ struct DictationLevelBars: View {
     private static let weights: [Float] = [0.55, 0.85, 1, 0.75, 0.5]
 
     var body: some View {
-        HStack(alignment: .center, spacing: 2) {
+        HStack(alignment: .center, spacing: Design.Space.hairline) {
             ForEach(0..<Self.weights.count, id: \.self) { i in
                 Capsule().fill(.red).frame(width: 3, height: 4 + 14 * CGFloat(meter.level * Self.weights[i]))
             }
         }
         .frame(width: 23, height: 18)
-        .animation(.easeOut(duration: 0.1), value: meter.level)
+        .animation(Motion.quick, value: meter.level)
         .accessibilityHidden(true)
     }
 }
@@ -254,7 +254,7 @@ struct DictationView: View {
     @ObservedObject var model = NotchModel.shared
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Design.Space.s) {
             Image(systemName: "mic.fill").font(Design.icon(.medium, weight: .semibold)).foregroundStyle(.red)
             DictationLevelBars(meter: dictation.meter)
             let t = dictation.text.full
@@ -269,9 +269,9 @@ struct DictationView: View {
             Button { dictation.finish() } label: { Image(systemName: "checkmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(.green) }
                 .buttonStyle(.plain).accessibilityLabel("Done")
         }
-        .padding(.horizontal, 18)
+        .padding(.horizontal, Design.Space.l)
         .padding(.top, model.geometry.height)
-        .padding(.bottom, 4)
+        .padding(.bottom, Design.Space.xs)
         .foregroundStyle(.white)
     }
 }

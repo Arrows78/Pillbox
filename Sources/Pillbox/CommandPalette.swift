@@ -247,7 +247,7 @@ struct PaletteView: View {
         let cmds = model.commands
         VStack(spacing: 0) {
             TextField("Command, app, math, f file or w window…", text: $model.query)
-                .textFieldStyle(.plain).font(Design.text(.heading)).padding(14).focused($focus)
+                .textFieldStyle(.plain).font(Design.text(.heading)).padding(Design.Space.m).focused($focus)
                 .onSubmit { run(cmds) }
                 .onChange(of: model.query) { _, _ in model.selection = 0 }
                 .onKeyPress(.downArrow) { model.selection = min(model.selection + 1, cmds.count - 1); return .handled }
@@ -262,11 +262,11 @@ struct PaletteView: View {
                 }
             Divider()
             ScrollView {
-                VStack(spacing: 2) {
+                VStack(spacing: Design.Space.hairline) {
                     ForEach(Array(cmds.enumerated()), id: \.element.id) { i, c in
                         if let title = model.sectionTitles[i] {
                             Text(verbatim: title).font(Design.captionStrong).foregroundStyle(Design.secondary).textCase(.uppercase)
-                                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.top, i == 0 ? 0 : 6)
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.m).padding(.top, i == 0 ? 0 : 6)
                                 .accessibilityAddTraits(.isHeader)
                         }
                         HStack {
@@ -275,11 +275,11 @@ struct PaletteView: View {
                             Spacer()
                             if let shortcut = c.shortcut { Keycaps(shortcut).opacity(0.7) }
                         }
-                            .padding(.horizontal, 12).padding(.vertical, 6)
+                            .padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.xs)
                             .background(i == model.selection ? Color.accentColor.opacity(0.3) : .clear, in: RoundedRectangle(cornerRadius: Design.chipRadius))
                             .contentShape(Rectangle()).onTapGesture { model.selection = i; run(cmds) }
                     }
-                }.padding(6)
+                }.padding(Design.Space.xs)
             }
         }
         .frame(width: 560, height: 360)

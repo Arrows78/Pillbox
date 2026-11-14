@@ -13,7 +13,7 @@ struct MusicTab: View {
             EmptyState(symbol: "music.note.list", title: "Nothing playing", message: "Start Spotify or Apple Music",
                        actionTitle: AppVolumeService.supported ? "App volume" : nil, action: AppVolumeService.supported ? { mixer.showing = true } : nil)
         } else {
-            HStack(spacing: 14) {
+            HStack(spacing: Design.Space.m) {
                 Group {
                     if let a = music.artwork { Image(nsImage: a).resizable() }
                     else { Rectangle().fill(card).overlay(Image(systemName: "music.note")) }
@@ -22,16 +22,16 @@ struct MusicTab: View {
                 .shadow(color: .black.opacity(0.6), radius: 10, y: 4)
                 .onTapGesture { music.openPlayer() }
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Design.Space.xs) {
                     Text(music.title).font(Design.text(.titleLarge, weight: .bold)).lineLimit(1)
                     Text(music.artist).font(Design.body).foregroundStyle(.secondary).lineLimit(1)
                     if let lyric = music.currentLine {
                         LiveLyricLine(line: lyric).font(Design.bodyMedium).lineLimit(2)
-                            .id(lyric.id).transition(.opacity).animation(.easeInOut(duration: 0.25), value: lyric.id)
+                            .id(lyric.id).transition(.opacity).animation(Motion.standard, value: lyric.id)
                     }
                     Spacer(minLength: 0)
                     ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }
-                    HStack(spacing: 6) {
+                    HStack(spacing: Design.Space.xs) {
                         Image(systemName: music.volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill").font(Design.micro).foregroundStyle(.secondary)
                         Slider(value: Binding(get: { Double(music.volume) }, set: { music.setVolume(Int($0.rounded())) }), in: 0...100)
                             .controlSize(.mini).accessibilityLabel(Text("Volume"))
@@ -39,7 +39,7 @@ struct MusicTab: View {
                     HStack {
                         Text(TimerService.format(music.position)); Spacer(); Text(TimerService.format(music.duration))
                     }.font(Design.text(.micro, design: .monospaced)).foregroundStyle(.secondary)
-                    HStack(spacing: 26) {
+                    HStack(spacing: Design.Space.xxl) {
                         Spacer()
                         Button { music.previous() } label: { Image(systemName: "backward.fill") }.accessibilityLabel("Previous track")
                         Button { music.playPause() } label: {
@@ -64,7 +64,7 @@ struct AppVolumeView: View {
     @ObservedObject var mixer = AppVolumeService.shared
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Design.Space.xs) {
             HStack {
                 Label("App volume", systemImage: "slider.horizontal.3").font(Design.bodyStrong)
                 Spacer()
@@ -75,7 +75,7 @@ struct AppVolumeView: View {
                 Text("No app is playing sound").font(Design.label).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                let rows = VStack(spacing: 4) { ForEach(mixer.apps) { AppVolumeRow(app: $0) } }
+                let rows = VStack(spacing: Design.Space.xs) { ForEach(mixer.apps) { AppVolumeRow(app: $0) } }
                 if mixer.apps.count > 4 { ScrollView { rows }.scrollIndicators(.never) } else { rows; Spacer(minLength: 0) }
             }
         }
@@ -92,14 +92,14 @@ struct AppVolumeRow: View {
     var body: some View {
         let muted = mixer.isMuted(app.id), g = mixer.gain(app.id)
         let shaped = mixer.equalizer(app.id).contains { $0 != 0 }
-        VStack(spacing: 6) {
-            HStack(spacing: 8) {
+        VStack(spacing: Design.Space.xs) {
+            HStack(spacing: Design.Space.s) {
                 Group {
                     if let i = app.icon { Image(nsImage: i).resizable() } else { Image(systemName: "app.fill").resizable() }
                 }.frame(width: 18, height: 18)
                 Text(verbatim: app.name).font(Design.labelMedium).lineLimit(1).frame(width: 120, alignment: .leading)
                 Button { mixer.toggleMute(app.id) } label: {
-                    Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill").foregroundStyle(muted ? Color.red : .white.opacity(0.7))
+                    Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill").foregroundStyle(muted ? Status.alert : .white.opacity(0.7))
                         .frame(width: 18)
                 }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(muted ? "Unmute" : "Mute")).hoverTip(localized(muted ? "Unmute" : "Mute"))
                 VolumeBar(value: Double(muted ? 0 : g) / Double(AppVolumeMath.maxGain)) { mixer.setGain(Float($0) * AppVolumeMath.maxGain, for: app.id) }
@@ -113,7 +113,7 @@ struct AppVolumeRow: View {
             .frame(height: 26)
             if editing {
                 ForEach(0..<3, id: \.self) { i in
-                    HStack(spacing: 8) {
+                    HStack(spacing: Design.Space.s) {
                         Text(LocalizedStringKey(["Bass", "Mid", "Treble"][i])).font(Design.captionMedium).frame(width: 120, alignment: .leading)
                         Slider(value: band(i), in: -12...12).controlSize(.small)
                         Text(verbatim: String(format: "%+.0f dB", mixer.equalizer(app.id)[i])).font(Design.text(.caption, design: .monospaced)).foregroundStyle(.secondary)
@@ -122,7 +122,7 @@ struct AppVolumeRow: View {
                 }
             }
         }
-        .padding(.horizontal, 8).padding(.vertical, editing ? 6 : 0)
+        .padding(.horizontal, Design.Space.s).padding(.vertical, editing ? 6 : 0)
         .background(card, in: RoundedRectangle(cornerRadius: Design.rowRadius))
     }
 

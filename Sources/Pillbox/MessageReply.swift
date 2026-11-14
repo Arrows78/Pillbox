@@ -58,7 +58,7 @@ struct SMSReplyField: View {
     @State private var status: String?
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: Design.Space.xs) {
             TextField(localized("Reply"), text: $text)
                 .textFieldStyle(.plain).font(Design.label).onSubmit(send)
             if let status { Text(verbatim: status).font(Design.micro).foregroundStyle(.orange).lineLimit(1) }
@@ -66,7 +66,7 @@ struct SMSReplyField: View {
                 .buttonStyle(.plain).disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
                 .accessibilityLabel(Text("Send reply"))
         }
-        .padding(.top, 2)
+        .padding(.top, Design.Space.hairline)
     }
 
     private func send() {

@@ -21,9 +21,9 @@ struct AIUsageTab: View {
             let index = min(selected, usage.providers.count - 1)
             let provider = usage.providers[index]
             let unit = UsageUnit(rawValue: provider.unit) ?? .tokens
-            HStack(alignment: .top, spacing: 14) {
+            HStack(alignment: .top, spacing: Design.Space.m) {
                 // One row per tool: a list scales to any number of tools, where a segmented control overflowed.
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Design.Space.xs) {
                     ForEach(Array(usage.providers.indices), id: \.self) { i in
                         providerRow(usage.providers[i], selected: i == index) { selected = i }
                     }
@@ -53,10 +53,10 @@ struct AIUsageTab: View {
     private func detail(_ provider: ProviderUsage, unit: UsageUnit) -> some View {
         let windowMinutes = provider.limitWindowMinutes ?? Self.defaultLimitMinutes
         let peak = max(provider.days.map(\.tokens).max() ?? 1, 1)
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Design.Space.s) {
             Label(provider.name, systemImage: provider.symbol).font(Design.titleStrong).lineLimit(1)
             if let percent = provider.limitPercent {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Design.Space.hairline) {
                     HStack {
                         Group { if windowMinutes >= 7 * 24 * 60 { Text("Monthly limit") } else { Text("\(windowMinutes / 60)h limit") } }.foregroundStyle(.secondary)
                         Spacer()
@@ -64,7 +64,7 @@ struct AIUsageTab: View {
                     }.font(Design.label)
                     ProgressBar(value: percent, total: 100).tint(.orange)   // read-only: the limit is not ours to change
                     if let resets = provider.limitResetsAt { Text("Resets \(resets, style: .relative)").font(Design.micro).foregroundStyle(.secondary) }
-                }.padding(8).rowCard()
+                }.padding(Design.Space.s).rowCard()
             }
             if unit == .requests {
                 stat("Used this month", provider.today)
@@ -78,7 +78,7 @@ struct AIUsageTab: View {
             }
             Spacer(minLength: 0)
             if unit != .requests {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Design.Space.xs) {
                     SectionHeader({
                         switch unit {
                         case .edits: Text("AI-written code edits per day")
@@ -86,10 +86,10 @@ struct AIUsageTab: View {
                         case .tokens: Text("Tokens per day (cache reads excluded)")
                         }
                     }())
-                    HStack(alignment: .bottom, spacing: 8) {
+                    HStack(alignment: .bottom, spacing: Design.Space.s) {
                         ForEach(Array(provider.days.enumerated()), id: \.offset) { _, day in
-                            VStack(spacing: 3) {
-                                Capsule().fill(Color.orange.opacity(day.tokens > 0 ? 1 : 0.15)).frame(width: 18, height: 6 + 60 * CGFloat(day.tokens) / CGFloat(peak))
+                            VStack(spacing: Design.Space.hairline) {
+                                Capsule().fill(Status.caution.opacity(day.tokens > 0 ? 1 : 0.15)).frame(width: 18, height: 6 + 60 * CGFloat(day.tokens) / CGFloat(peak))
                                 Text(day.label).font(Design.micro).foregroundStyle(.secondary)
                             }
                         }

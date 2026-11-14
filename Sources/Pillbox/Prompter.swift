@@ -140,15 +140,15 @@ struct PrompterTab: View {
     @ObservedObject var tele = Teleprompter.shared
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
+        HStack(alignment: .top, spacing: Design.Space.m) {
+            VStack(alignment: .leading, spacing: Design.Space.xs) {
                 HStack {
                     SectionHeader("Scripts")
                     Spacer()
                     Button { store.add() } label: { Image(systemName: "plus") }.buttonStyle(.plain).accessibilityLabel("New script")
                 }
                 ScrollView {
-                    VStack(spacing: 2) {
+                    VStack(spacing: Design.Space.hairline) {
                         ForEach(store.scripts) { s in
                             Button { store.selected = s.id } label: {
                                 ListRow(title: s.title, selected: store.selected == s.id, accent: Tab.prompter.tint) {
@@ -163,29 +163,29 @@ struct PrompterTab: View {
             }
             .frame(width: 150)
 
-            VStack(spacing: 8) {
+            VStack(spacing: Design.Space.s) {
                 if store.current != nil {
                     TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) }))
                         .font(Design.text(.subtitle)).scrollContentBackground(.hidden)
-                        .padding(6).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+                        .padding(Design.Space.xs).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
                 } else {
-                    VStack(spacing: 6) {
+                    VStack(spacing: Design.Space.xs) {
                         Image(systemName: "text.alignleft").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
                         Text("No script yet").foregroundStyle(.secondary)
                     }.frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                HStack(spacing: 8) {
+                HStack(spacing: Design.Space.s) {
                     HStack(spacing: 0) {
                         ForEach(PrompterSpeed.allCases, id: \.self) { sp in
                             let on = PrompterSpeed.nearest(tele.speed) == sp
                             Button { tele.speed = sp.points } label: {
-                                Text(verbatim: sp.title).font(Design.labelStrong).frame(maxWidth: .infinity).padding(.vertical, 5)
+                                Text(verbatim: sp.title).font(Design.labelStrong).frame(maxWidth: .infinity).padding(.vertical, Design.Space.xs)
                                     .background(on ? Color.white.opacity(0.2) : .clear, in: Capsule())
                                     .foregroundStyle(on ? .white : .white.opacity(0.5))
                             }.buttonStyle(.plain)
                         }
                     }
-                    .padding(2).background(Color.white.opacity(0.08), in: Capsule())
+                    .padding(Design.Space.hairline).background(Color.white.opacity(0.08), in: Capsule())
                     Button { tele.voice.toggle() } label: {
                         Image(systemName: tele.voice ? "mic.fill" : "mic.slash.fill").frame(width: 30, height: 26)
                             .background(tele.voice ? Color.pink.opacity(0.3) : Color.white.opacity(0.08), in: Capsule())

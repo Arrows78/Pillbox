@@ -161,9 +161,9 @@ struct HourlyStrip: View {
 
     var body: some View {
         if !weather.hours.isEmpty {
-            HStack(spacing: 6) {
+            HStack(spacing: Design.Space.xs) {
                 ForEach(weather.hours.prefix(6)) { h in
-                    VStack(spacing: 1) {
+                    VStack(spacing: Design.Space.hairline) {
                         Text(h.hour, format: .dateTime.hour()).font(Design.micro).foregroundStyle(.secondary)
                         Text(verbatim: "\(h.temperature)°").font(Design.captionMedium)
                         Text(verbatim: h.rainChance >= 20 ? "\(h.rainChance)%" : " ").font(Design.text(.micro)).foregroundStyle(.blue)

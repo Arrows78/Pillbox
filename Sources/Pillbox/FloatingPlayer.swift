@@ -22,7 +22,7 @@ struct FloatingPlayerView: View {
 
     var body: some View {
         let side = CGFloat(size)
-        VStack(spacing: 8) {
+        VStack(spacing: Design.Space.s) {
             Group {
                 if let a = music.artwork { Image(nsImage: a).resizable().scaledToFill() } else { Rectangle().fill(.white.opacity(0.1)).overlay(Image(systemName: "music.note")) }
             }
@@ -31,18 +31,18 @@ struct FloatingPlayerView: View {
                 switch swipeAction(dx: v.translation.width, dy: v.translation.height) { case .next: music.next(); case .previous: music.previous(); case nil: break }
             })
             .accessibilityLabel(Text(verbatim: music.title)).accessibilityHint("Swipe to change track")
-            VStack(spacing: 2) {
+            VStack(spacing: Design.Space.hairline) {
                 Text(verbatim: music.hasTrack ? music.title : localized("Nothing playing")).font(side > 250 ? Design.text(.heading, weight: .semibold) : Design.text(.title, weight: .semibold)).lineLimit(1)
                 Text(verbatim: music.artist).font(side > 250 ? Design.text(.subtitle) : Design.text(.label)).foregroundStyle(.secondary).lineLimit(1)
             }
             ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }.frame(width: side)
-            HStack(spacing: 26) {
+            HStack(spacing: Design.Space.xxl) {
                 Button { music.previous() } label: { Image(systemName: "backward.fill") }.accessibilityLabel("Previous track")
                 Button { music.playPause() } label: { Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(Design.icon(.large)) }.accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
                 Button { music.next() } label: { Image(systemName: "forward.fill") }.accessibilityLabel("Next track")
             }.buttonStyle(.plain)
         }
-        .foregroundStyle(.white).padding(16)
+        .foregroundStyle(.white).padding(Design.Space.l)
         .background(.black.opacity(0.88), in: RoundedRectangle(cornerRadius: Design.islandRadius))
         .contextMenu {
             ForEach(PlayerSize.allCases) { s in Button { size = s.rawValue } label: { Text(verbatim: (s.rawValue == size ? "✓ " : "") + s.title) } }

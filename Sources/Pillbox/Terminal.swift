@@ -170,10 +170,10 @@ struct TerminalTab: View {
     @ObservedObject var store = TerminalSessions.shared
 
     var body: some View {
-        VStack(spacing: 6) {
-            HStack(spacing: 6) {
+        VStack(spacing: Design.Space.xs) {
+            HStack(spacing: Design.Space.xs) {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 4) {
+                    HStack(spacing: Design.Space.xs) {
                         ForEach(store.sessions, id: \.id) { session in sessionChip(session) }
                         Button { store.add() } label: { Image(systemName: "plus").font(Design.captionStrong).frame(width: 22, height: 20) }
                             .buttonStyle(.plain).help(localized("New terminal session"))
@@ -192,14 +192,14 @@ struct TerminalTab: View {
 
     private func sessionChip(_ session: TerminalSession) -> some View {
         let selected = session.id == store.selectedID
-        return HStack(spacing: 5) {
+        return HStack(spacing: Design.Space.xs) {
             Text(localized("Session %lld", session.number)).font(selected ? Design.labelStrong : Design.label)
             if store.sessions.count > 1 {
                 Button { store.close(session.id) } label: { Image(systemName: "xmark").font(Design.icon(.xs, weight: .bold)).frame(width: 14, height: 14) }
                     .buttonStyle(.plain).help(localized("Close this session"))
             }
         }
-        .padding(.horizontal, 9).padding(.vertical, 4)
+        .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
         .background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(Color.white.opacity(selected ? 0.18 : 0.06)))
         .contentShape(Rectangle())
         .onTapGesture { store.select(session.id) }

@@ -36,14 +36,14 @@ struct DesktopWidgetView: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Design.Space.s) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(ctx.date, format: .dateTime.hour().minute()).font(Design.text(.hero, weight: .semibold, design: .rounded))
                     Spacer()
                     if let t = weather.temperature { Label("\(t)°", systemImage: weather.symbol).symbolRenderingMode(.multicolor).font(Design.icon(.medium)) }
                 }
                 Text(ctx.date, format: .dateTime.weekday(.wide).day().month(.wide)).font(Design.body).foregroundStyle(.secondary)
-                HStack(spacing: 14) {
+                HStack(spacing: Design.Space.m) {
                     ForEach(Self.zones, id: \.self) { id in
                         VStack(spacing: 0) {
                             Text(verbatim: id.split(separator: "/").last.map { $0.replacingOccurrences(of: "_", with: " ") } ?? id).font(Design.micro).foregroundStyle(.secondary)
@@ -56,7 +56,7 @@ struct DesktopWidgetView: View {
                         .font(Design.label).foregroundStyle(.secondary)
                 }
             }
-            .padding(16).frame(width: 330, alignment: .leading)
+            .padding(Design.Space.l).frame(width: 330, alignment: .leading)
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Design.shellRadius))
         }
         .environment(\.colorScheme, .dark)

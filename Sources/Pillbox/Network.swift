@@ -26,7 +26,7 @@ struct NetworkLine: View {
     var samples: [NetSample]
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: Design.Space.xs) {
             Text("↓ \(NetworkRate.format(down))  ↑ \(NetworkRate.format(up))").font(Design.text(.caption, design: .monospaced)).foregroundStyle(.secondary)
                 .lineLimit(1).minimumScaleFactor(0.75).layoutPriority(1)
             NetSparkline(samples: samples)
@@ -44,7 +44,7 @@ struct NetSparkline: View {
             // The window is the last 10 minutes ending now, so a short history sits at the right edge's past, not stretched.
             let windowStart = Date().addingTimeInterval(-NetworkRate.historyWindow)
             let peak = max(samples.map { max($0.down, $0.up) }.max() ?? 0, 1_000)
-            for (key, color) in [(\NetSample.down, Color.blue), (\NetSample.up, Color.orange)] {
+            for (key, color) in [(\NetSample.down, Status.info), (\NetSample.up, Status.caution)] {
                 var p = Path()
                 for (i, s) in samples.enumerated() {
                     let x = CGFloat(s.t.timeIntervalSince(windowStart) / NetworkRate.historyWindow) * size.width

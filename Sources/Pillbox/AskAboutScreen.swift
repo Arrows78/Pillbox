@@ -70,9 +70,9 @@ struct AskView: View {
     let close: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Design.Space.s) {
             ScrollView { Text(verbatim: m.text.isEmpty ? "—" : m.text).font(Design.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
-                .frame(height: 110).padding(8).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
+                .frame(height: 110).padding(Design.Space.s).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
             HStack {
                 Button("Copy text") { Pasteboard.copy(m.text) }
                 Button("Search") { if let r = WebSearch.resolve(String(m.text.prefix(120))) { NSWorkspace.shared.open(r.url) } }
@@ -93,7 +93,7 @@ struct AskView: View {
                 Text("Add an Anthropic API key in Settings to ask questions. Only the recognised text is sent.").font(.caption).foregroundStyle(.secondary)
             }
         }
-        .padding(14).frame(width: 520).foregroundStyle(.white).background(.black).environment(\.colorScheme, .dark)
+        .padding(Design.Space.m).frame(width: 520).foregroundStyle(.white).background(.black).environment(\.colorScheme, .dark)
     }
 }
 

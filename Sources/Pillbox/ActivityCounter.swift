@@ -227,24 +227,24 @@ struct ActivityCounterCard: View {
         let week = counter.log.lastWeek(ending: Date())
         let today = week.last ?? ActivityDay(day: "")
         let top = max(week.map(metric.value).max() ?? 0, 1)
-        HStack(alignment: .bottom, spacing: 18) {
-            HStack(spacing: 6) {
+        HStack(alignment: .bottom, spacing: Design.Space.l) {
+            HStack(spacing: Design.Space.xs) {
                 ForEach(ActivityMetric.allCases) { m in
                     Button { metric = m } label: {
-                        VStack(alignment: .leading, spacing: 3) {
+                        VStack(alignment: .leading, spacing: Design.Space.hairline) {
                             Label(m.title, systemImage: m.symbol).font(Design.captionMedium).foregroundStyle(SettingsStyle.dim).lineLimit(1)
                             Text(verbatim: m.text(today)).font(Design.text(.heading, weight: .semibold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .frame(width: 88, alignment: .leading)
-                        .padding(.horizontal, 8).padding(.vertical, 6)
+                        .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                         .background(metric == m ? SettingsStyle.accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: Design.rowRadius))
                     }.buttonStyle(.plain)
                 }
             }
             Spacer(minLength: 0)
-            HStack(alignment: .bottom, spacing: 5) {
+            HStack(alignment: .bottom, spacing: Design.Space.xs) {
                 ForEach(week, id: \.day) { d in
-                    VStack(spacing: 3) {
+                    VStack(spacing: Design.Space.hairline) {
                         RoundedRectangle(cornerRadius: Design.barRadius)
                             .fill(d.day == today.day ? SettingsStyle.accent : SettingsStyle.accent.opacity(0.45))
                             .frame(width: 12, height: max(2, 40 * metric.value(d) / top))
@@ -255,7 +255,7 @@ struct ActivityCounterCard: View {
             }
             .frame(height: 56, alignment: .bottom)
         }
-        .padding(12)
+        .padding(Design.Space.m)
         .onReceive(tick) { _ in counter.flush() }
     }
 
