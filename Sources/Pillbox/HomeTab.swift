@@ -158,27 +158,33 @@ struct HomeNowPlaying: View {
     @ObservedObject var music = MusicService.shared
 
     var body: some View {
-        HStack(spacing: Design.Space.s) {
-            Group {
-                if let a = music.artwork { Image(nsImage: a).resizable() }
-                else { Rectangle().fill(Fill.base).overlay(Image(systemName: "music.note").foregroundStyle(.secondary)) }
-            }
-            .frame(width: Design.Size.s64, height: Design.Size.s64).clipShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
-            VStack(alignment: .leading, spacing: Design.Space.hairline) {
-                Text(verbatim: music.hasTrack ? music.title : localized(music.automationDenied == nil ? "Nothing playing" : "Music is open")).font(Design.titleStrong).lineLimit(1).minimumScaleFactor(music.hasTrack ? 1 : 0.8)
-                Text(verbatim: music.hasTrack ? music.artist : (music.automationDenied.map { localized("Allow Automation for %@ in Settings", $0.rawValue) } ?? localized("Start Spotify or Apple Music"))).font(Design.label).foregroundStyle(.secondary).lineLimit(music.hasTrack ? 1 : 2)
-                if music.hasTrack {
-                    ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }.frame(height: Design.Size.s4).padding(.top, Design.Space.xs)
+        // The text takes the whole width beside the cover; the controls sit under it and the progress runs along the bottom of the card.
+        // Side by side, the three buttons left the title about 90 points, and it read "Blue…".
+        VStack(spacing: Design.Space.xs) {
+            HStack(spacing: Design.Space.s) {
+                Group {
+                    if let a = music.artwork { Image(nsImage: a).resizable() }
+                    else { Rectangle().fill(Fill.base).overlay(Image(systemName: "music.note").foregroundStyle(.secondary)) }
                 }
+                .frame(width: Design.Size.s56, height: Design.Size.s56).clipShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+                VStack(alignment: .leading, spacing: Design.Space.xs) {
+                    VStack(alignment: .leading, spacing: Design.Space.hairline) {
+                        Text(verbatim: music.hasTrack ? music.title : localized(music.automationDenied == nil ? "Nothing playing" : "Music is open")).font(Design.titleStrong).lineLimit(1).minimumScaleFactor(music.hasTrack ? 1 : 0.8)
+                        Text(verbatim: music.hasTrack ? music.artist : (music.automationDenied.map { localized("Allow Automation for %@ in Settings", $0.rawValue) } ?? localized("Start Spotify or Apple Music"))).font(Design.label).foregroundStyle(.secondary).lineLimit(music.hasTrack ? 1 : 2)
+                    }
+                    if music.hasTrack {
+                        HStack(spacing: Design.Space.s) {
+                            Button { music.previous() } label: { Image(systemName: "backward.fill").frame(width: Design.Size.s28, height: Design.Size.s20) }.accessibilityLabel("Previous track")
+                            Button { music.playPause() } label: { Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(Design.icon(.medium)).frame(width: Design.Size.s28, height: Design.Size.s20) }
+                                .accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
+                            Button { music.next() } label: { Image(systemName: "forward.fill").frame(width: Design.Size.s28, height: Design.Size.s20) }.accessibilityLabel("Next track")
+                        }.buttonStyle(.plain).font(Design.body)
+                    }
+                }
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 4)
             if music.hasTrack {
-                HStack(spacing: Design.Space.m) {
-                    Button { music.previous() } label: { Image(systemName: "backward.fill") }.accessibilityLabel("Previous track")
-                    Button { music.playPause() } label: { Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(Design.icon(.medium)) }
-                        .accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
-                    Button { music.next() } label: { Image(systemName: "forward.fill") }.accessibilityLabel("Next track")
-                }.buttonStyle(.plain).font(Design.body)
+                ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }.frame(height: Design.Size.s4)
             }
         }
         .padding(Design.Space.s).frame(maxWidth: .infinity, alignment: .leading)
