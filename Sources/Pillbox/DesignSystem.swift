@@ -245,7 +245,10 @@ struct FilterChip: View {
 }
 
 extension Tab {
-    /// Accent of the tab: tints its selected icon in the bar.
+    /// Accent of the tab: tints its selected icon in the bar and its selection in the tab.
+    /// One colour per tab, chosen for what the tab means: red for what alerts or records (Notifications, Calendar),
+    /// orange for time (Timer), green for prices and terminals, blue for tasks, purple for AI, pink for music.
+    /// A new tab takes a colour that no tab in its family uses.
     var tint: Color {
         switch self {
         case .home: .white
