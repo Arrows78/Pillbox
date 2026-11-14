@@ -236,7 +236,7 @@ struct SettingsSidebarFooter: View {
             HStack(spacing: 9) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 30, height: 30)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(verbatim: "Pillbox").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.9))
+                    Text(verbatim: "Pillbox").font(Design.bodyStrong).foregroundStyle(Color.primary.opacity(0.9))
                     Text(verbatim: localized("Version %@", version)).font(Design.label).foregroundStyle(SettingsStyle.dim)
                 }
                 Spacer(minLength: 0)

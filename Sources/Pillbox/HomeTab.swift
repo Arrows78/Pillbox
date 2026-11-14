@@ -202,7 +202,7 @@ struct HomeUpNext: View {
                 HStack(spacing: 8) {
                     RoundedRectangle(cornerRadius: 2).fill(e.color).frame(width: 3, height: 28)
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(verbatim: e.title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
+                        Text(verbatim: e.title).font(Design.bodyStrong).lineLimit(1)
                         Group {
                             if e.start > Date() { Text(e.start, style: .relative) } else { Text("Now") }
                         }.font(Design.caption).foregroundStyle(.secondary).lineLimit(1)

@@ -66,7 +66,7 @@ struct AppVolumeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Label("App volume", systemImage: "slider.horizontal.3").font(.system(size: 12, weight: .semibold))
+                Label("App volume", systemImage: "slider.horizontal.3").font(Design.bodyStrong)
                 Spacer()
                 Button { mixer.showing = false } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.5)) }
                     .buttonStyle(.plain).accessibilityLabel("Close").hoverTip(localized("Close"))
@@ -97,7 +97,7 @@ struct AppVolumeRow: View {
                 Group {
                     if let i = app.icon { Image(nsImage: i).resizable() } else { Image(systemName: "app.fill").resizable() }
                 }.frame(width: 18, height: 18)
-                Text(verbatim: app.name).font(.system(size: 11, weight: .medium)).lineLimit(1).frame(width: 120, alignment: .leading)
+                Text(verbatim: app.name).font(Design.labelMedium).lineLimit(1).frame(width: 120, alignment: .leading)
                 Button { mixer.toggleMute(app.id) } label: {
                     Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill").foregroundStyle(muted ? Color.red : .white.opacity(0.7))
                         .frame(width: 18)
@@ -114,7 +114,7 @@ struct AppVolumeRow: View {
             if editing {
                 ForEach(0..<3, id: \.self) { i in
                     HStack(spacing: 8) {
-                        Text(LocalizedStringKey(["Bass", "Mid", "Treble"][i])).font(.system(size: 10, weight: .medium)).frame(width: 120, alignment: .leading)
+                        Text(LocalizedStringKey(["Bass", "Mid", "Treble"][i])).font(Design.captionMedium).frame(width: 120, alignment: .leading)
                         Slider(value: band(i), in: -12...12).controlSize(.small)
                         Text(verbatim: String(format: "%+.0f dB", mixer.equalizer(app.id)[i])).font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
                             .frame(width: 48, alignment: .trailing)

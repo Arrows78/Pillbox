@@ -232,7 +232,7 @@ struct ActivityCounterCard: View {
                 ForEach(ActivityMetric.allCases) { m in
                     Button { metric = m } label: {
                         VStack(alignment: .leading, spacing: 3) {
-                            Label(m.title, systemImage: m.symbol).font(.system(size: 10, weight: .medium)).foregroundStyle(SettingsStyle.dim).lineLimit(1)
+                            Label(m.title, systemImage: m.symbol).font(Design.captionMedium).foregroundStyle(SettingsStyle.dim).lineLimit(1)
                             Text(verbatim: m.text(today)).font(.system(size: 17, weight: .semibold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .frame(width: 88, alignment: .leading)

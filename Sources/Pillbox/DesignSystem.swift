@@ -32,6 +32,10 @@ enum Design {
     static let labelStrong = Font.system(size: 11, weight: .semibold)
     static let bodyMedium = Font.system(size: 12, weight: .medium)
     static let titleStrong = Font.system(size: 13, weight: .semibold)
+    static let captionMedium = Font.system(size: 10, weight: .medium)
+    static let labelMedium = Font.system(size: 11, weight: .medium)
+    static let bodyStrong = Font.system(size: 12, weight: .semibold)
+    static let titleMedium = Font.system(size: 13, weight: .medium)
     /// Smallest text: the minute marks of a clock, the counters on a badge.
     static let micro = Font.system(size: 8)
     /// Figures of a card: the value of a stat, a gauge's reading.
@@ -52,7 +56,7 @@ struct EmptyState: View {
     var body: some View {
         VStack(spacing: 6) {
             Image(systemName: symbol).font(.system(size: 24, weight: .medium)).foregroundStyle(Design.secondary).frame(height: 28)
-            Text(title).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.8))
+            Text(title).font(Design.titleMedium).foregroundStyle(.white.opacity(0.8))
             if let message { Text(message).font(Design.label).foregroundStyle(Design.secondary) }
             if let actionTitle, let action {
                 Button(actionTitle, action: action).buttonStyle(PillButtonStyle(tint: tint == .white ? nil : tint.opacity(0.85))).padding(.top, 4)
@@ -166,7 +170,7 @@ struct HeaderGlyph: View {
     @State private var hovering = false
 
     var body: some View {
-        Image(systemName: symbol).font(.system(size: 12, weight: .semibold))
+        Image(systemName: symbol).font(Design.bodyStrong)
             .foregroundStyle(hovering ? tint : tint.opacity(0.5))
             .frame(width: 26, height: 26)
             .background(.white.opacity(hovering ? 0.1 : 0), in: Circle())
@@ -387,7 +391,7 @@ struct PillSegmented<T: Hashable>: View {
                     withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { selection = option }
                 } label: {
                     Text(label(option))
-                        .font(.system(size: 11, weight: .medium))
+                        .font(Design.labelMedium)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 5)
                         .foregroundStyle(selection == option ? .white : .white.opacity(0.6))
@@ -447,7 +451,7 @@ struct HoverTip: ViewModifier {
             .onDisappear { pending?.cancel(); shown = false }
             .overlay(alignment: .bottom) {
                 if shown, let text {
-                    Text(verbatim: text).font(.system(size: 11, weight: .medium)).foregroundStyle(.white).lineLimit(1).fixedSize()
+                    Text(verbatim: text).font(Design.labelMedium).foregroundStyle(.white).lineLimit(1).fixedSize()
                         .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(Color(white: 0.16), in: Capsule())
                         .overlay(Capsule().strokeBorder(Design.hairline, lineWidth: 0.5))

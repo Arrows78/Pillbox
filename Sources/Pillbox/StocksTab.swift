@@ -34,7 +34,7 @@ struct StocksTab: View {
         return HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 4) {
-                    Text(watch.symbol).font(.system(size: 12, weight: .semibold))
+                    Text(watch.symbol).font(Design.bodyStrong)
                     if stocks.pinned == watch.symbol { Image(systemName: "pin.fill").font(.system(size: 8)).foregroundStyle(.orange) }
                     if watch.above != nil { Image(systemName: "bell.fill").font(.system(size: 8)).foregroundStyle(.yellow) }
                 }

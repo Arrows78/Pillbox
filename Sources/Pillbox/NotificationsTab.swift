@@ -38,7 +38,7 @@ struct NotificationsTab: View {
                                     Button { app = app == id ? nil : id } label: {
                                         HStack(spacing: 4) {
                                             if let i = BlockedAppsStore.icon(id) { Image(nsImage: i).resizable().frame(width: 14, height: 14) }
-                                            Text(verbatim: Self.name(id)).font(.system(size: 10, weight: .medium)).lineLimit(1)
+                                            Text(verbatim: Self.name(id)).font(Design.captionMedium).lineLimit(1)
                                             Text(verbatim: "\(items.filter { $0.app == id }.count)").font(Design.micro).foregroundStyle(Design.secondary)
                                         }
                                         .padding(.horizontal, 8).frame(height: 22)
@@ -56,7 +56,7 @@ struct NotificationsTab: View {
                                     if let i = BlockedAppsStore.icon(n.app) { Image(nsImage: i).resizable().frame(width: 22, height: 22) }
                                     VStack(alignment: .leading, spacing: 1) {
                                         HStack {
-                                            Text(verbatim: n.title.isEmpty ? Self.name(n.app) : n.title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
+                                            Text(verbatim: n.title.isEmpty ? Self.name(n.app) : n.title).font(Design.bodyStrong).lineLimit(1)
                                             Spacer()
                                             Text(n.date, style: .relative).font(Design.micro).foregroundStyle(.secondary)
                                         }
