@@ -8,6 +8,9 @@ enum UsageUnit: String {
 }
 
 struct AIUsageTab: View {
+    /// The shortest bar of the daily chart and the height a day's peak adds to it, in points.
+    private static let barBase: CGFloat = 6, barSpan: CGFloat = 60
+    private static func barHeight(_ tokens: Int, peak: Int) -> CGFloat { barBase + barSpan * CGFloat(tokens) / CGFloat(peak) }
     @ObservedObject var usage = AIUsageService.shared
     @State private var selected = 0
     /// The usual rate-limit window (5 hours), for a provider that does not give its own.
@@ -89,7 +92,7 @@ struct AIUsageTab: View {
                     HStack(alignment: .bottom, spacing: Design.Space.s) {
                         ForEach(Array(provider.days.enumerated()), id: \.offset) { _, day in
                             VStack(spacing: Design.Space.hairline) {
-                                Capsule().fill(Status.caution.opacity(day.tokens > 0 ? 1 : Level.empty)).frame(width: Design.Size.s20, height: 6 + 60 * CGFloat(day.tokens) / CGFloat(peak))
+                                Capsule().fill(Status.caution.opacity(day.tokens > 0 ? 1 : Level.empty)).frame(width: Design.Size.s20, height: Self.barHeight(day.tokens, peak: peak))
                                 Text(day.label).font(Design.micro).foregroundStyle(.secondary)
                             }
                         }

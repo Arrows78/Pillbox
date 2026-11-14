@@ -242,7 +242,7 @@ struct AnnotatorView: View {
     @ObservedObject var m: AnnotatorModel
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: Design.Space.none) {
             HStack(spacing: Design.Space.s) {
                 Picker("Tool", selection: $m.tool) {
                     ForEach(Mark.Kind.allCases) { k in Image(systemName: k.symbol).help(LocalizedStringKey(k.title)).accessibilityLabel(LocalizedStringKey(k.title)).tag(k) }

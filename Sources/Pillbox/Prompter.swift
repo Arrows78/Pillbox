@@ -175,7 +175,7 @@ struct PrompterTab: View {
                     }.frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 HStack(spacing: Design.Space.s) {
-                    HStack(spacing: 0) {
+                    HStack(spacing: Design.Space.none) {
                         ForEach(PrompterSpeed.allCases, id: \.self) { sp in
                             let on = PrompterSpeed.nearest(tele.speed) == sp
                             Button { tele.speed = sp.points } label: {

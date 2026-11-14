@@ -245,7 +245,7 @@ struct PaletteView: View {
 
     var body: some View {
         let cmds = model.commands
-        VStack(spacing: 0) {
+        VStack(spacing: Design.Space.none) {
             TextField("Command, app, math, f file or w window…", text: $model.query)
                 .textFieldStyle(.plain).font(Design.text(.heading)).padding(Design.Space.m).focused($focus)
                 .onSubmit { run(cmds) }

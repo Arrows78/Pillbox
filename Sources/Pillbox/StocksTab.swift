@@ -32,7 +32,7 @@ struct StocksTab: View {
         let quote = stocks.quotes[watch.symbol]
         let up = (quote?.change ?? 0) >= 0
         return HStack(spacing: Design.Space.s) {
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: Design.Space.none) {
                 HStack(spacing: Design.Space.xs) {
                     Text(watch.symbol).font(Design.bodyStrong)
                     if stocks.pinned == watch.symbol { Image(systemName: "pin.fill").font(Design.icon(.xs)).foregroundStyle(.orange) }
@@ -42,7 +42,7 @@ struct StocksTab: View {
             }.frame(width: Design.Size.s92, alignment: .leading)
             Sparkline(values: quote?.series ?? [], color: up ? .green : .red).frame(height: Design.Size.s24)
             if let quote {
-                VStack(alignment: .trailing, spacing: 0) {
+                VStack(alignment: .trailing, spacing: Design.Space.none) {
                     Text(String(format: "%.2f", quote.price)).font(Design.body.monospaced())
                     Text(String(format: "%@%.2f%%", up ? "+" : "", quote.change * 100)).font(Design.caption.monospaced()).foregroundStyle(up ? .green : .red)
                 }.frame(width: Design.Size.s80, alignment: .trailing)

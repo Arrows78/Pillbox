@@ -129,7 +129,7 @@ struct ActivityView: View {
                     .accessibilityLabel(Text("Progress")).accessibilityValue(Text(verbatim: "\(Int(min(max(p, 0), 1) * 100)) %"))
             } else if let p = activity.progress {
                 Capsule().fill(Fill.strong).frame(width: Design.Size.s92, height: Design.Size.s4)
-                    .overlay(alignment: .leading) { Capsule().fill(activity.tint).frame(width: 90 * min(max(p, 0), 1)) }
+                    .overlay(alignment: .leading) { Capsule().fill(activity.tint).frame(width: Design.Size.progressBar * min(max(p, 0), 1)) }
                     .accessibilityElement(children: .ignore).accessibilityLabel(Text("Progress"))
                     .accessibilityValue(Text(verbatim: "\(Int(min(max(p, 0), 1) * 100)) %"))
             }
@@ -173,7 +173,7 @@ struct ExpandedView: View {
     @ObservedObject var model = NotchModel.shared
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: Design.Space.none) {
             HStack(spacing: Design.Space.s) {
                 TabStrip()
                 RecordingStopButton()

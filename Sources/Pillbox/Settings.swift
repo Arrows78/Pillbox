@@ -9,7 +9,7 @@ struct SettingsView: View {
     init(pane: SettingsPane = .general) { _pane = State(initialValue: pane) }
 
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: Design.Space.none) {
             SettingsSidebar(pane: $pane, query: $query)
             Divider().overlay(Adaptive.fill)
             page.frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -95,7 +95,7 @@ struct SettingsCard<Content: View>: View {
             if let title {
                 Text(title).font(Design.labelStrong).foregroundStyle(SettingsStyle.dim).textCase(.uppercase).padding(.leading, Design.Space.xs)
             }
-            VStack(spacing: 0) { content }
+            VStack(spacing: Design.Space.none) { content }
                 .background(Adaptive.fillFaint)
                 .clipShape(RoundedRectangle(cornerRadius: Design.tileRadius))
                 .overlay(RoundedRectangle(cornerRadius: Design.tileRadius).stroke(Adaptive.fill))
@@ -138,7 +138,7 @@ struct SettingsToggle: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: Design.Space.none) {
             SettingsRow(title: title, subtitle: subtitle) {
                 Toggle("", isOn: $isOn).labelsHidden().toggleStyle(.switch).controlSize(.small).tint(SettingsStyle.accent)
             }
@@ -231,7 +231,7 @@ struct SettingsSidebarFooter: View {
     private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: Design.Space.none) {
             Divider().overlay(Adaptive.fill).padding(.horizontal, Design.Space.hairline).padding(.bottom, Design.Space.s)
             HStack(spacing: Design.Space.s) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: Design.Size.s32, height: Design.Size.s32)

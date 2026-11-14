@@ -239,7 +239,7 @@ struct WingRow: View {
     @ObservedObject var model = NotchModel.shared
 
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: Design.Space.none) {
             WingItemView(item: left, side: .left, resting: resting).frame(width: NotchModel.wing, alignment: .center)
             Spacer(minLength: model.geometry.width)
             WingItemView(item: right, side: .right, resting: resting).frame(width: NotchModel.wing, alignment: .center)

@@ -13,7 +13,7 @@ struct TimerTab: View {
                 Circle().stroke(Fill.hover, lineWidth: 7)
                 Circle().trim(from: 0, to: service.progress).stroke(Tab.timer.tint, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                     .rotationEffect(.degrees(-90)).shadow(color: .orange.opacity(service.running ? 0.55 : 0), radius: 5)
-                VStack(spacing: 0) {
+                VStack(spacing: Design.Space.none) {
                     if let emoji = Mascot.emoji(for: Mascot.current, progress: service.progress) { Text(emoji).font(Design.text(.titleLarge)).scaleEffect(service.running ? 1.08 : 1).animation(service.running ? Motion.slow.repeatForever() : .default, value: service.running) }
                     Text(service.display).font(Design.text(.display, weight: .semibold, design: .monospaced))
                     Text(LocalizedStringKey(service.mode.rawValue)).font(Design.caption).foregroundStyle(.secondary)

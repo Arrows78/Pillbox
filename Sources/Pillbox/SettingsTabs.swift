@@ -65,7 +65,7 @@ struct ClipboardExclusionRows: View {
     @State private var ids = ClipboardExclusions.ids
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: Design.Space.none) {
             SettingsRow(title: "Never record copies from", subtitle: ids.isEmpty ? "No app yet" : "Copies made while one of these apps is in front are not kept. Adds the app you used last, before Settings.") {
                 Button("Add frontmost app") { ClipboardExclusions.addFrontmost(); ids = ClipboardExclusions.ids }.controlSize(.small)
             }

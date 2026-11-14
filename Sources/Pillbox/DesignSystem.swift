@@ -55,6 +55,7 @@ enum Design {
 extension Design {
     /// Spacing on a 4 pt grid, with a 2 pt step for hairlines. A value between two steps takes the lower one: the island is dense.
     enum Space {
+        static let none: CGFloat = 0
         static let hairline: CGFloat = 2
         static let xs: CGFloat = 4
         static let s: CGFloat = 8
@@ -107,6 +108,8 @@ extension Design {
         static let medium: CGFloat = 170
         static let slider: CGFloat = 180
         static let column: CGFloat = 190
+        /// The bar of a live island's progress.
+        static let progressBar: CGFloat = 90
         static let s2: CGFloat = 2
         static let s4: CGFloat = 4
         static let s8: CGFloat = 8
