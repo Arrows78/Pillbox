@@ -1070,3 +1070,4 @@
 "Needs the GitHub (gh) or GitLab (glab) CLI, logged in" = "Demande la CLI GitHub (gh) ou GitLab (glab), connectée";
 "Open in browser" = "Ouvrir dans le navigateur";
 "Custom" = "Perso";
+"Progress" = "Progression";

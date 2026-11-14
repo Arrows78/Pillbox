@@ -125,10 +125,13 @@ struct ActivityView: View {
                     Circle().stroke(.white.opacity(0.2), lineWidth: 4)
                     Circle().trim(from: 0, to: min(max(p, 0), 1)).stroke(activity.tint, style: StrokeStyle(lineWidth: 4, lineCap: .round)).rotationEffect(.degrees(-90))
                     Text("\(Int(min(max(p, 0), 1) * 100))").font(.system(size: 9, weight: .semibold, design: .rounded))
-                }.frame(width: 34, height: 34)
+                }.frame(width: 34, height: 34).accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text("Progress")).accessibilityValue(Text(verbatim: "\(Int(min(max(p, 0), 1) * 100)) %"))
             } else if let p = activity.progress {
                 Capsule().fill(.white.opacity(0.2)).frame(width: 90, height: 5)
                     .overlay(alignment: .leading) { Capsule().fill(activity.tint).frame(width: 90 * min(max(p, 0), 1)) }
+                    .accessibilityElement(children: .ignore).accessibilityLabel(Text("Progress"))
+                    .accessibilityValue(Text(verbatim: "\(Int(min(max(p, 0), 1) * 100)) %"))
             }
             if let t = activity.actionTitle {
                 Button(LocalizedStringKey(t)) { activity.action?(); model.dismissActivity() }
