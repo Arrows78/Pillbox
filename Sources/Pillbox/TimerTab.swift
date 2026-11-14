@@ -18,7 +18,9 @@ struct TimerTab: View {
                     Text(service.display).font(Design.text(.display, weight: .semibold, design: .monospaced))
                     Text(LocalizedStringKey(service.mode.rawValue)).font(Design.caption).foregroundStyle(.secondary)
                 }
-            }.frame(width: Design.Size.slider, height: Design.Size.slider)
+            }
+            // The ring grows with the panel (a taller panel gives it more room) between a floor and a ceiling, and stays round.
+            .aspectRatio(1, contentMode: .fit).frame(minWidth: Design.Size.s140, maxWidth: Design.Size.s220, maxHeight: .infinity)
 
             VStack(alignment: .leading, spacing: Design.Space.s) {
                 PillSegmented(options: TimerService.Mode.allCases, selection: $service.mode, tint: Tab.timer.tint) { LocalizedStringKey($0.rawValue) }
@@ -48,11 +50,12 @@ struct TimerTab: View {
                     if service.mode == .stopwatch { Text("Counts up until you stop it").font(Design.label).foregroundStyle(Design.secondary) }
                     Spacer(minLength: 0)
                 }.opacity(service.running ? 0.6 : 1)
-                TextField("Name this timer", text: $service.label).pillField()
+                // The foot: what is about the timer rather than the countdown, quiet, on one line under the ring's controls.
                 HStack(spacing: Design.Space.s) {
-                    Toggle("Chain", isOn: $service.chain).toggleStyle(.switch).controlSize(.mini).tint(Tab.timer.tint).font(Design.label)
-                    Label("\(service.streak) day streak", systemImage: "flame.fill").font(Design.label).foregroundStyle(Tab.timer.tint)
-                    Spacer()
+                    TextField("Name this timer", text: $service.label).pillField().frame(minWidth: Design.Size.s120)
+                    Toggle("Chain", isOn: $service.chain).toggleStyle(.switch).controlSize(.mini).tint(Tab.timer.tint).font(Design.label).fixedSize()
+                    Label("\(service.streak) day streak", systemImage: "flame.fill").font(Design.label).foregroundStyle(Tab.timer.tint).lineLimit(1).fixedSize()
+                    Spacer(minLength: 0)
                     HStack(alignment: .bottom, spacing: Design.Space.hairline) {
                         ForEach(Array(service.week.enumerated()), id: \.offset) { _, day in
                             Capsule().fill(day.count > 0 ? Tab.timer.tint : Fill.strong)
