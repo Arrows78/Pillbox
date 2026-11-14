@@ -45,7 +45,28 @@ final class PaletteModel: ObservableObject {
 
     init() { refresh() }
 
-    func refresh() { commands = buildCommands() }
+    /// Rows that open each section of the list, by row index: the recent commands, then each category of the rest.
+    private(set) var sectionTitles: [Int: String] = [:]
+    /// How many of the first rows are recent commands, and how many come after them as grouped commands.
+    private var sections = (recent: 0, grouped: 0)
+
+    func refresh() {
+        commands = buildCommands()
+        sectionTitles = Self.titles(recent: sections.recent, grouped: sections.grouped, in: commands)
+    }
+
+    /// Headers only for the empty query: the recent commands get one, then the rest starts a new header at each category.
+    static func titles(recent: Int, grouped: Int, in list: [PaletteCommand]) -> [Int: String] {
+        guard recent + grouped > 0 else { return [:] }
+        var out: [Int: String] = [:]
+        if recent > 0 { out[0] = localized("Recent") }
+        var previous: PaletteCategory?
+        for i in recent..<min(recent + grouped, list.count) where list[i].category != previous {
+            out[i] = list[i].category.title
+            previous = list[i].category
+        }
+        return out
+    }
 
     private func queryChanged() {
         if case .files(let rest) = PalettePrefix(query), !rest.isEmpty {
@@ -63,6 +84,15 @@ final class PaletteModel: ObservableObject {
     }
 
     /// The commands whose titles, or whose alias, match `query`, best match first. An empty query keeps the order given.
+    /// The commands grouped by category, in the order of `PaletteCategory`, each keeping its own order inside its group.
+    static func grouped(_ list: [PaletteCommand]) -> [PaletteCommand] {
+        let order = Dictionary(uniqueKeysWithValues: PaletteCategory.allCases.enumerated().map { ($1, $0) })
+        return list.enumerated().sorted { a, b in
+            let x = order[a.element.category] ?? 0, y = order[b.element.category] ?? 0
+            return x != y ? x < y : a.offset < b.offset
+        }.map(\.element)
+    }
+
     static func ranked(_ list: [PaletteCommand], _ query: String) -> [PaletteCommand] {
         guard !query.isEmpty else { return list }
         let aliases = Preferences.paletteAliases.value
@@ -82,6 +112,7 @@ final class PaletteModel: ObservableObject {
     }
 
     private func buildCommands() -> [PaletteCommand] {
+        sections = (0, 0)
         let notch = NotchModel.shared, timers = TimerService.shared
         var list = Tab.visible.enumerated().map { i, tab in
             PaletteCommand(localized: localized("Go to %@", tab.title), symbol: tab.symbol, category: .tabs, shortcut: i < 9 ? "⌘\(i + 1)" : nil) { notch.expand(tab) }
@@ -152,7 +183,8 @@ final class PaletteModel: ObservableObject {
         guard !q.isEmpty else {
             // The commands run most recently come first, then the rest in their usual order.
             let recent = PaletteRecents.titles.compactMap { t in list.first { $0.title == t } }
-            let rest = list.filter { c in !recent.contains { $0.title == c.title } }
+            let rest = Self.grouped(list.filter { c in !recent.contains { $0.title == c.title } })
+            sections = (recent.count, rest.count)
             return recent + rest + CalcStore.history.entries.prefix(5).map { e in PaletteCommand(localized: e, symbol: "clock.arrow.circlepath") { Pasteboard.copy(CalcHistory.result(of: e)) } }
         }
         var out = Self.ranked(list, q)
@@ -232,6 +264,11 @@ struct PaletteView: View {
             ScrollView {
                 VStack(spacing: 2) {
                     ForEach(Array(cmds.enumerated()), id: \.element.id) { i, c in
+                        if let title = model.sectionTitles[i] {
+                            Text(verbatim: title).font(Design.captionStrong).foregroundStyle(Design.secondary).textCase(.uppercase)
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.top, i == 0 ? 0 : 6)
+                                .accessibilityAddTraits(.isHeader)
+                        }
                         HStack {
                             Image(systemName: c.symbol).frame(width: 22)
                             Text(c.title).lineLimit(1)
