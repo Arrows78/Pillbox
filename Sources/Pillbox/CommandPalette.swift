@@ -215,7 +215,7 @@ struct PaletteView: View {
         let cmds = model.commands
         VStack(spacing: 0) {
             TextField("Command, app, math, f file or w window…", text: $model.query)
-                .textFieldStyle(.plain).font(.system(size: 18)).padding(14).focused($focus)
+                .textFieldStyle(.plain).font(Design.text(.heading)).padding(14).focused($focus)
                 .onSubmit { run(cmds) }
                 .onChange(of: model.query) { _, _ in model.selection = 0 }
                 .onKeyPress(.downArrow) { model.selection = min(model.selection + 1, cmds.count - 1); return .handled }

@@ -167,9 +167,9 @@ struct SettingsPage<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 HStack(spacing: 10) {
-                    Image(systemName: pane.symbol).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+                    Image(systemName: pane.symbol).font(Design.icon(.medium, weight: .semibold)).foregroundStyle(.white)
                         .frame(width: 28, height: 28).background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(pane.tint.gradient))
-                    Text(pane.title).font(.system(size: 20, weight: .bold)).foregroundStyle(.primary)
+                    Text(pane.title).font(Design.text(.titleLarge, weight: .bold)).foregroundStyle(.primary)
                 }
                 content
                 if !(SettingsPane.preferenceKeys[pane] ?? []).isEmpty {

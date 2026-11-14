@@ -45,20 +45,20 @@ struct LyricsScreenView: View {
         VStack(spacing: 22) {
             Spacer()
             if music.lyrics.isEmpty {
-                Text(verbatim: music.hasTrack ? localized("No synced lyrics for this track") : localized("Nothing playing")).font(.system(size: 28)).foregroundStyle(.secondary)
+                Text(verbatim: music.hasTrack ? localized("No synced lyrics for this track") : localized("Nothing playing")).font(Design.text(.display)).foregroundStyle(.secondary)
             } else {
                 ForEach(((idx ?? -1) - 1)...((idx ?? -1) + 2), id: \.self) { i in
                     if music.lyrics.indices.contains(i) {
                         Group {
                             if i == idx { LiveLyricLine(line: music.lyrics[i]) } else { Text(verbatim: music.lyrics[i].text) }
                         }.multilineTextAlignment(.center)
-                            .font(.system(size: i == idx ? 56 : 32, weight: .bold)).opacity(i == idx ? 1 : 0.35)
+                            .font(Design.text(i == idx ? .jumbo : .display, weight: .bold)).opacity(i == idx ? 1 : 0.35)
                             .animation(.easeInOut(duration: 0.3), value: idx)
                     }
                 }
             }
             Spacer()
-            Text(verbatim: music.hasTrack ? "\(music.title) · \(music.artist)" : "").font(.system(size: 16)).foregroundStyle(.secondary)
+            Text(verbatim: music.hasTrack ? "\(music.title) · \(music.artist)" : "").font(Design.text(.heading)).foregroundStyle(.secondary)
             Text("Press Esc or click to close").font(Design.label).foregroundStyle(Design.tertiary)
         }
         .foregroundStyle(.white).padding(60).frame(maxWidth: .infinity, maxHeight: .infinity)

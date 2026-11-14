@@ -35,8 +35,8 @@ struct StocksTab: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 4) {
                     Text(watch.symbol).font(Design.bodyStrong)
-                    if stocks.pinned == watch.symbol { Image(systemName: "pin.fill").font(.system(size: 8)).foregroundStyle(.orange) }
-                    if watch.above != nil { Image(systemName: "bell.fill").font(.system(size: 8)).foregroundStyle(.yellow) }
+                    if stocks.pinned == watch.symbol { Image(systemName: "pin.fill").font(Design.icon(.xs)).foregroundStyle(.orange) }
+                    if watch.above != nil { Image(systemName: "bell.fill").font(Design.icon(.xs)).foregroundStyle(.yellow) }
                 }
                 Text(LocalizedStringKey(quote?.state ?? (stocks.failed.contains(watch.symbol) ? "Unavailable" : "…"))).font(Design.micro).foregroundStyle(.secondary)
             }.frame(width: 90, alignment: .leading)

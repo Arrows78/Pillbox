@@ -27,7 +27,7 @@ struct NetworkLine: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Text("↓ \(NetworkRate.format(down))  ↑ \(NetworkRate.format(up))").font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
+            Text("↓ \(NetworkRate.format(down))  ↑ \(NetworkRate.format(up))").font(Design.text(.caption, design: .monospaced)).foregroundStyle(.secondary)
                 .lineLimit(1).minimumScaleFactor(0.75).layoutPriority(1)
             NetSparkline(samples: samples)
         }

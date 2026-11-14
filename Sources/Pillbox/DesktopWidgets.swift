@@ -38,16 +38,16 @@ struct DesktopWidgetView: View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(ctx.date, format: .dateTime.hour().minute()).font(.system(size: 40, weight: .semibold, design: .rounded))
+                    Text(ctx.date, format: .dateTime.hour().minute()).font(Design.text(.hero, weight: .semibold, design: .rounded))
                     Spacer()
-                    if let t = weather.temperature { Label("\(t)°", systemImage: weather.symbol).symbolRenderingMode(.multicolor).font(.system(size: 16)) }
+                    if let t = weather.temperature { Label("\(t)°", systemImage: weather.symbol).symbolRenderingMode(.multicolor).font(Design.icon(.medium)) }
                 }
                 Text(ctx.date, format: .dateTime.weekday(.wide).day().month(.wide)).font(Design.body).foregroundStyle(.secondary)
                 HStack(spacing: 14) {
                     ForEach(Self.zones, id: \.self) { id in
                         VStack(spacing: 0) {
                             Text(verbatim: id.split(separator: "/").last.map { $0.replacingOccurrences(of: "_", with: " ") } ?? id).font(Design.micro).foregroundStyle(.secondary)
-                            Text(verbatim: Self.time(ctx.date, zone: id)).font(.system(size: 13, weight: .medium, design: .monospaced))
+                            Text(verbatim: Self.time(ctx.date, zone: id)).font(Design.text(.title, weight: .medium, design: .monospaced))
                         }
                     }
                 }

@@ -16,7 +16,7 @@ struct ShelfTab: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: Design.gap)], spacing: Design.gap) {
                         ForEach(shelf.items) { ShelfCell(item: $0) }
                         Button { shelf.browse() } label: {
-                            Image(systemName: "plus").font(.system(size: 16, weight: .medium)).foregroundStyle(Design.secondary)
+                            Image(systemName: "plus").font(Design.icon(.medium, weight: .medium)).foregroundStyle(Design.secondary)
                                 .frame(maxWidth: .infinity).frame(height: ShelfCell.height)
                         }.buttonStyle(.plain).rowCard(radius: Design.tileRadius).hoverTip(localized("Add files…")).accessibilityLabel("Add files…")
                     }

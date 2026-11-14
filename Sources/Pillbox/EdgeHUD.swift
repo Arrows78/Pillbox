@@ -52,7 +52,7 @@ struct EdgeBarView: View {
                     Capsule().fill(.white).frame(height: EdgeHUD.fill(for: model.level, trackHeight: g.size.height))
                 }
             }.frame(width: 8)
-            Image(systemName: model.symbol).font(.system(size: 14)).foregroundStyle(.white)
+            Image(systemName: model.symbol).font(Design.icon(.medium)).foregroundStyle(.white)
         }
         .padding(.vertical, 12).frame(width: EdgeHUD.barSize.width, height: EdgeHUD.barSize.height)
         .background(.black.opacity(0.85), in: RoundedRectangle(cornerRadius: Design.shellRadius))

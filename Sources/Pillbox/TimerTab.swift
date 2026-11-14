@@ -14,8 +14,8 @@ struct TimerTab: View {
                 Circle().trim(from: 0, to: service.progress).stroke(Tab.timer.tint, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                     .rotationEffect(.degrees(-90)).shadow(color: .orange.opacity(service.running ? 0.55 : 0), radius: 5)
                 VStack(spacing: 0) {
-                    if let emoji = Mascot.emoji(for: Mascot.current, progress: service.progress) { Text(emoji).font(.system(size: 20)).scaleEffect(service.running ? 1.08 : 1).animation(service.running ? .easeInOut(duration: 0.8).repeatForever() : .default, value: service.running) }
-                    Text(service.display).font(.system(size: 30, weight: .semibold, design: .monospaced))
+                    if let emoji = Mascot.emoji(for: Mascot.current, progress: service.progress) { Text(emoji).font(Design.text(.titleLarge)).scaleEffect(service.running ? 1.08 : 1).animation(service.running ? .easeInOut(duration: 0.8).repeatForever() : .default, value: service.running) }
+                    Text(service.display).font(Design.text(.display, weight: .semibold, design: .monospaced))
                     Text(LocalizedStringKey(service.mode.rawValue)).font(Design.caption).foregroundStyle(.secondary)
                 }
             }.frame(width: 180, height: 180)
@@ -35,7 +35,7 @@ struct TimerTab: View {
                             Text("\(stepBinding.wrappedValue) min").font(Design.labelStrong).monospacedDigit().frame(minWidth: 44)
                             Button { stepBinding.wrappedValue = min(180, stepBinding.wrappedValue + 1) } label: { Image(systemName: "plus") }.accessibilityLabel("More minutes")
                         }
-                        .buttonStyle(.plain).font(.system(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.8))
+                        .buttonStyle(.plain).font(Design.text(.label, weight: .bold)).foregroundStyle(.white.opacity(0.8))
                         .padding(.horizontal, 10).padding(.vertical, 5).background(Design.card, in: Capsule())
                         .disabled(service.running).opacity(service.running ? 0.4 : 1)
                     }

@@ -107,7 +107,7 @@ struct CalendarTab: View {
         Group {
             if model.denied {
                 VStack(spacing: 8) {
-                    Image(systemName: "calendar.badge.exclamationmark").font(.system(size: 26)).foregroundStyle(.white.opacity(0.3))
+                    Image(systemName: "calendar.badge.exclamationmark").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
                     Text("Calendar access is off").foregroundStyle(.secondary)
                     Button("Allow Calendar Access") { PermissionsCenter.shared.request(.calendar) }.buttonStyle(PillButtonStyle(tint: .red))
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -118,7 +118,7 @@ struct CalendarTab: View {
                         NewEventForm { adding = false }
                     } else if days.isEmpty {
                         VStack(spacing: 6) {
-                            Image(systemName: "calendar").font(.system(size: 26)).foregroundStyle(.white.opacity(0.3))
+                            Image(systemName: "calendar").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
                             Text(week ? "No events this week" : "No events today or tomorrow").foregroundStyle(.secondary)
                             if !feeds.failed.isEmpty {
                                 Text("Some calendar links could not be loaded").font(Design.label).foregroundStyle(.orange)

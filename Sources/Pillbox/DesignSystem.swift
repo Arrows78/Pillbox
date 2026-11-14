@@ -52,6 +52,28 @@ enum Design {
     static let display = Font.system(size: 32, weight: .semibold, design: .rounded)
 }
 
+/// Every text size of the island, by role. A view asks for a role and gives the weight and the design it needs.
+enum TextRole: CGFloat {
+    case micro = 8, caption = 10, label = 11, body = 12, title = 13, subtitle = 14, heading = 16, titleLarge = 20, display = 32, hero = 40, jumbo = 56
+}
+
+/// Every symbol size of the island, by role: an SF Symbol in a row, a header, an empty state or a player.
+enum IconRole: CGFloat {
+    case xs = 8, small = 12, medium = 16, large = 24, xlarge = 32, hero = 40
+}
+
+extension Design {
+    /// A text font of the scale: the role sets the size, the weight and the design are the view's to choose.
+    static func text(_ role: TextRole, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
+        .system(size: role.rawValue, weight: weight, design: design)
+    }
+
+    /// A symbol font of the scale.
+    static func icon(_ role: IconRole, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font {
+        .system(size: role.rawValue, weight: weight, design: design)
+    }
+}
+
 /// What a tab shows when it has nothing yet: an icon, one line, an optional hint and the next action.
 struct EmptyState: View {
     let symbol: String

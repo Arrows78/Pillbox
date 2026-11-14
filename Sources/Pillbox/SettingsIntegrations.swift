@@ -94,7 +94,7 @@ struct SettingsIntegrationsPane: View {
                         Button("Regenerate") { DevAPI.regenerateToken() }.controlSize(.small)
                     }
                     SettingsRow(title: "Address", subtitle: "Reachable from this Mac only.") {
-                        Text(verbatim: "127.0.0.1:\(DevAPI.defaultPort)").font(.system(size: 12, design: .monospaced)).foregroundStyle(SettingsStyle.dim).textSelection(.enabled)
+                        Text(verbatim: "127.0.0.1:\(DevAPI.defaultPort)").font(Design.text(.body, design: .monospaced)).foregroundStyle(SettingsStyle.dim).textSelection(.enabled)
                     }
                     copyRow("Copy MCP configuration") {
                         MCPServer.configuration(executable: Bundle.main.executablePath ?? "/Applications/Pillbox.app/Contents/MacOS/Pillbox")

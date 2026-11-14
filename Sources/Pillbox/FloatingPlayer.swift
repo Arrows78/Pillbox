@@ -32,13 +32,13 @@ struct FloatingPlayerView: View {
             })
             .accessibilityLabel(Text(verbatim: music.title)).accessibilityHint("Swipe to change track")
             VStack(spacing: 2) {
-                Text(verbatim: music.hasTrack ? music.title : localized("Nothing playing")).font(.system(size: side > 250 ? 17 : 13, weight: .semibold)).lineLimit(1)
-                Text(verbatim: music.artist).font(.system(size: side > 250 ? 14 : 11)).foregroundStyle(.secondary).lineLimit(1)
+                Text(verbatim: music.hasTrack ? music.title : localized("Nothing playing")).font(side > 250 ? Design.text(.heading, weight: .semibold) : Design.text(.title, weight: .semibold)).lineLimit(1)
+                Text(verbatim: music.artist).font(side > 250 ? Design.text(.subtitle) : Design.text(.label)).foregroundStyle(.secondary).lineLimit(1)
             }
             ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }.frame(width: side)
             HStack(spacing: 26) {
                 Button { music.previous() } label: { Image(systemName: "backward.fill") }.accessibilityLabel("Previous track")
-                Button { music.playPause() } label: { Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(.system(size: 20)) }.accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
+                Button { music.playPause() } label: { Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(Design.icon(.large)) }.accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
                 Button { music.next() } label: { Image(systemName: "forward.fill") }.accessibilityLabel("Next track")
             }.buttonStyle(.plain)
         }

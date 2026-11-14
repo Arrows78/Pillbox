@@ -195,7 +195,7 @@ struct TerminalTab: View {
         return HStack(spacing: 5) {
             Text(localized("Session %lld", session.number)).font(selected ? Design.labelStrong : Design.label)
             if store.sessions.count > 1 {
-                Button { store.close(session.id) } label: { Image(systemName: "xmark").font(.system(size: 8, weight: .bold)).frame(width: 14, height: 14) }
+                Button { store.close(session.id) } label: { Image(systemName: "xmark").font(Design.icon(.xs, weight: .bold)).frame(width: 14, height: 14) }
                     .buttonStyle(.plain).help(localized("Close this session"))
             }
         }

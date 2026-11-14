@@ -43,7 +43,7 @@ struct AIUsageTab: View {
             ListRow(title: p.name, selected: selected, dimmed: idle, accent: Tab.ai.tint) {
                 Image(systemName: p.symbol).font(Design.caption)
             } trailing: {
-                if !idle { Text(verbatim: AIUsageService.short(p.week)).font(.system(size: 10, design: .rounded)).foregroundStyle(.secondary) }
+                if !idle { Text(verbatim: AIUsageService.short(p.week)).font(Design.text(.caption, design: .rounded)).foregroundStyle(.secondary) }
             }
         }
         .buttonStyle(.plain)
@@ -60,7 +60,7 @@ struct AIUsageTab: View {
                     HStack {
                         Group { if windowMinutes >= 7 * 24 * 60 { Text("Monthly limit") } else { Text("\(windowMinutes / 60)h limit") } }.foregroundStyle(.secondary)
                         Spacer()
-                        Text(String(format: "%.0f%%", percent)).font(.system(size: 12, weight: .semibold, design: .rounded))
+                        Text(String(format: "%.0f%%", percent)).font(Design.text(.body, weight: .semibold, design: .rounded))
                     }.font(Design.label)
                     ProgressBar(value: percent, total: 100).tint(.orange)   // read-only: the limit is not ours to change
                     if let resets = provider.limitResetsAt { Text("Resets \(resets, style: .relative)").font(Design.micro).foregroundStyle(.secondary) }

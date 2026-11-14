@@ -255,7 +255,7 @@ struct DictationView: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "mic.fill").font(.system(size: 16, weight: .semibold)).foregroundStyle(.red)
+            Image(systemName: "mic.fill").font(Design.icon(.medium, weight: .semibold)).foregroundStyle(.red)
             DictationLevelBars(meter: dictation.meter)
             let t = dictation.text.full
             Group {
@@ -264,9 +264,9 @@ struct DictationView: View {
             }
             .font(Design.bodyMedium).lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
-            Button { dictation.cancel() } label: { Image(systemName: "xmark.circle.fill").font(.system(size: 17)).foregroundStyle(.white.opacity(0.5)) }
+            Button { dictation.cancel() } label: { Image(systemName: "xmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(.white.opacity(0.5)) }
                 .buttonStyle(.plain).accessibilityLabel("Cancel")
-            Button { dictation.finish() } label: { Image(systemName: "checkmark.circle.fill").font(.system(size: 17)).foregroundStyle(.green) }
+            Button { dictation.finish() } label: { Image(systemName: "checkmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(.green) }
                 .buttonStyle(.plain).accessibilityLabel("Done")
         }
         .padding(.horizontal, 18)

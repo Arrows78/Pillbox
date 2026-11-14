@@ -12,7 +12,7 @@ struct SettingsAboutPane: View {
             HStack(spacing: 16) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 64, height: 64)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: "Pillbox").font(.system(size: 22, weight: .bold))
+                    Text(verbatim: "Pillbox").font(Design.text(.titleLarge, weight: .bold))
                     Text(verbatim: localized("Version %@", Diagnostics.version)).font(Design.body).foregroundStyle(SettingsStyle.dim)
                     Text("A notch island for macOS: music, timers, clipboard, files and system alerts.").font(Design.body).foregroundStyle(Color.primary.opacity(0.6))
                 }

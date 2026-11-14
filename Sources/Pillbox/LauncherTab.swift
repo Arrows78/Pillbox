@@ -61,7 +61,7 @@ struct ShortcutsGrid: View {
                 ForEach(LauncherFilter.filter(svc.names, query: query) { $0 }, id: \.self) { n in
                     Button { svc.run(n) } label: {
                         VStack(spacing: 3) {
-                            Image(systemName: svc.running == n ? "hourglass" : "bolt.fill").font(.system(size: 22)).foregroundStyle(.orange).frame(width: 46, height: 46)
+                            Image(systemName: svc.running == n ? "hourglass" : "bolt.fill").font(Design.icon(.large)).foregroundStyle(.orange).frame(width: 46, height: 46)
                             Text(verbatim: n).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.middle).padding(.horizontal, 4)
                         }
                         .frame(maxWidth: .infinity).frame(height: tileHeight)
@@ -131,7 +131,7 @@ struct AppsGrid: View {
                     }
                 }
                 Button { store.add() } label: {
-                    Image(systemName: "plus").font(.system(size: 15, weight: .medium)).foregroundStyle(Design.secondary).frame(maxWidth: .infinity).frame(height: tileHeight)
+                    Image(systemName: "plus").font(Design.icon(.medium, weight: .medium)).foregroundStyle(Design.secondary).frame(maxWidth: .infinity).frame(height: tileHeight)
                 }.buttonStyle(.plain).rowCard(radius: Design.tileRadius).hoverTip(localized("Add an app")).accessibilityLabel("Add an app")
             }
         }

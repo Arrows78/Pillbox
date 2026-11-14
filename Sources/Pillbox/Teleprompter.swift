@@ -114,11 +114,11 @@ struct TeleprompterView: View {
     var body: some View {
         VStack(spacing: 8) {
             if tele.editing {
-                TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) })).font(.system(size: 14)).scrollContentBackground(.hidden)
+                TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) })).font(Design.text(.subtitle)).scrollContentBackground(.hidden)
                     .padding(6).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
             } else {
                 GeometryReader { g in
-                    Text(verbatim: tele.script).font(.system(size: 22, weight: .semibold)).multilineTextAlignment(.center)
+                    Text(verbatim: tele.script).font(Design.text(.titleLarge, weight: .semibold)).multilineTextAlignment(.center)
                         .frame(width: g.size.width - 24, alignment: .top)
                         .offset(x: 12, y: 40 - tele.offset)
                         .frame(width: g.size.width, height: g.size.height, alignment: .topLeading).clipped()

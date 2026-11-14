@@ -150,25 +150,25 @@ struct WingItemView: View {
         switch item {
         case .clock:
             TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                Text(ctx.date, format: .dateTime.hour().minute()).font(.system(size: 11, weight: .semibold, design: .rounded)).monospacedDigit()
+                Text(ctx.date, format: .dateTime.hour().minute()).font(Design.text(.label, weight: .semibold, design: .rounded)).monospacedDigit()
                     .foregroundStyle(.white.opacity(0.85))
             }
         case .battery:
             HStack(spacing: 3) {
                 Image(systemName: battery.pluggedIn ? "battery.100percent.bolt" : battery.level <= 20 ? "battery.25percent" : "battery.75percent")
                     .font(Design.caption).foregroundStyle(battery.level <= 20 && !battery.pluggedIn ? .red : .white.opacity(0.8))
-                Text(verbatim: "\(battery.level)%").font(.system(size: 10, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.8))
+                Text(verbatim: "\(battery.level)%").font(Design.text(.caption, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.8))
             }
         case .date:
             TimelineView(.periodic(from: .now, by: 60)) { ctx in
-                Text(ctx.date, format: .dateTime.weekday(.abbreviated).day()).font(.system(size: 10, weight: .semibold, design: .rounded))
+                Text(ctx.date, format: .dateTime.weekday(.abbreviated).day()).font(Design.text(.caption, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.85)).lineLimit(1)
             }
         case .weather:
             if let t = weather.temperature {
                 HStack(spacing: 3) {
                     Image(systemName: weather.symbol).font(Design.caption).foregroundStyle(.white.opacity(0.8))
-                    Text(verbatim: "\(t)°").font(.system(size: 10, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.8))
+                    Text(verbatim: "\(t)°").font(Design.text(.caption, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.8))
                 }
             }
         case .nextEvent:
@@ -189,27 +189,27 @@ struct WingItemView: View {
         case .timer:
             if side == .left {
                 if timer.isActive {
-                    if let e = Mascot.emoji(for: Mascot.current, progress: timer.progress) { Text(e).font(.system(size: 14)) }
+                    if let e = Mascot.emoji(for: Mascot.current, progress: timer.progress) { Text(e).font(Design.text(.subtitle)) }
                     else { Image(systemName: "timer").font(Design.titleStrong).foregroundStyle(.orange) }
                 }
             } else if timer.isActive {
-                Text(timer.display).font(.system(size: 11, weight: .semibold, design: .monospaced)).foregroundStyle(.orange)
+                Text(timer.display).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.orange)
             }
         case .recording:
             if side == .left { RecordingDot() }
-            else if let r = recorder.since { Text(r, style: .timer).font(.system(size: 11, weight: .semibold, design: .monospaced)).foregroundStyle(.red).frame(width: 52) }
+            else if let r = recorder.since { Text(r, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.red).frame(width: 52) }
         case .cleaning:
             if side == .left { if cleaning.active { Image(systemName: "lock.fill").foregroundStyle(.yellow) } }
-            else if cleaning.active { Text("\(cleaning.remaining)s").font(.system(size: 11, weight: .semibold, design: .monospaced)).foregroundStyle(.yellow) }
+            else if cleaning.active { Text("\(cleaning.remaining)s").font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.yellow) }
         case .call:
             if side == .left { if calls.call != nil { Image(systemName: "phone.fill").font(Design.body).foregroundStyle(.green) } }
-            else if let c = calls.call { Text(c.since, style: .timer).font(.system(size: 11, weight: .semibold, design: .monospaced)).foregroundStyle(.green).frame(width: 52) }
+            else if let c = calls.call { Text(c.since, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.green).frame(width: 52) }
         case .build:
             if side == .left { if build.since != nil { Image(systemName: "hammer.fill").font(Design.body).foregroundStyle(.blue) } }
-            else if let s = build.since { Text(s, style: .timer).font(.system(size: 11, weight: .semibold, design: .monospaced)).foregroundStyle(.blue).frame(width: 52) }
+            else if let s = build.since { Text(s, style: .timer).font(Design.text(.label, weight: .semibold, design: .monospaced)).foregroundStyle(.blue).frame(width: 52) }
         case .downloads:
             if side == .left { if !downloads.items.isEmpty { Image(systemName: "arrow.down.circle.fill").font(Design.title).foregroundStyle(.blue) } }
-            else if let d = downloads.items.first { Text(verbatim: DownloadProgress.size(d.bytes)).font(.system(size: 10, weight: .semibold, design: .monospaced)).foregroundStyle(.blue) }
+            else if let d = downloads.items.first { Text(verbatim: DownloadProgress.size(d.bytes)).font(Design.text(.caption, weight: .semibold, design: .monospaced)).foregroundStyle(.blue) }
         case .privacy:
             if privacy.live {
                 HStack(spacing: 4) {
@@ -219,11 +219,11 @@ struct WingItemView: View {
             }
         case .caffeine:
             if side == .left { if caffeine.active { Image(systemName: "cup.and.saucer.fill").font(Design.title).foregroundStyle(.orange) } }
-            else if caffeine.active, let u = caffeine.until { Text(u, style: .timer).font(.system(size: 10, design: .monospaced)).foregroundStyle(.orange) }
+            else if caffeine.active, let u = caffeine.until { Text(u, style: .timer).font(Design.text(.caption, design: .monospaced)).foregroundStyle(.orange) }
         case .stocks:
             if let sym = stocks.pinned, let q = stocks.quotes[sym] {
                 Text(String(format: "%@%.1f%%", q.change >= 0 ? "+" : "", q.change * 100))
-                    .font(.system(size: 10, weight: .semibold, design: .monospaced)).foregroundStyle(q.change >= 0 ? .green : .red)
+                    .font(Design.text(.caption, weight: .semibold, design: .monospaced)).foregroundStyle(q.change >= 0 ? .green : .red)
             }
         case .lottie:
             if let path = LiveState.lottiePath { LottieIdle(path: path).frame(width: 28, height: 24).clipped() }

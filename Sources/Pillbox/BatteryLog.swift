@@ -161,7 +161,7 @@ struct BatteryChartCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 6) {
-                if hasBattery { Text(verbatim: "\(level)%").font(.system(size: 11, weight: .semibold, design: .rounded)) }
+                if hasBattery { Text(verbatim: "\(level)%").font(Design.text(.label, weight: .semibold, design: .rounded)) }
                 if let r = remaining { Text("\(r) left").foregroundStyle(.secondary) }
                 Spacer(minLength: 0)
                 if let h = health {
@@ -185,7 +185,7 @@ struct BatteryChartCard: View {
                 .chartXScale(domain: now.addingTimeInterval(-86_400)...now)
                 .chartYScale(domain: 0...100)
                 .chartYAxis { AxisMarks(values: [0, 50, 100]) { AxisGridLine().foregroundStyle(.white.opacity(0.12)) } }
-                .chartXAxis { AxisMarks(values: .stride(by: .hour, count: 6)) { AxisGridLine().foregroundStyle(.white.opacity(0.08)); AxisValueLabel(format: .dateTime.hour()).font(.system(size: 7)) } }
+                .chartXAxis { AxisMarks(values: .stride(by: .hour, count: 6)) { AxisGridLine().foregroundStyle(.white.opacity(0.08)); AxisValueLabel(format: .dateTime.hour()).font(Design.text(.micro)) } }
                 .overlay { if day.count < 2 { Text("Collecting data…").font(Design.micro).foregroundStyle(.secondary) } }
             }
         }

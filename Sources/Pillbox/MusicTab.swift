@@ -23,7 +23,7 @@ struct MusicTab: View {
                 .onTapGesture { music.openPlayer() }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(music.title).font(.system(size: 20, weight: .bold)).lineLimit(1)
+                    Text(music.title).font(Design.text(.titleLarge, weight: .bold)).lineLimit(1)
                     Text(music.artist).font(Design.body).foregroundStyle(.secondary).lineLimit(1)
                     if let lyric = music.currentLine {
                         LiveLyricLine(line: lyric).font(Design.bodyMedium).lineLimit(2)
@@ -38,12 +38,12 @@ struct MusicTab: View {
                     }
                     HStack {
                         Text(TimerService.format(music.position)); Spacer(); Text(TimerService.format(music.duration))
-                    }.font(.system(size: 9, design: .monospaced)).foregroundStyle(.secondary)
+                    }.font(Design.text(.micro, design: .monospaced)).foregroundStyle(.secondary)
                     HStack(spacing: 26) {
                         Spacer()
                         Button { music.previous() } label: { Image(systemName: "backward.fill") }.accessibilityLabel("Previous track")
                         Button { music.playPause() } label: {
-                            Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(.black)
+                            Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(Design.icon(.medium, weight: .bold)).foregroundStyle(.black)
                                 .frame(width: 38, height: 38).background(.white, in: Circle())
                         }.accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
                         Button { music.next() } label: { Image(systemName: "forward.fill") }.accessibilityLabel("Next track")
@@ -52,7 +52,7 @@ struct MusicTab: View {
                         Button { music.toggleRepeat() } label: { Image(systemName: "repeat").foregroundStyle(music.repeating ? Color.accentColor : .white.opacity(0.6)) }.accessibilityLabel("Repeat").accessibilityAddTraits(music.repeating ? .isSelected : [])
                         if music.player == .music { Button { music.favorite() } label: { Image(systemName: music.favorited ? "heart.fill" : "heart").foregroundStyle(music.favorited ? Color.pink : .white.opacity(0.6)) }.accessibilityLabel("Favorite").accessibilityAddTraits(music.favorited ? .isSelected : []) }
                         if AppVolumeService.supported { Button { mixer.showing = true } label: { Image(systemName: "slider.horizontal.3").foregroundStyle(.white.opacity(0.6)) }.accessibilityLabel("App volume").hoverTip(localized("App volume")) }
-                    }.buttonStyle(.plain).font(.system(size: 16))
+                    }.buttonStyle(.plain).font(Design.icon(.medium))
                 }
             }
         }
@@ -104,7 +104,7 @@ struct AppVolumeRow: View {
                 }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(muted ? "Unmute" : "Mute")).hoverTip(localized(muted ? "Unmute" : "Mute"))
                 VolumeBar(value: Double(muted ? 0 : g) / Double(AppVolumeMath.maxGain)) { mixer.setGain(Float($0) * AppVolumeMath.maxGain, for: app.id) }
                     .opacity(muted ? 0.4 : 1).accessibilityLabel(Text(verbatim: app.name))
-                Text(verbatim: "\(Int((muted ? 0 : g) * 100)) %").font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
+                Text(verbatim: "\(Int((muted ? 0 : g) * 100)) %").font(Design.text(.caption, design: .monospaced)).foregroundStyle(.secondary)
                     .frame(width: 40, alignment: .trailing)
                 Button { editing.toggle() } label: {
                     Image(systemName: "slider.horizontal.3").foregroundStyle(shaped || editing ? Color.accentColor : .white.opacity(0.7))
@@ -116,7 +116,7 @@ struct AppVolumeRow: View {
                     HStack(spacing: 8) {
                         Text(LocalizedStringKey(["Bass", "Mid", "Treble"][i])).font(Design.captionMedium).frame(width: 120, alignment: .leading)
                         Slider(value: band(i), in: -12...12).controlSize(.small)
-                        Text(verbatim: String(format: "%+.0f dB", mixer.equalizer(app.id)[i])).font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
+                        Text(verbatim: String(format: "%+.0f dB", mixer.equalizer(app.id)[i])).font(Design.text(.caption, design: .monospaced)).foregroundStyle(.secondary)
                             .frame(width: 48, alignment: .trailing)
                     }
                 }

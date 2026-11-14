@@ -114,7 +114,7 @@ struct ActivityView: View {
     var body: some View {
         HStack(spacing: 10) {
             if let cg = activity.image?.cgImage(forProposedRect: nil, context: nil, hints: nil) { Image(decorative: cg, scale: 2).resizable().frame(width: 24, height: 24) }
-            else { Image(systemName: activity.symbol).font(.system(size: 18, weight: .semibold)).foregroundStyle(activity.tint) }
+            else { Image(systemName: activity.symbol).font(Design.icon(.medium, weight: .semibold)).foregroundStyle(activity.tint) }
             VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: activity.title).font(Design.titleStrong).lineLimit(1)
                 if let s = activity.subtitle { Text(LocalizedStringKey(s)).font(Design.label).foregroundStyle(.secondary).lineLimit(1) }
@@ -124,7 +124,7 @@ struct ActivityView: View {
                 ZStack {
                     Circle().stroke(.white.opacity(0.2), lineWidth: 4)
                     Circle().trim(from: 0, to: min(max(p, 0), 1)).stroke(activity.tint, style: StrokeStyle(lineWidth: 4, lineCap: .round)).rotationEffect(.degrees(-90))
-                    Text("\(Int(min(max(p, 0), 1) * 100))").font(.system(size: 9, weight: .semibold, design: .rounded))
+                    Text("\(Int(min(max(p, 0), 1) * 100))").font(Design.text(.micro, weight: .semibold, design: .rounded))
                 }.frame(width: 34, height: 34).accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text("Progress")).accessibilityValue(Text(verbatim: "\(Int(min(max(p, 0), 1) * 100)) %"))
             } else if let p = activity.progress {
@@ -225,7 +225,7 @@ struct ApprovalView: View {
                 Text(verbatim: approval.title).font(Design.titleStrong)
                 Spacer()
             }
-            Text(approval.detail).font(.system(size: 11, design: .monospaced)).foregroundStyle(.white.opacity(0.8))
+            Text(approval.detail).font(Design.text(.label, design: .monospaced)).foregroundStyle(.white.opacity(0.8))
                 .lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
                 .padding(6).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.chipRadius))
             HStack {

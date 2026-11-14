@@ -101,7 +101,7 @@ struct HomeTab: View {
                 Circle().stroke(tint.opacity(0.2), lineWidth: 5)
                 Circle().trim(from: 0, to: fraction).stroke(tint, style: StrokeStyle(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90))
                 if let icon { Image(systemName: icon).font(Design.caption).foregroundStyle(tint) }
-                else { Text("\(Int(fraction * 100))").font(.system(size: 11, weight: .semibold, design: .rounded)) }
+                else { Text("\(Int(fraction * 100))").font(Design.text(.label, weight: .semibold, design: .rounded)) }
             }.frame(width: 46, height: 46)
             (Text(name) + Text(verbatim: detail.map { " · " + $0 } ?? "")).font(Design.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
         }.frame(maxWidth: .infinity).padding(.vertical, 8)
@@ -140,7 +140,7 @@ struct HomeTab: View {
     private func quick(_ symbol: String, _ title: LocalizedStringKey, active: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 3) {
-                Image(systemName: symbol).font(.system(size: 17)).frame(height: 20)
+                Image(systemName: symbol).font(Design.icon(.medium)).frame(height: 20)
                 Text(title).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).padding(.horizontal, 2)
             }
             .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
@@ -173,7 +173,7 @@ struct HomeNowPlaying: View {
             if music.hasTrack {
                 HStack(spacing: 14) {
                     Button { music.previous() } label: { Image(systemName: "backward.fill") }.accessibilityLabel("Previous track")
-                    Button { music.playPause() } label: { Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(.system(size: 15)) }
+                    Button { music.playPause() } label: { Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(Design.icon(.medium)) }
                         .accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
                     Button { music.next() } label: { Image(systemName: "forward.fill") }.accessibilityLabel("Next track")
                 }.buttonStyle(.plain).font(Design.body)

@@ -166,11 +166,11 @@ struct PrompterTab: View {
             VStack(spacing: 8) {
                 if store.current != nil {
                     TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) }))
-                        .font(.system(size: 14)).scrollContentBackground(.hidden)
+                        .font(Design.text(.subtitle)).scrollContentBackground(.hidden)
                         .padding(6).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
                 } else {
                     VStack(spacing: 6) {
-                        Image(systemName: "text.alignleft").font(.system(size: 26)).foregroundStyle(.white.opacity(0.3))
+                        Image(systemName: "text.alignleft").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
                         Text("No script yet").foregroundStyle(.secondary)
                     }.frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
