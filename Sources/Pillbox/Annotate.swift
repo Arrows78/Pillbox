@@ -249,13 +249,13 @@ struct AnnotatorView: View {
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
                 HStack(spacing: Design.Space.xs) {
                     ForEach(Annotator.colors.indices, id: \.self) { i in
-                        Circle().fill(Color(nsColor: Annotator.colors[i])).frame(width: 16, height: 16)
+                        Circle().fill(Color(nsColor: Annotator.colors[i])).frame(width: Design.Size.s16, height: Design.Size.s16)
                             .overlay(Circle().strokeBorder(Color.primary, lineWidth: m.color == i ? 2 : 0.5))
                             .onTapGesture { m.color = i }
                     }
                 }
                 if m.tool == .text {
-                    TextField("Text, then click the image", text: $m.text).textFieldStyle(.roundedBorder).frame(minWidth: 120, maxWidth: 220)
+                    TextField("Text, then click the image", text: $m.text).textFieldStyle(.roundedBorder).frame(minWidth: Design.Size.s120, maxWidth: Design.Size.s220)
                 }
                 Spacer(minLength: 0)
                 Button { m.undo() } label: { Image(systemName: "arrow.uturn.backward") }.keyboardShortcut("z").disabled(m.marks.isEmpty).hoverTip(localized("Undo")).accessibilityLabel("Undo")
@@ -281,7 +281,7 @@ struct AnnotatorView: View {
             }
             .background(Color(nsColor: .underPageBackgroundColor))
         }
-        .frame(minWidth: 560, minHeight: 320)
+        .frame(minWidth: Design.Size.s560, minHeight: Design.Size.s320)
     }
 
     private func clamp(_ p: CGPoint, _ k: CGFloat) -> CGPoint {

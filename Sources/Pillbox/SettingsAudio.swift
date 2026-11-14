@@ -22,7 +22,7 @@ struct SettingsAudioPane: View {
 
     /// One equalizer band: a slider from -12 to +12 dB that reapplies the equalizer as it moves.
     private func equalizerRow(_ title: LocalizedStringKey, _ gain: Binding<Double>) -> some View {
-        SettingsRow(title: title) { Slider(value: gain, in: -12...12).frame(width: 180).onChange(of: gain.wrappedValue) { _, _ in refreshEqualizer() } }
+        SettingsRow(title: title) { Slider(value: gain, in: -12...12).frame(width: Design.Size.slider).onChange(of: gain.wrappedValue) { _, _ in refreshEqualizer() } }
     }
 
     var body: some View {
@@ -47,16 +47,16 @@ struct SettingsAudioPane: View {
             SettingsCard(title: "Sounds") {
                 SettingsRow(title: "Typing sounds", subtitle: "A click on every key press, made on the Mac. Needs Input Monitoring. Which keys you press is never kept.") {
                     HStack(spacing: Design.Space.s) {
-                        Picker("", selection: $typingProfile) { ForEach(TypingSounds.Profile.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: 110)
+                        Picker("", selection: $typingProfile) { ForEach(TypingSounds.Profile.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: Design.Size.s112)
                         Button("Try") { TypingSounds.shared.preview(TypingSounds.Profile(rawValue: typingProfile) ?? .soft) }.controlSize(.small).disabled(typingProfile == "off")
                     }
                 }
-                if typingProfile != "off" { SettingsRow(title: "Typing volume") { Slider(value: $typingVolume, in: 0.05...1).frame(width: 180) } }
+                if typingProfile != "off" { SettingsRow(title: "Typing volume") { Slider(value: $typingVolume, in: 0.05...1).frame(width: Design.Size.slider) } }
                 SettingsRow(title: "Ambient sound during focus", subtitle: "Plays while a Focus session runs and fades out when it ends. Also in the Timer tab and the palette.") {
-                    Picker("", selection: $ambientKind) { ForEach(AmbientNoise.Kind.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: 150)
+                    Picker("", selection: $ambientKind) { ForEach(AmbientNoise.Kind.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: Design.Size.narrow)
                 }
                 if ambientKind != "off" {
-                    SettingsRow(title: "Ambient volume") { Slider(value: $ambientVolume, in: 0.05...1).frame(width: 180).onChange(of: ambientVolume) { _, new in AmbientNoise.shared.setVolume(Float(new)) } }
+                    SettingsRow(title: "Ambient volume") { Slider(value: $ambientVolume, in: 0.05...1).frame(width: Design.Size.slider).onChange(of: ambientVolume) { _, new in AmbientNoise.shared.setVolume(Float(new)) } }
                 }
             }
         }

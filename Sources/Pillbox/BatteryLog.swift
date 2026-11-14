@@ -184,8 +184,8 @@ struct BatteryChartCard: View {
                 }
                 .chartXScale(domain: now.addingTimeInterval(-86_400)...now)
                 .chartYScale(domain: 0...100)
-                .chartYAxis { AxisMarks(values: [0, 50, 100]) { AxisGridLine().foregroundStyle(.white.opacity(0.12)) } }
-                .chartXAxis { AxisMarks(values: .stride(by: .hour, count: 6)) { AxisGridLine().foregroundStyle(.white.opacity(0.08)); AxisValueLabel(format: .dateTime.hour()).font(Design.text(.micro)) } }
+                .chartYAxis { AxisMarks(values: [0, 50, 100]) { AxisGridLine().foregroundStyle(Ink.faint) } }
+                .chartXAxis { AxisMarks(values: .stride(by: .hour, count: 6)) { AxisGridLine().foregroundStyle(Ink.faint); AxisValueLabel(format: .dateTime.hour()).font(Design.text(.micro)) } }
                 .overlay { if day.count < 2 { Text("Collecting data…").font(Design.micro).foregroundStyle(.secondary) } }
             }
         }

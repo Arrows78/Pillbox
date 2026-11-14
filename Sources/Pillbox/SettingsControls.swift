@@ -25,8 +25,8 @@ struct Keycaps: View {
     var body: some View {
         HStack(spacing: Design.Space.hairline) {
             ForEach(Array(keys.enumerated()), id: \.offset) { _, k in
-                Text(String(k)).font(Design.text(.body, weight: .medium, design: .rounded)).frame(minWidth: 22, minHeight: 22)
-                    .background(Color.primary.opacity(0.1), in: RoundedRectangle(cornerRadius: Design.chipRadius))
+                Text(String(k)).font(Design.text(.body, weight: .medium, design: .rounded)).frame(minWidth: Design.Size.s24, minHeight: Design.Size.s24)
+                    .background(Adaptive.fill, in: RoundedRectangle(cornerRadius: Design.chipRadius))
             }
         }
     }

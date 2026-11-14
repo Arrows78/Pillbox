@@ -31,7 +31,7 @@ struct ShelfTab: View {
                             ForEach(kinds) { k in Button(LocalizedStringKey(k.rawValue)) { shelf.convert(target.filter { ConvertTarget.targets(for: $0.url).contains(k) }, to: k) } }
                         } label: { Text("Convert").font(Design.labelStrong) }
                             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-                            .padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.xs).background(Color.white.opacity(0.12), in: Capsule())
+                            .padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.xs).background(Fill.hover, in: Capsule())
                     }
                     Button("Reveal") { shelf.reveal(target) }.buttonStyle(PillButtonStyle())
                     if target.count == 1, let one = target.first, Annotator.canAnnotate(one.url) { Button("Annotate") { Annotator.open(one.url) }.buttonStyle(PillButtonStyle()) }
@@ -55,9 +55,9 @@ struct ShelfCell: View {
     var body: some View {
         let selected = shelf.selection.contains(item.id)
         VStack(spacing: Design.Space.xs) {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: item.path)).resizable().frame(width: 48, height: 48)
+            Image(nsImage: NSWorkspace.shared.icon(forFile: item.path)).resizable().frame(width: Design.Size.s48, height: Design.Size.s48)
             Text(verbatim: item.name).font(Design.caption).lineLimit(2).truncationMode(.middle).multilineTextAlignment(.center)
-                .frame(height: 28, alignment: .top)
+                .frame(height: Design.Size.s28, alignment: .top)
         }
         .padding(.horizontal, Design.Space.xs).frame(maxWidth: .infinity).frame(height: Self.height)
         .rowCard(radius: Design.tileRadius, selected: selected ? Tab.shelf.tint.opacity(0.3) : nil)

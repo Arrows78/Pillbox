@@ -53,7 +53,7 @@ struct HomeRecentIslands: View {
             }
             ForEach(history.entries.prefix(3)) { entry in
                 HStack(spacing: Design.Space.s) {
-                    Image(systemName: entry.symbol).font(Design.body).frame(width: 16)
+                    Image(systemName: entry.symbol).font(Design.body).frame(width: Design.Size.s16)
                     VStack(alignment: .leading, spacing: Design.Space.hairline) {
                         Text(verbatim: entry.title).font(Design.bodyMedium).lineLimit(1)
                         Text(entry.date, format: .dateTime.hour().minute()).font(Design.caption).foregroundStyle(.secondary)

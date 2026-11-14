@@ -54,7 +54,7 @@ struct NetSparkline: View {
                 ctx.stroke(p, with: .color(color.opacity(0.85)), lineWidth: 1)
             }
         }
-        .frame(minWidth: 20, maxWidth: 54, minHeight: 12, maxHeight: 12)
+        .frame(minWidth: Design.Size.s20, maxWidth: Design.Size.s56, minHeight: Design.Size.s12, maxHeight: Design.Size.s12)
         .accessibilityHidden(true)
     }
 }

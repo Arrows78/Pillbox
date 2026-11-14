@@ -39,9 +39,9 @@ struct LauncherTab: View {
 
     var body: some View {
         VStack(spacing: Design.gap) {
-            TextField("Search", text: $query).pillField().focused($focused).frame(width: 300)
+            TextField("Search", text: $query).pillField().focused($focused).frame(width: Design.Size.s300)
                 .keepsIslandOpen(while: focused, in: model)
-            PillSegmented(options: [LauncherPage.apps, .shortcuts, .actions], selection: $page, tint: Tab.launcher.tint) { $0.title }.frame(width: 300)
+            PillSegmented(options: [LauncherPage.apps, .shortcuts, .actions], selection: $page, tint: Tab.launcher.tint) { $0.title }.frame(width: Design.Size.s300)
             switch page {
             case .apps: AppsGrid(query: query)
             case .shortcuts: ShortcutsGrid(query: query)
@@ -61,7 +61,7 @@ struct ShortcutsGrid: View {
                 ForEach(LauncherFilter.filter(svc.names, query: query) { $0 }, id: \.self) { n in
                     Button { svc.run(n) } label: {
                         VStack(spacing: Design.Space.hairline) {
-                            Image(systemName: svc.running == n ? "hourglass" : "bolt.fill").font(Design.icon(.large)).foregroundStyle(.orange).frame(width: 46, height: 46)
+                            Image(systemName: svc.running == n ? "hourglass" : "bolt.fill").font(Design.icon(.large)).foregroundStyle(.orange).frame(width: Design.Size.s48, height: Design.Size.s48)
                             Text(verbatim: n).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.middle).padding(.horizontal, Design.Space.xs)
                         }
                         .frame(maxWidth: .infinity).frame(height: tileHeight)
@@ -113,7 +113,7 @@ struct AppsGrid: View {
             LazyVGrid(columns: tileColumns, spacing: Design.gap) {
                 ForEach(shown, id: \.self) { path in
                     VStack(spacing: Design.Space.hairline) {
-                        Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable().frame(width: 46, height: 46)
+                        Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable().frame(width: Design.Size.s48, height: Design.Size.s48)
                         Text(Self.name(path))
                             .font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.middle).padding(.horizontal, Design.Space.xs)
                     }

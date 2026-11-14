@@ -67,6 +67,96 @@ extension Design {
     }
 }
 
+/// Text on the island's black: four levels, from the main text down to a hint.
+enum Ink {
+    static let high = Color.white.opacity(0.8)
+    static let mid = Color.white.opacity(0.62)
+    static let low = Color.white.opacity(0.5)
+    static let faint = Color.white.opacity(0.4)
+}
+
+/// Fills behind rows, chips and hovered controls: the lightest is a wash, the strongest a selection.
+enum Fill {
+    static let faint = Color.white.opacity(0.06)
+    static let base = Color.white.opacity(0.08)
+    static let hover = Color.white.opacity(0.12)
+    static let strong = Color.white.opacity(0.2)
+}
+
+/// Black over the desktop or behind a panel.
+enum Scrim {
+    static let backdrop = Color.black.opacity(0.88)
+    static let dim = Color.black.opacity(0.6)
+    static let soft = Color.black.opacity(0.4)
+}
+
+/// Text and fills that follow the system appearance (light or dark), used in the Settings window.
+enum Adaptive {
+    static let strong = Color.primary.opacity(0.9)
+    static let muted = Color.primary.opacity(0.6)
+    static let faint = Color.primary.opacity(0.45)
+    static let fill = Color.primary.opacity(0.08)
+    static let fillFaint = Color.primary.opacity(0.05)
+}
+
+extension Design {
+    /// Frame sizes: the grid of steps (a multiple of 4, rounded to the nearest, ties up), the four column widths of the island, and the hairline.
+    enum Size {
+        static let hairline: CGFloat = 0.5
+        static let narrow: CGFloat = 150
+        static let medium: CGFloat = 170
+        static let slider: CGFloat = 180
+        static let column: CGFloat = 190
+        static let s2: CGFloat = 2
+        static let s4: CGFloat = 4
+        static let s8: CGFloat = 8
+        static let s12: CGFloat = 12
+        static let s16: CGFloat = 16
+        static let s20: CGFloat = 20
+        static let s24: CGFloat = 24
+        static let s28: CGFloat = 28
+        static let s32: CGFloat = 32
+        static let s36: CGFloat = 36
+        static let s40: CGFloat = 40
+        static let s44: CGFloat = 44
+        static let s48: CGFloat = 48
+        static let s52: CGFloat = 52
+        static let s56: CGFloat = 56
+        static let s64: CGFloat = 64
+        static let s80: CGFloat = 80
+        static let s88: CGFloat = 88
+        static let s92: CGFloat = 92
+        static let s96: CGFloat = 96
+        static let s112: CGFloat = 112
+        static let s120: CGFloat = 120
+        static let s132: CGFloat = 132
+        static let s140: CGFloat = 140
+        static let s156: CGFloat = 156
+        static let s200: CGFloat = 200
+        static let s220: CGFloat = 220
+        static let s260: CGFloat = 260
+        static let s280: CGFloat = 280
+        static let s300: CGFloat = 300
+        static let s320: CGFloat = 320
+        static let s332: CGFloat = 332
+        static let s360: CGFloat = 360
+        static let s400: CGFloat = 400
+        static let s480: CGFloat = 480
+        static let s520: CGFloat = 520
+        static let s560: CGFloat = 560
+        static let s580: CGFloat = 580
+        static let s600: CGFloat = 600
+        static let s780: CGFloat = 780
+        static let s800: CGFloat = 800
+        static let s1200: CGFloat = 1200
+    }
+}
+
+/// Levels that are neither colour nor size: the opacity of an empty day, the base and span of a level meter.
+enum Level {
+    static let empty = 0.15
+}
+
 /// Semantic colours: a state says what it means, the value comes from here.
 enum Status {
     static let alert = Color.red

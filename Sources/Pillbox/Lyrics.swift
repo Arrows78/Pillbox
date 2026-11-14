@@ -17,7 +17,7 @@ struct LyricWordsText: View {
         let current = line.words.lastIndex { $0.time <= position + 0.2 } ?? -1
         line.words.enumerated().reduce(Text("")) { text, word in
             text + Text(verbatim: (word.offset == 0 ? "" : " ") + word.element.text)
-                .foregroundColor(word.offset <= current ? .white : .white.opacity(0.4))
+                .foregroundColor(word.offset <= current ? .white : Ink.faint)
         }
     }
 }
@@ -62,7 +62,7 @@ struct LyricsScreenView: View {
             Text("Press Esc or click to close").font(Design.label).foregroundStyle(Design.tertiary)
         }
         .foregroundStyle(.white).padding(Design.Space.huge).frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black.opacity(0.94))
+        .background(Scrim.backdrop)
         .environment(\.colorScheme, .dark)
     }
 }

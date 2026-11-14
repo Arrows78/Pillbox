@@ -115,7 +115,7 @@ enum ViewRenderer {
         let net = (0..<300).map { i in NetSample(t: Date().addingTimeInterval(Double(i - 299) * 2), down: abs(sin(Double(i) / 9)) * 2e6, up: abs(cos(Double(i) / 13)) * 4e5) }
         save("network-sparkline", VStack(alignment: .leading) {   // the 190 pt left column of Home, typical and worst case
             NetworkLine(down: 1_500_000, up: 512, samples: net); NetworkLine(down: 999_900_000, up: 999_900_000, samples: net)
-        }.frame(width: 190, alignment: .leading).background(.black), size: CGSize(width: 190, height: 34))
+        }.frame(width: Design.Size.column, alignment: .leading).background(.black), size: CGSize(width: Design.Size.column, height: Design.Size.s36))
         save("battery-chart-empty", island(BatteryChartCard(samples: [], level: 100, health: nil, hasBattery: false), gaugeArea), size: gaugeArea)
         save("snapzones", SnapZonesView(), size: SnapZones.panelSize)
         save("widgets", DesktopWidgetView(), size: CGSize(width: 330, height: 190))

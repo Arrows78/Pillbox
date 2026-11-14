@@ -107,7 +107,7 @@ struct CalendarTab: View {
         Group {
             if model.denied {
                 VStack(spacing: Design.Space.s) {
-                    Image(systemName: "calendar.badge.exclamationmark").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
+                    Image(systemName: "calendar.badge.exclamationmark").font(Design.icon(.large)).foregroundStyle(Ink.faint)
                     Text("Calendar access is off").foregroundStyle(.secondary)
                     Button("Allow Calendar Access") { PermissionsCenter.shared.request(.calendar) }.buttonStyle(PillButtonStyle(tint: .red))
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -118,7 +118,7 @@ struct CalendarTab: View {
                         NewEventForm { adding = false }
                     } else if days.isEmpty {
                         VStack(spacing: Design.Space.xs) {
-                            Image(systemName: "calendar").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
+                            Image(systemName: "calendar").font(Design.icon(.large)).foregroundStyle(Ink.faint)
                             Text(week ? "No events this week" : "No events today or tomorrow").foregroundStyle(.secondary)
                             if !feeds.failed.isEmpty {
                                 Text("Some calendar links could not be loaded").font(Design.label).foregroundStyle(.orange)
@@ -145,7 +145,7 @@ struct CalendarTab: View {
             Picker("", selection: $week) {
                 Text("Two days").tag(false)
                 Text("Week").tag(true)
-            }.pickerStyle(.segmented).labelsHidden().frame(width: 150)
+            }.pickerStyle(.segmented).labelsHidden().frame(width: Design.Size.narrow)
             Spacer()
             if EKEventStore.authorizationStatus(for: .event) == .fullAccess { calendarMenu }
             if !adding { Button("New event") { adding = true }.buttonStyle(PillButtonStyle()) }
@@ -182,7 +182,7 @@ struct CalendarTab: View {
 
     private func row(_ e: AgendaEvent) -> some View {
         HStack(spacing: Design.Space.s) {
-            RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: 4, height: 30)
+            RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: Design.Size.s4, height: Design.Size.s32)
             VStack(alignment: .leading, spacing: Design.Space.hairline) {
                 Text(verbatim: e.title).font(Design.bodyMedium).lineLimit(1)
                 Text(verbatim: e.allDay ? localized("All day") : "\(e.start.formatted(date: .omitted, time: .shortened)) – \(e.end.formatted(date: .omitted, time: .shortened))")
@@ -219,7 +219,7 @@ struct NewEventForm: View {
                 Picker("", selection: $minutes) {
                     Text(localized("%d min", 30)).tag(30)
                     Text(localized("%d min", 60)).tag(60)
-                }.pickerStyle(.segmented).labelsHidden().frame(width: 150)
+                }.pickerStyle(.segmented).labelsHidden().frame(width: Design.Size.narrow)
                 Spacer()
                 Button("Cancel") { onDone() }.buttonStyle(PillButtonStyle())
                 Button("Add") { add() }.buttonStyle(PillButtonStyle(tint: .green))

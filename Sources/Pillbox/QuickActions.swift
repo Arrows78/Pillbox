@@ -154,7 +154,7 @@ struct QuickActionsEditor: View {
         }
         HStack {
             TextField("Name", text: $name)
-            Picker("", selection: $kind) { Text("Command").tag(QuickAction.Kind.shell); Text("Link").tag(QuickAction.Kind.url); Text("Web app").tag(QuickAction.Kind.web) }.labelsHidden().frame(width: 110)
+            Picker("", selection: $kind) { Text("Command").tag(QuickAction.Kind.shell); Text("Link").tag(QuickAction.Kind.url); Text("Web app").tag(QuickAction.Kind.web) }.labelsHidden().frame(width: Design.Size.s112)
         }
         TextField(kind == .shell ? "Shell command, e.g. open -a Safari" : "https://…", text: $value)
         HStack {

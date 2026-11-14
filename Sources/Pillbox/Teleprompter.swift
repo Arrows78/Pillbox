@@ -115,18 +115,18 @@ struct TeleprompterView: View {
         VStack(spacing: Design.Space.s) {
             if tele.editing {
                 TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) })).font(Design.text(.subtitle)).scrollContentBackground(.hidden)
-                    .padding(Design.Space.xs).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
+                    .padding(Design.Space.xs).background(Fill.base, in: RoundedRectangle(cornerRadius: Design.rowRadius))
             } else {
                 GeometryReader { g in
                     Text(verbatim: tele.script).font(Design.text(.titleLarge, weight: .semibold)).multilineTextAlignment(.center)
                         .frame(width: g.size.width - 24, alignment: .top)
                         .offset(x: 12, y: 40 - tele.offset)
                         .frame(width: g.size.width, height: g.size.height, alignment: .topLeading).clipped()
-                        .overlay(alignment: .top) { Rectangle().fill(.orange.opacity(0.7)).frame(height: 2).offset(y: 36) }
+                        .overlay(alignment: .top) { Rectangle().fill(.orange.opacity(0.7)).frame(height: Design.Size.s4).offset(y: 36) }
                         .overlay {
                             if !tele.running {
                                 Label("Click to resume", systemImage: "play.fill").font(Design.labelStrong)
-                                    .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).background(.black.opacity(0.75), in: Capsule())
+                                    .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).background(Scrim.dim, in: Capsule())
                             }
                         }
                         .contentShape(Rectangle())
@@ -140,7 +140,7 @@ struct TeleprompterView: View {
                     Button { tele.restart() } label: { Image(systemName: "backward.end.fill") }.accessibilityLabel("Restart")
                     Button { tele.toggle() } label: { Image(systemName: tele.running ? "pause.fill" : "play.fill") }.accessibilityLabel(LocalizedStringKey(tele.running ? "Pause" : "Play"))
                     Image(systemName: "tortoise.fill").font(Design.caption)
-                    Slider(value: $tele.speed, in: 10...120).frame(width: 110)
+                    Slider(value: $tele.speed, in: 10...120).frame(width: Design.Size.s112)
                     Image(systemName: "hare.fill").font(Design.caption)
                 }
                 Spacer()

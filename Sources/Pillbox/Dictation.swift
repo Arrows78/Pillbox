@@ -235,14 +235,16 @@ final class DictationService: ObservableObject {
 struct DictationLevelBars: View {
     @ObservedObject var meter: DictationMeter
     private static let weights: [Float] = [0.55, 0.85, 1, 0.75, 0.5]
+    /// The shortest bar and how much a full level adds to it, in points.
+    private static let meterBase: CGFloat = Design.Size.s4, meterSpan: CGFloat = Design.Size.s12 + Design.Size.s2
 
     var body: some View {
         HStack(alignment: .center, spacing: Design.Space.hairline) {
             ForEach(0..<Self.weights.count, id: \.self) { i in
-                Capsule().fill(.red).frame(width: 3, height: 4 + 14 * CGFloat(meter.level * Self.weights[i]))
+                Capsule().fill(Status.alert).frame(width: Design.Size.s2, height: Self.meterBase + Self.meterSpan * CGFloat(meter.level * Self.weights[i]))
             }
         }
-        .frame(width: 23, height: 18)
+        .frame(width: Design.Size.s24, height: Design.Size.s20)
         .animation(Motion.quick, value: meter.level)
         .accessibilityHidden(true)
     }
@@ -264,7 +266,7 @@ struct DictationView: View {
             }
             .font(Design.bodyMedium).lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
-            Button { dictation.cancel() } label: { Image(systemName: "xmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(.white.opacity(0.5)) }
+            Button { dictation.cancel() } label: { Image(systemName: "xmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(Ink.low) }
                 .buttonStyle(.plain).accessibilityLabel("Cancel")
             Button { dictation.finish() } label: { Image(systemName: "checkmark.circle.fill").font(Design.icon(.medium)).foregroundStyle(.green) }
                 .buttonStyle(.plain).accessibilityLabel("Done")

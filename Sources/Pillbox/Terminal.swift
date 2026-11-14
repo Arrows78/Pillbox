@@ -175,7 +175,7 @@ struct TerminalTab: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: Design.Space.xs) {
                         ForEach(store.sessions, id: \.id) { session in sessionChip(session) }
-                        Button { store.add() } label: { Image(systemName: "plus").font(Design.captionStrong).frame(width: 22, height: 20) }
+                        Button { store.add() } label: { Image(systemName: "plus").font(Design.captionStrong).frame(width: Design.Size.s24, height: Design.Size.s20) }
                             .buttonStyle(.plain).help(localized("New terminal session"))
                     }
                 }
@@ -183,7 +183,7 @@ struct TerminalTab: View {
                 Button("Open in Terminal.app") {
                     if let session = store.selected { TerminalSession.openInTerminalApp(folder: session.workingDirectory) }
                 }
-                .buttonStyle(.plain).font(Design.label).foregroundStyle(.white.opacity(0.8))
+                .buttonStyle(.plain).font(Design.label).foregroundStyle(Ink.high)
             }
             TerminalHost(view: store.selected?.view)
                 .clipShape(RoundedRectangle(cornerRadius: Design.radius))
@@ -195,7 +195,7 @@ struct TerminalTab: View {
         return HStack(spacing: Design.Space.xs) {
             Text(localized("Session %lld", session.number)).font(selected ? Design.labelStrong : Design.label)
             if store.sessions.count > 1 {
-                Button { store.close(session.id) } label: { Image(systemName: "xmark").font(Design.icon(.xs, weight: .bold)).frame(width: 14, height: 14) }
+                Button { store.close(session.id) } label: { Image(systemName: "xmark").font(Design.icon(.xs, weight: .bold)).frame(width: Design.Size.s16, height: Design.Size.s16) }
                     .buttonStyle(.plain).help(localized("Close this session"))
             }
         }

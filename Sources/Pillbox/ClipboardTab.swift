@@ -21,7 +21,7 @@ struct ClipboardHistory: View {
                         Button { clip.query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Design.secondary) }.buttonStyle(.plain).accessibilityLabel("Clear search")
                     }
                 }
-                .padding(.horizontal, Design.Space.s).frame(height: 28)
+                .padding(.horizontal, Design.Space.s).frame(height: Design.Size.s28)
                 .background(Design.card, in: Capsule()).overlay(Capsule().strokeBorder(Design.hairline, lineWidth: 0.5))
                 HStack(spacing: Design.Space.hairline) {
                     ForEach(ClipFilter.allCases) { f in
@@ -57,7 +57,7 @@ struct ClipboardTab: View {
 struct ClipboardModePicker: View {
     @Binding var mode: ClipboardPage
     var body: some View {
-        PillSegmented(options: [ClipboardPage.history, .snippets], selection: $mode, tint: Tab.clipboard.tint.opacity(0.45)) { $0 == .history ? "History" : "Snippets" }.frame(width: 190)
+        PillSegmented(options: [ClipboardPage.history, .snippets], selection: $mode, tint: Tab.clipboard.tint.opacity(0.45)) { $0 == .history ? "History" : "Snippets" }.frame(width: Design.Size.column)
     }
 }
 
@@ -76,7 +76,7 @@ struct SnippetsView: View {
                 Button("Save snippet") { store.add() }.buttonStyle(PillButtonStyle(tint: Tab.clipboard.tint.opacity(0.45)))
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .frame(width: 220)
+            .frame(width: Design.Size.s220)
             .keepsIslandOpen(while: focused, in: model)
             if store.snippets.isEmpty {
                 EmptyState(symbol: "text.quote", title: "No snippets yet", message: "Save text you paste often, then paste it from the palette")
@@ -113,13 +113,13 @@ struct ClipCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Design.Space.xs) {
-            content.frame(width: 156, alignment: .topLeading).frame(maxHeight: .infinity, alignment: .topLeading).clipped()
+            content.frame(width: Design.Size.s156, alignment: .topLeading).frame(maxHeight: .infinity, alignment: .topLeading).clipped()
             HStack(spacing: Design.Space.xs) {
                 Image(systemName: item.secret == true ? "key.fill" : kindSymbol).foregroundStyle(Design.secondary)
                     .hoverTip(item.secret == true ? localized("Secret item") : nil)
                 if item.pinned { Image(systemName: "pin.fill").foregroundStyle(.orange) }
                 if let app = sourceApp {
-                    Image(nsImage: NSWorkspace.shared.icon(forFile: app.url.path)).resizable().frame(width: 12, height: 12)
+                    Image(nsImage: NSWorkspace.shared.icon(forFile: app.url.path)).resizable().frame(width: Design.Size.s12, height: Design.Size.s12)
                         .hoverTip(app.name).accessibilityLabel(Text(verbatim: app.name))
                 }
                 Text(item.date, style: .relative).foregroundStyle(Design.secondary).lineLimit(1)
@@ -129,7 +129,7 @@ struct ClipCard: View {
                     cardButton(item.pinned ? "pin.slash" : "pin", localized(item.pinned ? "Unpin" : "Pin")) { clip.togglePin(item) }
                     cardButton("trash", localized("Delete")) { clip.remove(item) }
                 }
-            }.font(Design.micro).frame(height: 14)
+            }.font(Design.micro).frame(height: Design.Size.s16)
         }
         .padding(Design.Space.s).rowCard(radius: Design.tileRadius)
         .onHover { hovering = $0 }
@@ -171,19 +171,19 @@ struct ClipCard: View {
     }
 
     private func cardButton(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) { Image(systemName: symbol).frame(width: 14, height: 14) }.buttonStyle(.plain).foregroundStyle(.white.opacity(0.8))
+        Button(action: action) { Image(systemName: symbol).frame(width: Design.Size.s16, height: Design.Size.s16) }.buttonStyle(.plain).foregroundStyle(Ink.high)
             .accessibilityLabel(Text(verbatim: label))
     }
 
     @ViewBuilder private var content: some View {
         if let img = clip.image(for: item) {
-            Image(nsImage: img).resizable().scaledToFill().frame(width: 156).frame(maxHeight: .infinity).clipShape(RoundedRectangle(cornerRadius: Design.chipRadius))
+            Image(nsImage: img).resizable().scaledToFill().frame(width: Design.Size.s156).frame(maxHeight: .infinity).clipShape(RoundedRectangle(cornerRadius: Design.chipRadius))
         } else if let t = item.text {
             switch ClipboardService.kind(of: t) {
             case .color(let swatch, let hex):
                 VStack(alignment: .leading, spacing: Design.Space.xs) {
                     RoundedRectangle(cornerRadius: Design.chipRadius).fill(Color(nsColor: swatch)).overlay(RoundedRectangle(cornerRadius: Design.chipRadius).strokeBorder(Design.hairline, lineWidth: 0.5))
-                        .frame(maxHeight: 96)
+                        .frame(maxHeight: Design.Size.s96)
                     Text(hex.uppercased()).font(Design.label.weight(.medium).monospaced())
                     let rgb = swatch.usingColorSpace(.sRGB) ?? swatch
                     Text(verbatim: "rgb(\(Int(rgb.redComponent * 255)), \(Int(rgb.greenComponent * 255)), \(Int(rgb.blueComponent * 255)))")

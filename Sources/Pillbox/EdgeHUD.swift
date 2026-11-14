@@ -48,14 +48,14 @@ struct EdgeBarView: View {
         VStack(spacing: Design.Space.s) {
             GeometryReader { g in
                 ZStack(alignment: .bottom) {
-                    Capsule().fill(.white.opacity(0.2))
+                    Capsule().fill(Fill.strong)
                     Capsule().fill(.white).frame(height: EdgeHUD.fill(for: model.level, trackHeight: g.size.height))
                 }
-            }.frame(width: 8)
+            }.frame(width: Design.Size.s8)
             Image(systemName: model.symbol).font(Design.icon(.medium)).foregroundStyle(.white)
         }
         .padding(.vertical, Design.Space.m).frame(width: EdgeHUD.barSize.width, height: EdgeHUD.barSize.height)
-        .background(.black.opacity(0.85), in: RoundedRectangle(cornerRadius: Design.shellRadius))
+        .background(Scrim.backdrop, in: RoundedRectangle(cornerRadius: Design.shellRadius))
         .environment(\.colorScheme, .dark)
     }
 }

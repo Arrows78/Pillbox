@@ -174,7 +174,7 @@ struct AmbientMenu: View {
             Divider()
             Button(LocalizedStringKey(noise.playing ? "Stop the sound" : "Play now")) { noise.toggle() }
         } label: {
-            Image(systemName: noise.playing ? "speaker.wave.2.fill" : "speaker.wave.2").foregroundStyle(noise.playing ? Status.caution : .white.opacity(0.6))
+            Image(systemName: noise.playing ? "speaker.wave.2.fill" : "speaker.wave.2").foregroundStyle(noise.playing ? Status.caution : Ink.mid)
         }
         .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().font(Design.title)
         .hoverTip(localized("Ambient sound during focus")).accessibilityLabel("Ambient sound during focus")

@@ -235,7 +235,7 @@ struct ActivityCounterCard: View {
                             Label(m.title, systemImage: m.symbol).font(Design.captionMedium).foregroundStyle(SettingsStyle.dim).lineLimit(1)
                             Text(verbatim: m.text(today)).font(Design.text(.heading, weight: .semibold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                         }
-                        .frame(width: 88, alignment: .leading)
+                        .frame(width: Design.Size.s88, alignment: .leading)
                         .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                         .background(metric == m ? SettingsStyle.accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: Design.rowRadius))
                     }.buttonStyle(.plain)
@@ -247,13 +247,13 @@ struct ActivityCounterCard: View {
                     VStack(spacing: Design.Space.hairline) {
                         RoundedRectangle(cornerRadius: Design.barRadius)
                             .fill(d.day == today.day ? SettingsStyle.accent : SettingsStyle.accent.opacity(0.45))
-                            .frame(width: 12, height: max(2, 40 * metric.value(d) / top))
+                            .frame(width: Design.Size.s12, height: max(2, 40 * metric.value(d) / top))
                         Text(verbatim: Self.weekday(d.day)).font(Design.micro).foregroundStyle(SettingsStyle.dim)
                     }
                     .help(metric.text(d))
                 }
             }
-            .frame(height: 56, alignment: .bottom)
+            .frame(height: Design.Size.s56, alignment: .bottom)
         }
         .padding(Design.Space.m)
         .onReceive(tick) { _ in counter.flush() }

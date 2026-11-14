@@ -41,7 +41,7 @@ struct HomeTab: View {
                     Label(stats.devices.map { "\($0.name) \($0.percent)%" }.joined(separator: " · "), systemImage: "battery.75percent")
                         .font(Design.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
-            }.frame(width: 190, alignment: .leading)
+            }.frame(width: Design.Size.column, alignment: .leading)
 
             VStack(spacing: Design.Space.s) {
                 ForEach(Array(HomeLayout.parse(cardsRaw, slots: HomeLayout.cardSlots, defaults: HomeLayout.defaultCards).enumerated()), id: \.offset) { _, card in
@@ -76,7 +76,7 @@ struct HomeTab: View {
                         }
                     }
                 }
-            }.frame(width: 280)
+            }.frame(width: Design.Size.s280)
         }
         .onAppear { stats.start() }
         .onDisappear { stats.stop() }
@@ -102,7 +102,7 @@ struct HomeTab: View {
                 Circle().trim(from: 0, to: fraction).stroke(tint, style: StrokeStyle(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90))
                 if let icon { Image(systemName: icon).font(Design.caption).foregroundStyle(tint) }
                 else { Text("\(Int(fraction * 100))").font(Design.text(.label, weight: .semibold, design: .rounded)) }
-            }.frame(width: 46, height: 46)
+            }.frame(width: Design.Size.s48, height: Design.Size.s48)
             (Text(name) + Text(verbatim: detail.map { " · " + $0 } ?? "")).font(Design.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
         }.frame(maxWidth: .infinity).padding(.vertical, Design.Space.s)
         .background(card, in: RoundedRectangle(cornerRadius: Design.radius, style: .continuous))
@@ -140,10 +140,10 @@ struct HomeTab: View {
     private func quick(_ symbol: String, _ title: LocalizedStringKey, active: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: Design.Space.hairline) {
-                Image(systemName: symbol).font(Design.icon(.medium)).frame(height: 20)
+                Image(systemName: symbol).font(Design.icon(.medium)).frame(height: Design.Size.s20)
                 Text(title).font(Design.caption).lineLimit(1).minimumScaleFactor(0.75).padding(.horizontal, Design.Space.hairline)
             }
-            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, minHeight: Design.Size.s44, maxHeight: .infinity)
             .contentShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
             .background(active ? Status.caution.opacity(0.30) : card, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous).strokeBorder(active ? Status.caution.opacity(0.6) : Design.hairline, lineWidth: 0.5))
@@ -159,14 +159,14 @@ struct HomeNowPlaying: View {
         HStack(spacing: Design.Space.s) {
             Group {
                 if let a = music.artwork { Image(nsImage: a).resizable() }
-                else { Rectangle().fill(.white.opacity(0.08)).overlay(Image(systemName: "music.note").foregroundStyle(.secondary)) }
+                else { Rectangle().fill(Fill.base).overlay(Image(systemName: "music.note").foregroundStyle(.secondary)) }
             }
-            .frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+            .frame(width: Design.Size.s64, height: Design.Size.s64).clipShape(RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
             VStack(alignment: .leading, spacing: Design.Space.hairline) {
                 Text(verbatim: music.hasTrack ? music.title : localized(music.automationDenied == nil ? "Nothing playing" : "Music is open")).font(Design.titleStrong).lineLimit(1).minimumScaleFactor(music.hasTrack ? 1 : 0.8)
                 Text(verbatim: music.hasTrack ? music.artist : (music.automationDenied.map { localized("Allow Automation for %@ in Settings", $0.rawValue) } ?? localized("Start Spotify or Apple Music"))).font(Design.label).foregroundStyle(.secondary).lineLimit(music.hasTrack ? 1 : 2)
                 if music.hasTrack {
-                    ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }.frame(height: 4).padding(.top, Design.Space.xs)
+                    ProgressBar(value: music.position, total: music.duration) { music.seek(to: $0) }.frame(height: Design.Size.s4).padding(.top, Design.Space.xs)
                 }
             }
             Spacer(minLength: 4)
@@ -200,7 +200,7 @@ struct HomeUpNext: View {
             }
             ForEach(upcoming) { e in
                 HStack(spacing: Design.Space.s) {
-                    RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: 3, height: 28)
+                    RoundedRectangle(cornerRadius: Design.barRadius).fill(e.color).frame(width: Design.Size.s2, height: Design.Size.s28)
                     VStack(alignment: .leading, spacing: Design.Space.hairline) {
                         Text(verbatim: e.title).font(Design.bodyStrong).lineLimit(1)
                         Group {

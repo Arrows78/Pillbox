@@ -161,16 +161,16 @@ struct PrompterTab: View {
                     }
                 }
             }
-            .frame(width: 150)
+            .frame(width: Design.Size.narrow)
 
             VStack(spacing: Design.Space.s) {
                 if store.current != nil {
                     TextEditor(text: Binding(get: { store.current?.text ?? "" }, set: { store.setText($0) }))
                         .font(Design.text(.subtitle)).scrollContentBackground(.hidden)
-                        .padding(Design.Space.xs).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+                        .padding(Design.Space.xs).background(Fill.base, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
                 } else {
                     VStack(spacing: Design.Space.xs) {
-                        Image(systemName: "text.alignleft").font(Design.icon(.large)).foregroundStyle(.white.opacity(0.3))
+                        Image(systemName: "text.alignleft").font(Design.icon(.large)).foregroundStyle(Ink.faint)
                         Text("No script yet").foregroundStyle(.secondary)
                     }.frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
@@ -180,15 +180,15 @@ struct PrompterTab: View {
                             let on = PrompterSpeed.nearest(tele.speed) == sp
                             Button { tele.speed = sp.points } label: {
                                 Text(verbatim: sp.title).font(Design.labelStrong).frame(maxWidth: .infinity).padding(.vertical, Design.Space.xs)
-                                    .background(on ? Color.white.opacity(0.2) : .clear, in: Capsule())
-                                    .foregroundStyle(on ? .white : .white.opacity(0.5))
+                                    .background(on ? Fill.strong : .clear, in: Capsule())
+                                    .foregroundStyle(on ? .white : Ink.low)
                             }.buttonStyle(.plain)
                         }
                     }
-                    .padding(Design.Space.hairline).background(Color.white.opacity(0.08), in: Capsule())
+                    .padding(Design.Space.hairline).background(Fill.base, in: Capsule())
                     Button { tele.voice.toggle() } label: {
-                        Image(systemName: tele.voice ? "mic.fill" : "mic.slash.fill").frame(width: 30, height: 26)
-                            .background(tele.voice ? Color.pink.opacity(0.3) : Color.white.opacity(0.08), in: Capsule())
+                        Image(systemName: tele.voice ? "mic.fill" : "mic.slash.fill").frame(width: Design.Size.s32, height: Design.Size.s28)
+                            .background(tele.voice ? Color.pink.opacity(0.3) : Fill.base, in: Capsule())
                     }.buttonStyle(.plain).help("Follow my voice").accessibilityLabel("Follow my voice")
                     Button { tele.begin() } label: { Label("Start", systemImage: "play.fill") }
                         .buttonStyle(PillButtonStyle(tint: .pink)).disabled(store.current?.text.isEmpty ?? true)

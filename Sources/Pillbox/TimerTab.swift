@@ -10,7 +10,7 @@ struct TimerTab: View {
     var body: some View {
         HStack(spacing: Design.Space.l) {
             ZStack {
-                Circle().stroke(.white.opacity(0.12), lineWidth: 7)
+                Circle().stroke(Fill.hover, lineWidth: 7)
                 Circle().trim(from: 0, to: service.progress).stroke(Tab.timer.tint, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                     .rotationEffect(.degrees(-90)).shadow(color: .orange.opacity(service.running ? 0.55 : 0), radius: 5)
                 VStack(spacing: 0) {
@@ -18,7 +18,7 @@ struct TimerTab: View {
                     Text(service.display).font(Design.text(.display, weight: .semibold, design: .monospaced))
                     Text(LocalizedStringKey(service.mode.rawValue)).font(Design.caption).foregroundStyle(.secondary)
                 }
-            }.frame(width: 180, height: 180)
+            }.frame(width: Design.Size.slider, height: Design.Size.slider)
 
             VStack(alignment: .leading, spacing: Design.Space.s) {
                 PillSegmented(options: TimerService.Mode.allCases, selection: $service.mode, tint: Tab.timer.tint) { LocalizedStringKey($0.rawValue) }
@@ -32,10 +32,10 @@ struct TimerTab: View {
                     if showStepper {
                         HStack(spacing: Design.Space.xs) {
                             Button { stepBinding.wrappedValue = max(1, stepBinding.wrappedValue - 1) } label: { Image(systemName: "minus") }.accessibilityLabel("Fewer minutes")
-                            Text("\(stepBinding.wrappedValue) min").font(Design.labelStrong).monospacedDigit().frame(minWidth: 44)
+                            Text("\(stepBinding.wrappedValue) min").font(Design.labelStrong).monospacedDigit().frame(minWidth: Design.Size.s44)
                             Button { stepBinding.wrappedValue = min(180, stepBinding.wrappedValue + 1) } label: { Image(systemName: "plus") }.accessibilityLabel("More minutes")
                         }
-                        .buttonStyle(.plain).font(Design.text(.label, weight: .bold)).foregroundStyle(.white.opacity(0.8))
+                        .buttonStyle(.plain).font(Design.text(.label, weight: .bold)).foregroundStyle(Ink.high)
                         .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs).background(Design.card, in: Capsule())
                         .disabled(service.running).opacity(service.running ? 0.4 : 1)
                     }
@@ -55,10 +55,10 @@ struct TimerTab: View {
                     Spacer()
                     HStack(alignment: .bottom, spacing: Design.Space.hairline) {
                         ForEach(Array(service.week.enumerated()), id: \.offset) { _, day in
-                            Capsule().fill(day.count > 0 ? Tab.timer.tint : .white.opacity(0.15))
-                                .frame(width: 5, height: 4 + CGFloat(min(day.count, 6)) * 3)
+                            Capsule().fill(day.count > 0 ? Tab.timer.tint : Fill.strong)
+                                .frame(width: Design.Size.s4, height: Design.Size.s4 + CGFloat(min(day.count, 6)) * Design.Size.s2)
                         }
-                    }.frame(height: 24, alignment: .bottom).hoverTip(localized("Focus sessions, last 7 days"))
+                    }.frame(height: Design.Size.s24, alignment: .bottom).hoverTip(localized("Focus sessions, last 7 days"))
                 }
             }
         }
@@ -73,7 +73,7 @@ struct TimerTab: View {
     private func chip(_ title: Text, on: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             title.font(Design.labelStrong).monospacedDigit()
-                .foregroundStyle(on ? .white : .white.opacity(0.7))
+                .foregroundStyle(on ? .white : Ink.mid)
                 .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
                 .background(on ? Tab.timer.tint.opacity(0.35) : Design.card, in: Capsule())
                 .overlay(Capsule().strokeBorder(on ? Tab.timer.tint.opacity(0.7) : Design.hairline, lineWidth: 0.5))

@@ -69,12 +69,12 @@ struct SettingsGeneralPane: View {
             }
             SettingsCard(title: "Appearance") {
                 SettingsRow(title: "Theme", subtitle: "Applies to this window. The island always stays dark.") {
-                    Picker("", selection: $appearance) { Text("System").tag("system"); Text("Light").tag("light"); Text("Dark").tag("dark") }.labelsHidden().frame(width: 140)
+                    Picker("", selection: $appearance) { Text("System").tag("system"); Text("Light").tag("light"); Text("Dark").tag("dark") }.labelsHidden().frame(width: Design.Size.s140)
                 }
             }
             SettingsCard(title: "Command palette") {
                 SettingsRow(title: "Search engine", subtitle: "Used for text that is not a command. Start with a prefix such as yt or gh to pick another one.") {
-                    Picker("", selection: $searchEngine) { ForEach(WebSearch.engines) { Text(verbatim: $0.name).tag($0.key) } }.labelsHidden().frame(width: 170)
+                    Picker("", selection: $searchEngine) { ForEach(WebSearch.engines) { Text(verbatim: $0.name).tag($0.key) } }.labelsHidden().frame(width: Design.Size.medium)
                 }
             }
             SettingsCard(title: "Meeting alert") {
@@ -82,7 +82,7 @@ struct SettingsGeneralPane: View {
                     Picker("", selection: $meetingAlert) {
                         Text("Off").tag(0)
                         ForEach(MeetingAlertRule.minutes, id: \.self) { m in Text(verbatim: localized("%d min", m)).tag(m) }
-                    }.labelsHidden().frame(width: 170)
+                    }.labelsHidden().frame(width: Design.Size.medium)
                 }
             }
             CalendarsSettings()

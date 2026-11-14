@@ -58,7 +58,7 @@ struct SnapZonesView: View {
         HStack(spacing: SnapZones.gap) {
             ForEach(SnapZones.zones, id: \.self) { z in
                 ZStack {
-                    RoundedRectangle(cornerRadius: Design.tileRadius).fill(zones.hover == z ? Color.accentColor.opacity(0.6) : Color.white.opacity(0.12))
+                    RoundedRectangle(cornerRadius: Design.tileRadius).fill(zones.hover == z ? Color.accentColor.opacity(0.6) : Fill.hover)
                     zoneGlyph(z).padding(Design.Space.s)
                 }.frame(width: SnapZones.tile.width, height: SnapZones.tile.height)
             }
@@ -70,7 +70,7 @@ struct SnapZonesView: View {
     private func zoneGlyph(_ z: SnapZone) -> some View {
         GeometryReader { g in
             let f = z.frame(in: CGRect(origin: .zero, size: g.size))
-            RoundedRectangle(cornerRadius: Design.barRadius).fill(Color.white.opacity(0.85)).frame(width: f.width, height: f.height).offset(x: f.minX, y: f.minY)
+            RoundedRectangle(cornerRadius: Design.barRadius).fill(Fill.strong).frame(width: f.width, height: f.height).offset(x: f.minX, y: f.minY)
         }
     }
 }

@@ -12,7 +12,7 @@ enum SettingsStyle {
         NSColor.black.withAlphaComponent(appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? 0.18 : 0.04)
     }
     static let accent = Identity.blue
-    static let dim = Color.primary.opacity(0.45)
+    static let dim = Adaptive.faint
 
     /// The window's appearance for the saved theme: nil follows macOS.
     static func appearance(for theme: String?) -> NSAppearance? {
@@ -96,9 +96,9 @@ struct SettingsCard<Content: View>: View {
                 Text(title).font(Design.labelStrong).foregroundStyle(SettingsStyle.dim).textCase(.uppercase).padding(.leading, Design.Space.xs)
             }
             VStack(spacing: 0) { content }
-                .background(Color.primary.opacity(0.05))
+                .background(Adaptive.fillFaint)
                 .clipShape(RoundedRectangle(cornerRadius: Design.tileRadius))
-                .overlay(RoundedRectangle(cornerRadius: Design.tileRadius).stroke(Color.primary.opacity(0.07)))
+                .overlay(RoundedRectangle(cornerRadius: Design.tileRadius).stroke(Adaptive.fill))
         }
     }
 }
@@ -112,7 +112,7 @@ struct SettingsRow<Control: View>: View {
     var body: some View {
         HStack(alignment: .center, spacing: Design.Space.m) {
             VStack(alignment: .leading, spacing: Design.Space.hairline) {
-                Text(title).font(Design.title).foregroundStyle(Color.primary.opacity(0.92))
+                Text(title).font(Design.title).foregroundStyle(Adaptive.strong)
                 if let subtitle {
                     Text(subtitle).font(Design.label).foregroundStyle(SettingsStyle.dim).fixedSize(horizontal: false, vertical: true)
                 }
@@ -121,7 +121,7 @@ struct SettingsRow<Control: View>: View {
             control
         }
         .padding(.horizontal, Design.Space.m).padding(.vertical, Design.Space.s)
-        .overlay(alignment: .top) { Rectangle().fill(Color.primary.opacity(0.06)).frame(height: 0.5).padding(.leading, Design.Space.m) }
+        .overlay(alignment: .top) { Rectangle().fill(Adaptive.fill).frame(height: Design.Size.hairline).padding(.leading, Design.Space.m) }
     }
 }
 
@@ -168,7 +168,7 @@ struct SettingsPage<Content: View>: View {
             VStack(alignment: .leading, spacing: Design.Space.xl) {
                 HStack(spacing: Design.Space.s) {
                     Image(systemName: pane.symbol).font(Design.icon(.medium, weight: .semibold)).foregroundStyle(.white)
-                        .frame(width: 28, height: 28).background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(pane.tint.gradient))
+                        .frame(width: Design.Size.s28, height: Design.Size.s28).background(RoundedRectangle(cornerRadius: Design.rowRadius).fill(pane.tint.gradient))
                     Text(pane.title).font(Design.text(.titleLarge, weight: .bold)).foregroundStyle(.primary)
                 }
                 content
@@ -199,7 +199,7 @@ struct SettingsSidebar: View {
                 Button { pane = p } label: {
                     HStack(spacing: Design.Space.s) {
                         Image(systemName: p.symbol).font(Design.labelStrong).foregroundStyle(.white)
-                            .frame(width: 22, height: 22).background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(p.tint.gradient))
+                            .frame(width: Design.Size.s24, height: Design.Size.s24).background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(p.tint.gradient))
                         Text(p.title).font(Design.title).foregroundStyle(Color.primary.opacity(pane == p ? 1 : 0.8))
                         Spacer()
                     }
@@ -209,7 +209,7 @@ struct SettingsSidebar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(pane == p ? .isSelected : [])
-                if p == .windows { Spacer().frame(height: 8) }
+                if p == .windows { Spacer().frame(height: Design.Size.s8) }
             }
             if panes.isEmpty {
                 Text(localized("No matching settings")).font(Design.body).foregroundStyle(SettingsStyle.dim).padding(.horizontal, Design.Space.s)
@@ -218,7 +218,7 @@ struct SettingsSidebar: View {
             SettingsSidebarFooter()
         }
         .padding(.horizontal, Design.Space.s).padding(.top, Design.Space.xxxl)
-        .frame(width: 190)
+        .frame(width: Design.Size.column)
         .background(Color(nsColor: SettingsStyle.sidebar))
         .onChange(of: query) { _, _ in
             if let first = panes.first, !panes.contains(pane) { pane = first }
@@ -232,11 +232,11 @@ struct SettingsSidebarFooter: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Divider().overlay(Color.primary.opacity(0.08)).padding(.horizontal, Design.Space.hairline).padding(.bottom, Design.Space.s)
+            Divider().overlay(Adaptive.fill).padding(.horizontal, Design.Space.hairline).padding(.bottom, Design.Space.s)
             HStack(spacing: Design.Space.s) {
-                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 30, height: 30)
+                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: Design.Size.s32, height: Design.Size.s32)
                 VStack(alignment: .leading, spacing: Design.Space.hairline) {
-                    Text(verbatim: "Pillbox").font(Design.bodyStrong).foregroundStyle(Color.primary.opacity(0.9))
+                    Text(verbatim: "Pillbox").font(Design.bodyStrong).foregroundStyle(Adaptive.strong)
                     Text(verbatim: localized("Version %@", version)).font(Design.label).foregroundStyle(SettingsStyle.dim)
                 }
                 Spacer(minLength: 0)

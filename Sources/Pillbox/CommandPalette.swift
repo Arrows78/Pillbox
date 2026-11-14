@@ -270,7 +270,7 @@ struct PaletteView: View {
                                 .accessibilityAddTraits(.isHeader)
                         }
                         HStack {
-                            Image(systemName: c.symbol).frame(width: 22)
+                            Image(systemName: c.symbol).frame(width: Design.Size.s24)
                             Text(c.title).lineLimit(1)
                             Spacer()
                             if let shortcut = c.shortcut { Keycaps(shortcut).opacity(0.7) }
@@ -282,7 +282,7 @@ struct PaletteView: View {
                 }.padding(Design.Space.xs)
             }
         }
-        .frame(width: 560, height: 360)
+        .frame(width: Design.Size.s560, height: Design.Size.s360)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: Design.panelRadius))
         .onAppear { focus = true }
     }

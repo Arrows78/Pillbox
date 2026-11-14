@@ -40,7 +40,7 @@ struct SettingsShortcutsPane: View {
                 ForEach(commands, id: \.key) { c in
                     SettingsRow(title: LocalizedStringKey(localized(c.key))) {
                         TextField("Alias", text: aliasBinding(c.key))
-                            .textFieldStyle(.roundedBorder).frame(width: 150)
+                            .textFieldStyle(.roundedBorder).frame(width: Design.Size.narrow)
                     }
                 }
             }

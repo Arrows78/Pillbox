@@ -72,7 +72,7 @@ struct AskView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Design.Space.s) {
             ScrollView { Text(verbatim: m.text.isEmpty ? "—" : m.text).font(Design.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
-                .frame(height: 110).padding(Design.Space.s).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.rowRadius))
+                .frame(height: Design.Size.s112).padding(Design.Space.s).background(Fill.base, in: RoundedRectangle(cornerRadius: Design.rowRadius))
             HStack {
                 Button("Copy text") { Pasteboard.copy(m.text) }
                 Button("Search") { if let r = WebSearch.resolve(String(m.text.prefix(120))) { NSWorkspace.shared.open(r.url) } }
@@ -87,13 +87,13 @@ struct AskView: View {
                     Button("Ask") { m.ask() }.disabled(m.busy)
                 }.controlSize(.small)
                 if m.busy { ProgressView().controlSize(.small) }
-                if !m.answer.isEmpty { ScrollView { Text(verbatim: m.answer).font(Design.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }.frame(height: 90) }
+                if !m.answer.isEmpty { ScrollView { Text(verbatim: m.answer).font(Design.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }.frame(height: Design.Size.s92) }
                 if let e = m.error { Text(verbatim: e).font(.caption).foregroundStyle(.orange) }
             } else {
                 Text("Add an Anthropic API key in Settings to ask questions. Only the recognised text is sent.").font(.caption).foregroundStyle(.secondary)
             }
         }
-        .padding(Design.Space.m).frame(width: 520).foregroundStyle(.white).background(.black).environment(\.colorScheme, .dark)
+        .padding(Design.Space.m).frame(width: Design.Size.s520).foregroundStyle(.white).background(.black).environment(\.colorScheme, .dark)
     }
 }
 

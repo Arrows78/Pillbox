@@ -8,13 +8,13 @@ import ImageIO
 extension SelfTest {
     static func snapping() {
         let r = CGRect(x: 0, y: 0, width: 1200, height: 800)
-        check("snap left half", SnapZone.left.frame(in: r) == CGRect(x: 0, y: 0, width: 600, height: 800))
-        check("snap right half", SnapZone.right.frame(in: r) == CGRect(x: 600, y: 0, width: 600, height: 800))
-        check("snap right third", SnapZone.rightThird.frame(in: r) == CGRect(x: 800, y: 0, width: 400, height: 800))
+        check("snap left half", SnapZone.left.frame(in: r) == CGRect(x: 0, y: 0, width: Design.Size.s600, height: Design.Size.s800))
+        check("snap right half", SnapZone.right.frame(in: r) == CGRect(x: 600, y: 0, width: Design.Size.s600, height: Design.Size.s800))
+        check("snap right third", SnapZone.rightThird.frame(in: r) == CGRect(x: 800, y: 0, width: Design.Size.s400, height: Design.Size.s800))
         check("snap full", SnapZone.full.frame(in: r) == r)
-        check("snap top half", SnapZone.top.frame(in: r) == CGRect(x: 0, y: 0, width: 1200, height: 400))
-        check("snap bottom half", SnapZone.bottom.frame(in: r) == CGRect(x: 0, y: 400, width: 1200, height: 400))
-        check("snap left third", SnapZone.leftThird.frame(in: r) == CGRect(x: 0, y: 0, width: 400, height: 800))
+        check("snap top half", SnapZone.top.frame(in: r) == CGRect(x: 0, y: 0, width: Design.Size.s1200, height: Design.Size.s400))
+        check("snap bottom half", SnapZone.bottom.frame(in: r) == CGRect(x: 0, y: 400, width: Design.Size.s1200, height: Design.Size.s400))
+        check("snap left third", SnapZone.leftThird.frame(in: r) == CGRect(x: 0, y: 0, width: Design.Size.s400, height: Design.Size.s800))
         let c = SnapZone.center.frame(in: r)
         check("snap center: 70 % by 80 %, centred on the visible frame",
               abs(c.minX - 180) < 1e-6 && abs(c.minY - 80) < 1e-6 && abs(c.width - 840) < 1e-6 && abs(c.height - 640) < 1e-6, "\(c)")
@@ -22,8 +22,8 @@ extension SelfTest {
         let r2 = CGRect(x: 100, y: 50, width: 1200, height: 800)
         let inside = SnapZone.allCases.allSatisfy { r2.insetBy(dx: -1e-6, dy: -1e-6).contains($0.frame(in: r2)) }
         check("snap zones: all eight zones stay inside a visible frame that is not at the origin",
-              SnapZone.allCases.count == 8 && inside && SnapZone.top.frame(in: r2) == CGRect(x: 100, y: 50, width: 1200, height: 400)
-              && SnapZone.leftThird.frame(in: r2) == CGRect(x: 100, y: 50, width: 400, height: 800), "\(SnapZone.allCases.map { $0.frame(in: r2) })")
+              SnapZone.allCases.count == 8 && inside && SnapZone.top.frame(in: r2) == CGRect(x: 100, y: 50, width: Design.Size.s1200, height: Design.Size.s400)
+              && SnapZone.leftThird.frame(in: r2) == CGRect(x: 100, y: 50, width: Design.Size.s400, height: Design.Size.s800), "\(SnapZone.allCases.map { $0.frame(in: r2) })")
     }
 
     static func hyperKeyAndMenuBar() {

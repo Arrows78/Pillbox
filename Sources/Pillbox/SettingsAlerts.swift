@@ -43,11 +43,11 @@ struct SettingsAlertsPane: View {
             SettingsCard(title: "Quiet hours") {
                 SettingsRow(title: "From", subtitle: "Islands wait between these hours. Urgent ones still show.") {
                     Picker("", selection: $quietFrom) { Text("Off").tag(-1); ForEach(0..<24, id: \.self) { Text(verbatim: "\($0):00").tag($0) } }
-                        .labelsHidden().frame(width: 110)
+                        .labelsHidden().frame(width: Design.Size.s112)
                 }
                 SettingsRow(title: "Until", subtitle: "The islands come back at this hour.") {
                     Picker("", selection: $quietTo) { ForEach(0..<24, id: \.self) { Text(verbatim: "\($0):00").tag($0) } }
-                        .labelsHidden().frame(width: 110)
+                        .labelsHidden().frame(width: Design.Size.s112)
                 }
             }
             SettingsCard(title: "System") {
@@ -62,7 +62,7 @@ struct SettingsAlertsPane: View {
                     }
                 }
                 SettingsRow(title: "Fast drain island", subtitle: "On battery, when the level falls this fast.") {
-                    Picker("", selection: $drainAlert) { Text("Off").tag(0); ForEach([3, 5, 8], id: \.self) { Text(verbatim: "−\($0)%/10 min").tag($0) } }.labelsHidden().frame(width: 170)
+                    Picker("", selection: $drainAlert) { Text("Off").tag(0); ForEach([3, 5, 8], id: \.self) { Text(verbatim: "−\($0)%/10 min").tag($0) } }.labelsHidden().frame(width: Design.Size.medium)
                 }
                 SettingsToggle("Bluetooth audio island", "AirPods and headphones connecting, with their battery. Asks for Bluetooth access.", isOn: $bluetoothIsland)
                     .onChange(of: bluetoothIsland) { _, _ in BluetoothIslands.shared.apply() }
@@ -79,7 +79,7 @@ struct SettingsAlertsPane: View {
                 SettingsToggle("Homebrew updates island", "Once a day, the packages with a newer version, with Upgrade in the Terminal tab.", isOn: $brewUpdates)
                 SettingsToggle("Stage new screenshots on the shelf", isOn: $screenshotShelf)
                 SettingsRow(title: "Warn when an AI limit reaches", subtitle: "Codex and Copilot usage limits.") {
-                    Picker("", selection: $usageAlert) { Text("Never").tag(0); Text("70%").tag(70); Text("80%").tag(80); Text("90%").tag(90) }.labelsHidden().frame(width: 170)
+                    Picker("", selection: $usageAlert) { Text("Never").tag(0); Text("70%").tag(70); Text("80%").tag(80); Text("90%").tag(90) }.labelsHidden().frame(width: Design.Size.medium)
                 }
                 SettingsToggle("GitHub Copilot quota in AI usage", "Asks GitHub through the gh command and its own login, every 2 minutes while on. Pillbox stores no token.", isOn: $copilotUsage)
                     .onChange(of: copilotUsage) { _, _ in AIUsageService.shared.refresh() }
@@ -87,17 +87,17 @@ struct SettingsAlertsPane: View {
                 SettingsRow(title: "Break reminder", subtitle: "Suggests a pause after this long at the keyboard.") {
                     Picker("", selection: $breakReminder) {
                         Text("Off").tag(0); Text("Every 20 min").tag(20); Text("Every 30 min").tag(30); Text("Every 45 min").tag(45); Text("Every hour").tag(60)
-                    }.labelsHidden().frame(width: 170)
+                    }.labelsHidden().frame(width: Design.Size.medium)
                 }
                 SettingsRow(title: "Long break after", subtitle: "Pomodoro: after this many focus sessions, the break is the long one.") {
                     Picker("", selection: $pomodoroEvery) {
                         Text("Off").tag(0); Text("2 sessions").tag(2); Text("3 sessions").tag(3); Text("4 sessions").tag(4); Text("5 sessions").tag(5)
-                    }.labelsHidden().frame(width: 170)
+                    }.labelsHidden().frame(width: Design.Size.medium)
                 }
                 SettingsRow(title: "Timer sound", subtitle: "Plays when a timer or a focus session ends.") {
                     HStack(spacing: Design.Space.s) {
                         Picker("", selection: $timerSound) { ForEach(FocusExport.sounds, id: \.self) { Text(verbatim: $0).tag($0) } }
-                            .labelsHidden().frame(width: 130)
+                            .labelsHidden().frame(width: Design.Size.s132)
                         Button("Try") { NSSound(named: timerSound)?.play() }.controlSize(.small)
                     }
                 }
@@ -108,7 +108,7 @@ struct SettingsAlertsPane: View {
                     SettingsRow(title: "Long break length") {
                         Picker("", selection: $pomodoroLongBreak) {
                             Text("10 min").tag(10); Text("15 min").tag(15); Text("20 min").tag(20); Text("30 min").tag(30)
-                        }.labelsHidden().frame(width: 170)
+                        }.labelsHidden().frame(width: Design.Size.medium)
                     }
                 }
                 SettingsToggle("Eye breaks (20-20-20)", "Every 20 minutes at the keyboard, 20 seconds to look at something far away, counted down on the island.", isOn: $eyeBreaks)
@@ -125,7 +125,7 @@ struct SettingsAlertsPane: View {
             SettingsCard(title: "Activity counter") {
                 SettingsToggle("Count clicks, keystrokes and mouse distance", "Needs Input Monitoring. Only totals per day are kept, on this Mac, for 7 days. Never which keys.", isOn: $activityCounter, needs: .inputMonitoring)
                 if activityCounter {
-                    ActivityCounterCard().overlay(alignment: .top) { Rectangle().fill(Color.primary.opacity(0.06)).frame(height: 0.5).padding(.leading, Design.Space.m) }
+                    ActivityCounterCard().overlay(alignment: .top) { Rectangle().fill(Adaptive.fill).frame(height: Design.Size.hairline).padding(.leading, Design.Space.m) }
                     SettingsRow(title: "Reset the counts") { Button("Reset", role: .destructive) { ActivityCounter.shared.reset() }.controlSize(.small) }
                 }
             }
@@ -156,10 +156,10 @@ struct IslandKindRow: View {
                 Picker("", selection: $priority) {
                     ForEach(Activity.Priority.all, id: \.key) { Text($0.title).tag($0.key) }
                 }
-                .labelsHidden().frame(width: 96).disabled(!on)
+                .labelsHidden().frame(width: Design.Size.s96).disabled(!on)
                 HStack(spacing: Design.Space.xs) {
                     Text(verbatim: "\(duration.formatted(.number.precision(.fractionLength(0...1)))) s")
-                        .monospacedDigit().foregroundStyle(SettingsStyle.dim).frame(width: 52, alignment: .trailing)
+                        .monospacedDigit().foregroundStyle(SettingsStyle.dim).frame(width: Design.Size.s52, alignment: .trailing)
                     Stepper("", value: $duration, in: 1...30, step: 0.5).labelsHidden()
                 }
                 .disabled(!on)

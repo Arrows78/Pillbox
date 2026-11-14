@@ -39,13 +39,13 @@ struct StocksTab: View {
                     if watch.above != nil { Image(systemName: "bell.fill").font(Design.icon(.xs)).foregroundStyle(.yellow) }
                 }
                 Text(LocalizedStringKey(quote?.state ?? (stocks.failed.contains(watch.symbol) ? "Unavailable" : "…"))).font(Design.micro).foregroundStyle(.secondary)
-            }.frame(width: 90, alignment: .leading)
-            Sparkline(values: quote?.series ?? [], color: up ? .green : .red).frame(height: 22)
+            }.frame(width: Design.Size.s92, alignment: .leading)
+            Sparkline(values: quote?.series ?? [], color: up ? .green : .red).frame(height: Design.Size.s24)
             if let quote {
                 VStack(alignment: .trailing, spacing: 0) {
                     Text(String(format: "%.2f", quote.price)).font(Design.body.monospaced())
                     Text(String(format: "%@%.2f%%", up ? "+" : "", quote.change * 100)).font(Design.caption.monospaced()).foregroundStyle(up ? .green : .red)
-                }.frame(width: 80, alignment: .trailing)
+                }.frame(width: Design.Size.s80, alignment: .trailing)
             }
         }
         .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)

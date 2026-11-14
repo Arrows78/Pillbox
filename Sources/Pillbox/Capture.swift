@@ -153,7 +153,7 @@ final class ScreenRecorder: ObservableObject {
 
 /// Red dot and elapsed time, for the collapsed pill and the open panel's header.
 struct RecordingDot: View {
-    var body: some View { Circle().fill(.red).frame(width: 9, height: 9).shadow(color: .red.opacity(0.7), radius: 3) }
+    var body: some View { Circle().fill(.red).frame(width: Design.Size.s8, height: Design.Size.s8).shadow(color: .red.opacity(0.7), radius: 3) }
 }
 
 struct RecordingStopButton: View {
@@ -165,7 +165,7 @@ struct RecordingStopButton: View {
                     Image(systemName: "stop.fill").font(Design.icon(.xs))
                     Text(s, style: .timer).font(Design.text(.caption, weight: .semibold, design: .monospaced)).lineLimit(1)
                 }.foregroundStyle(.white).padding(.horizontal, Design.Space.xs).padding(.vertical, Design.Space.hairline).background(.red, in: Capsule()).fixedSize()
-                    .frame(height: 26).contentShape(Rectangle())
+                    .frame(height: Design.Size.s28).contentShape(Rectangle())
             }.buttonStyle(.plain).hoverTip(localized("Stop recording")).accessibilityLabel("Stop recording")
         }
     }

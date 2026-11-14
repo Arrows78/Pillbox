@@ -24,7 +24,7 @@ struct FloatingPlayerView: View {
         let side = CGFloat(size)
         VStack(spacing: Design.Space.s) {
             Group {
-                if let a = music.artwork { Image(nsImage: a).resizable().scaledToFill() } else { Rectangle().fill(.white.opacity(0.1)).overlay(Image(systemName: "music.note")) }
+                if let a = music.artwork { Image(nsImage: a).resizable().scaledToFill() } else { Rectangle().fill(Fill.base).overlay(Image(systemName: "music.note")) }
             }
             .frame(width: side, height: side).clipShape(RoundedRectangle(cornerRadius: Design.panelRadius))
             .gesture(DragGesture(minimumDistance: 20).onEnded { v in
@@ -43,7 +43,7 @@ struct FloatingPlayerView: View {
             }.buttonStyle(.plain)
         }
         .foregroundStyle(.white).padding(Design.Space.l)
-        .background(.black.opacity(0.88), in: RoundedRectangle(cornerRadius: Design.islandRadius))
+        .background(Scrim.backdrop, in: RoundedRectangle(cornerRadius: Design.islandRadius))
         .contextMenu {
             ForEach(PlayerSize.allCases) { s in Button { size = s.rawValue } label: { Text(verbatim: (s.rawValue == size ? "✓ " : "") + s.title) } }
             Divider()

@@ -37,23 +37,23 @@ struct NotificationsTab: View {
                                 ForEach(apps, id: \.self) { id in
                                     Button { app = app == id ? nil : id } label: {
                                         HStack(spacing: Design.Space.xs) {
-                                            if let i = BlockedAppsStore.icon(id) { Image(nsImage: i).resizable().frame(width: 14, height: 14) }
+                                            if let i = BlockedAppsStore.icon(id) { Image(nsImage: i).resizable().frame(width: Design.Size.s16, height: Design.Size.s16) }
                                             Text(verbatim: Self.name(id)).font(Design.captionMedium).lineLimit(1)
                                             Text(verbatim: "\(items.filter { $0.app == id }.count)").font(Design.micro).foregroundStyle(Design.secondary)
                                         }
-                                        .padding(.horizontal, Design.Space.s).frame(height: 22)
-                                        .foregroundStyle(app == id ? Tab.notifications.tint : .white.opacity(0.75))
-                                        .background(app == id ? Tab.notifications.tint.opacity(0.22) : .white.opacity(0.06), in: Capsule())
+                                        .padding(.horizontal, Design.Space.s).frame(height: Design.Size.s24)
+                                        .foregroundStyle(app == id ? Tab.notifications.tint : Ink.high)
+                                        .background(app == id ? Tab.notifications.tint.opacity(0.22) : Fill.faint, in: Capsule())
                                     }.buttonStyle(.plain).accessibilityAddTraits(app == id ? .isSelected : [])
                                 }
                             }
-                        }.frame(height: 22)
+                        }.frame(height: Design.Size.s24)
                     }
                     ScrollView {
                         VStack(spacing: Design.Space.xs) {
                             ForEach(shown) { n in
                                 HStack(spacing: Design.Space.s) {
-                                    if let i = BlockedAppsStore.icon(n.app) { Image(nsImage: i).resizable().frame(width: 22, height: 22) }
+                                    if let i = BlockedAppsStore.icon(n.app) { Image(nsImage: i).resizable().frame(width: Design.Size.s24, height: Design.Size.s24) }
                                     VStack(alignment: .leading, spacing: Design.Space.hairline) {
                                         HStack {
                                             Text(verbatim: n.title.isEmpty ? Self.name(n.app) : n.title).font(Design.bodyStrong).lineLimit(1)

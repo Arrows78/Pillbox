@@ -83,7 +83,7 @@ final class MenuBarDetach {
     @objc private func click(_ sender: NSStatusBarButton) {
         guard let tab = sender.cell?.representedObject as? Tab else { return }
         if popover.isShown, shown == tab { popover.performClose(nil); return }
-        popover.contentViewController = NSHostingController(rootView: TabContent(tab: tab).padding(Design.Space.m).frame(width: 480, height: 260)
+        popover.contentViewController = NSHostingController(rootView: TabContent(tab: tab).padding(Design.Space.m).frame(width: Design.Size.s480, height: Design.Size.s260)
             .background(Color.black).environment(\.colorScheme, .dark).foregroundStyle(.white))
         popover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minY)
         shown = tab

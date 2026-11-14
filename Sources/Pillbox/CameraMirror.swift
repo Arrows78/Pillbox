@@ -61,7 +61,7 @@ final class CameraMirror {
             .clipShape(RoundedRectangle(cornerRadius: Design.panelRadius))
             .overlay(alignment: .topTrailing) {
                 Button { CameraMirror.shared.close() } label: { Image(systemName: "xmark.circle.fill").font(Design.icon(.medium)) }.accessibilityLabel("Close")
-                    .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).padding(Design.Space.s)
+                    .buttonStyle(.plain).foregroundStyle(Ink.high).padding(Design.Space.s)
             })
         if let sc = NotchModel.shared.geometry.screen ?? NSScreen.main {
             p.setFrameOrigin(NSPoint(x: sc.frame.midX - size.width / 2, y: sc.frame.maxY - NotchModel.shared.geometry.height - size.height - 12))

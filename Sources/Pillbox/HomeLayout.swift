@@ -129,21 +129,21 @@ struct HomeLayoutSettings: View {
                 SettingsRow(title: LocalizedStringKey(localized("Ring %d", i + 1))) {
                     Picker("", selection: Binding(get: { gauges[i] }, set: { var g = gauges; g[i] = $0; gaugesRaw = g.map(\.rawValue).joined(separator: ",") })) {
                         ForEach(HomeLayout.Gauge.allCases) { Text(verbatim: $0.title).tag($0) }
-                    }.labelsHidden().frame(width: 170)
+                    }.labelsHidden().frame(width: Design.Size.medium)
                 }
             }
             ForEach(0..<HomeLayout.cardSlots, id: \.self) { i in
                 SettingsRow(title: LocalizedStringKey(localized("Card %d", i + 1))) {
                     Picker("", selection: Binding(get: { cards[i] }, set: { var c = cards; c[i] = $0; cardsRaw = c.map(\.rawValue).joined(separator: ",") })) {
                         ForEach(HomeLayout.Card.allCases) { Text(verbatim: $0.title).tag($0) }
-                    }.labelsHidden().frame(width: 170)
+                    }.labelsHidden().frame(width: Design.Size.medium)
                 }
             }
             ForEach(0..<HomeLayout.tileSlots, id: \.self) { i in
                 SettingsRow(title: LocalizedStringKey(localized("Tile %d", i + 1))) {
                     Picker("", selection: Binding(get: { tiles[i] }, set: { var t = tiles; t[i] = $0; tilesRaw = t.map(\.rawValue).joined(separator: ",") })) {
                         ForEach(HomeLayout.Tile.allCases) { tile in Label(localized(tile.title), systemImage: tile.symbol).tag(tile) }
-                    }.labelsHidden().frame(width: 170)
+                    }.labelsHidden().frame(width: Design.Size.medium)
                 }
             }
         }

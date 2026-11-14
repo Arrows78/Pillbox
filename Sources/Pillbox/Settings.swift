@@ -11,10 +11,10 @@ struct SettingsView: View {
     var body: some View {
         HStack(spacing: 0) {
             SettingsSidebar(pane: $pane, query: $query)
-            Divider().overlay(Color.primary.opacity(0.08))
+            Divider().overlay(Adaptive.fill)
             page.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .frame(width: 780, height: 580)
+        .frame(width: Design.Size.s780, height: Design.Size.s580)
         .background(Color(nsColor: SettingsStyle.window))
         .onReceive(NotificationCenter.default.publisher(for: SettingsWindow.paneRequest)) { note in
             if let requested = note.object as? SettingsPane { pane = requested }

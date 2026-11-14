@@ -29,7 +29,7 @@ struct AIUsageTab: View {
                     }
                     Spacer(minLength: 0)
                 }
-                .frame(width: 150, alignment: .topLeading)
+                .frame(width: Design.Size.narrow, alignment: .topLeading)
                 detail(provider, unit: unit)
             }
             .onAppear { usage.refresh() }
@@ -89,7 +89,7 @@ struct AIUsageTab: View {
                     HStack(alignment: .bottom, spacing: Design.Space.s) {
                         ForEach(Array(provider.days.enumerated()), id: \.offset) { _, day in
                             VStack(spacing: Design.Space.hairline) {
-                                Capsule().fill(Status.caution.opacity(day.tokens > 0 ? 1 : 0.15)).frame(width: 18, height: 6 + 60 * CGFloat(day.tokens) / CGFloat(peak))
+                                Capsule().fill(Status.caution.opacity(day.tokens > 0 ? 1 : Level.empty)).frame(width: Design.Size.s20, height: 6 + 60 * CGFloat(day.tokens) / CGFloat(peak))
                                 Text(day.label).font(Design.micro).foregroundStyle(.secondary)
                             }
                         }

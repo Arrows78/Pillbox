@@ -56,7 +56,7 @@ struct DesktopWidgetView: View {
                         .font(Design.label).foregroundStyle(.secondary)
                 }
             }
-            .padding(Design.Space.l).frame(width: 330, alignment: .leading)
+            .padding(Design.Space.l).frame(width: Design.Size.s332, alignment: .leading)
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Design.shellRadius))
         }
         .environment(\.colorScheme, .dark)

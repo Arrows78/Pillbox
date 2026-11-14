@@ -186,7 +186,7 @@ struct CalendarsSettings: View {
             }
             VStack(alignment: .leading, spacing: Design.Space.xs) {
                 HStack {
-                    TextField("Name", text: $name).frame(width: 140)
+                    TextField("Name", text: $name).frame(width: Design.Size.s140)
                     TextField("https://… or webcal://… private .ics link", text: $link)
                     Button("Add") { invalid = !feeds.add(name: name, url: link); if !invalid { name = ""; link = "" } }.disabled(link.isEmpty)
                 }.controlSize(.small)

@@ -186,7 +186,7 @@ struct PullRequestsTab: View {
                 if !list.isEmpty { Text(verbatim: "\(list.count)").font(Design.captionStrong).padding(.horizontal, Design.Space.xs).padding(.vertical, Design.Space.hairline).background(Design.card, in: Capsule()) }
                 Spacer()
                 if svc.loading { ProgressView().controlSize(.mini) }
-            }.frame(height: 16)
+            }.frame(height: Design.Size.s16)
             ScrollView {
                 VStack(spacing: Design.Space.xs) {
                     if list.isEmpty && !svc.loading {

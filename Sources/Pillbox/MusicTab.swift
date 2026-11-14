@@ -18,8 +18,8 @@ struct MusicTab: View {
                     if let a = music.artwork { Image(nsImage: a).resizable() }
                     else { Rectangle().fill(card).overlay(Image(systemName: "music.note")) }
                 }
-                .frame(width: 190, height: 190).clipShape(RoundedRectangle(cornerRadius: Design.artworkRadius, style: .continuous))
-                .shadow(color: .black.opacity(0.6), radius: 10, y: 4)
+                .frame(width: Design.Size.column, height: Design.Size.column).clipShape(RoundedRectangle(cornerRadius: Design.artworkRadius, style: .continuous))
+                .shadow(color: Scrim.dim, radius: 10, y: 4)
                 .onTapGesture { music.openPlayer() }
 
                 VStack(alignment: .leading, spacing: Design.Space.xs) {
@@ -44,14 +44,14 @@ struct MusicTab: View {
                         Button { music.previous() } label: { Image(systemName: "backward.fill") }.accessibilityLabel("Previous track")
                         Button { music.playPause() } label: {
                             Image(systemName: music.isPlaying ? "pause.fill" : "play.fill").font(Design.icon(.medium, weight: .bold)).foregroundStyle(.black)
-                                .frame(width: 38, height: 38).background(.white, in: Circle())
+                                .frame(width: Design.Size.s40, height: Design.Size.s40).background(.white, in: Circle())
                         }.accessibilityLabel(LocalizedStringKey(music.isPlaying ? "Pause" : "Play"))
                         Button { music.next() } label: { Image(systemName: "forward.fill") }.accessibilityLabel("Next track")
                         Spacer()
-                        Button { music.toggleShuffle() } label: { Image(systemName: "shuffle").foregroundStyle(music.shuffling ? Color.accentColor : .white.opacity(0.6)) }.accessibilityLabel("Shuffle").accessibilityAddTraits(music.shuffling ? .isSelected : [])
-                        Button { music.toggleRepeat() } label: { Image(systemName: "repeat").foregroundStyle(music.repeating ? Color.accentColor : .white.opacity(0.6)) }.accessibilityLabel("Repeat").accessibilityAddTraits(music.repeating ? .isSelected : [])
-                        if music.player == .music { Button { music.favorite() } label: { Image(systemName: music.favorited ? "heart.fill" : "heart").foregroundStyle(music.favorited ? Color.pink : .white.opacity(0.6)) }.accessibilityLabel("Favorite").accessibilityAddTraits(music.favorited ? .isSelected : []) }
-                        if AppVolumeService.supported { Button { mixer.showing = true } label: { Image(systemName: "slider.horizontal.3").foregroundStyle(.white.opacity(0.6)) }.accessibilityLabel("App volume").hoverTip(localized("App volume")) }
+                        Button { music.toggleShuffle() } label: { Image(systemName: "shuffle").foregroundStyle(music.shuffling ? Color.accentColor : Ink.mid) }.accessibilityLabel("Shuffle").accessibilityAddTraits(music.shuffling ? .isSelected : [])
+                        Button { music.toggleRepeat() } label: { Image(systemName: "repeat").foregroundStyle(music.repeating ? Color.accentColor : Ink.mid) }.accessibilityLabel("Repeat").accessibilityAddTraits(music.repeating ? .isSelected : [])
+                        if music.player == .music { Button { music.favorite() } label: { Image(systemName: music.favorited ? "heart.fill" : "heart").foregroundStyle(music.favorited ? Color.pink : Ink.mid) }.accessibilityLabel("Favorite").accessibilityAddTraits(music.favorited ? .isSelected : []) }
+                        if AppVolumeService.supported { Button { mixer.showing = true } label: { Image(systemName: "slider.horizontal.3").foregroundStyle(Ink.mid) }.accessibilityLabel("App volume").hoverTip(localized("App volume")) }
                     }.buttonStyle(.plain).font(Design.icon(.medium))
                 }
             }
@@ -68,7 +68,7 @@ struct AppVolumeView: View {
             HStack {
                 Label("App volume", systemImage: "slider.horizontal.3").font(Design.bodyStrong)
                 Spacer()
-                Button { mixer.showing = false } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.5)) }
+                Button { mixer.showing = false } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Ink.low) }
                     .buttonStyle(.plain).accessibilityLabel("Close").hoverTip(localized("Close"))
             }
             if mixer.apps.isEmpty {
@@ -96,28 +96,28 @@ struct AppVolumeRow: View {
             HStack(spacing: Design.Space.s) {
                 Group {
                     if let i = app.icon { Image(nsImage: i).resizable() } else { Image(systemName: "app.fill").resizable() }
-                }.frame(width: 18, height: 18)
-                Text(verbatim: app.name).font(Design.labelMedium).lineLimit(1).frame(width: 120, alignment: .leading)
+                }.frame(width: Design.Size.s20, height: Design.Size.s20)
+                Text(verbatim: app.name).font(Design.labelMedium).lineLimit(1).frame(width: Design.Size.s120, alignment: .leading)
                 Button { mixer.toggleMute(app.id) } label: {
-                    Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill").foregroundStyle(muted ? Status.alert : .white.opacity(0.7))
-                        .frame(width: 18)
+                    Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill").foregroundStyle(muted ? Status.alert : Ink.mid)
+                        .frame(width: Design.Size.s20)
                 }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(muted ? "Unmute" : "Mute")).hoverTip(localized(muted ? "Unmute" : "Mute"))
                 VolumeBar(value: Double(muted ? 0 : g) / Double(AppVolumeMath.maxGain)) { mixer.setGain(Float($0) * AppVolumeMath.maxGain, for: app.id) }
                     .opacity(muted ? 0.4 : 1).accessibilityLabel(Text(verbatim: app.name))
                 Text(verbatim: "\(Int((muted ? 0 : g) * 100)) %").font(Design.text(.caption, design: .monospaced)).foregroundStyle(.secondary)
-                    .frame(width: 40, alignment: .trailing)
+                    .frame(width: Design.Size.s40, alignment: .trailing)
                 Button { editing.toggle() } label: {
-                    Image(systemName: "slider.horizontal.3").foregroundStyle(shaped || editing ? Color.accentColor : .white.opacity(0.7))
+                    Image(systemName: "slider.horizontal.3").foregroundStyle(shaped || editing ? Color.accentColor : Ink.mid)
                 }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey("Equalizer")).hoverTip(localized("Equalizer"))
             }
-            .frame(height: 26)
+            .frame(height: Design.Size.s28)
             if editing {
                 ForEach(0..<3, id: \.self) { i in
                     HStack(spacing: Design.Space.s) {
-                        Text(LocalizedStringKey(["Bass", "Mid", "Treble"][i])).font(Design.captionMedium).frame(width: 120, alignment: .leading)
+                        Text(LocalizedStringKey(["Bass", "Mid", "Treble"][i])).font(Design.captionMedium).frame(width: Design.Size.s120, alignment: .leading)
                         Slider(value: band(i), in: -12...12).controlSize(.small)
                         Text(verbatim: String(format: "%+.0f dB", mixer.equalizer(app.id)[i])).font(Design.text(.caption, design: .monospaced)).foregroundStyle(.secondary)
-                            .frame(width: 48, alignment: .trailing)
+                            .frame(width: Design.Size.s48, alignment: .trailing)
                     }
                 }
             }
@@ -143,13 +143,13 @@ struct VolumeBar: View {
     var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
-                Capsule().fill(.white.opacity(0.18))
+                Capsule().fill(Fill.strong)
                 Capsule().fill(.white).frame(width: g.size.width * min(max(value, 0), 1))
             }
-            .frame(height: 5).frame(maxHeight: .infinity)
+            .frame(height: Design.Size.s4).frame(maxHeight: .infinity)
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0).onChanged { onChange(min(max($0.location.x / g.size.width, 0), 1)) })
-        }.frame(height: 18)
+        }.frame(height: Design.Size.s20)
         .accessibilityValue(Text(verbatim: "\(Int(value * 100)) %"))
         .accessibilityAdjustableAction { dir in onChange(min(max(value + (dir == .increment ? 0.1 : -0.1), 0), 1)) }
     }
@@ -162,7 +162,7 @@ struct ProgressBar: View {
     var body: some View {
         GeometryReader { g in
             let bar = ZStack(alignment: .leading) {
-                Capsule().fill(.white.opacity(0.18))
+                Capsule().fill(Fill.strong)
                 Capsule().fill(.white).frame(width: g.size.width * (total > 0 ? min(value / total, 1) : 0))
             }
             .contentShape(Rectangle())
@@ -171,6 +171,6 @@ struct ProgressBar: View {
             } else {
                 bar
             }
-        }.frame(height: 5)
+        }.frame(height: Design.Size.s4)
     }
 }

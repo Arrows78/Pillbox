@@ -54,7 +54,7 @@ struct SettingsIntegrationsPane: View {
                     .onChange(of: prUseGitLab) { _, _ in PullRequestsService.shared.refresh() }
                 if prUseGitLab {
                     SettingsRow(title: "GitLab server", subtitle: "Empty for gitlab.com. For a company server, its host name, for example gitlab.example.com.") {
-                        TextField("gitlab.com", text: $prGitLabHost).textFieldStyle(.roundedBorder).frame(width: 180)
+                        TextField("gitlab.com", text: $prGitLabHost).textFieldStyle(.roundedBorder).frame(width: Design.Size.slider)
                             .onSubmit { PullRequestsService.shared.refresh() }
                     }
                 }
@@ -63,7 +63,7 @@ struct SettingsIntegrationsPane: View {
             SettingsCard(title: "Ask about screen") {
                 SettingsRow(title: "Anthropic API key", subtitle: keySaved ? "A key is saved in your Keychain" : "No key saved") {
                     HStack {
-                        SecureField("", text: $apiKey).textFieldStyle(.roundedBorder).frame(width: 200)
+                        SecureField("", text: $apiKey).textFieldStyle(.roundedBorder).frame(width: Design.Size.s200)
                             .onSubmit { saveKey() }
                         Button("Save key") { saveKey() }.disabled(apiKey.isEmpty)
                         if keySaved { Button("Remove key") { Keychain.delete(AskModel.keyService); keySaved = false } }
@@ -82,7 +82,7 @@ struct SettingsIntegrationsPane: View {
                 SettingsRow(title: "Theme", subtitle: "Colors of every terminal session.") {
                     Picker("", selection: $terminalTheme) {
                         Text("Dark").tag(TerminalTheme.dark.rawValue); Text("Light").tag(TerminalTheme.light.rawValue)
-                    }.labelsHidden().frame(width: 170)
+                    }.labelsHidden().frame(width: Design.Size.medium)
                 }
                 .onChange(of: terminalTheme) { _, _ in TerminalSessions.lookChanged() }
             }

@@ -100,9 +100,9 @@ struct Equalizer: View {
             let levels: [Float]? = spectrum.running ? spectrum.bands : nil
             HStack(alignment: .bottom, spacing: Design.Space.hairline) {
                 ForEach(0..<4, id: \.self) { i in
-                    Capsule().fill(.white).frame(width: 3, height: Self.barHeight(index: i, time: t, levels: levels))
+                    Capsule().fill(.white).frame(width: Design.Size.s2, height: Self.barHeight(index: i, time: t, levels: levels))
                 }
-            }.frame(height: 16).accessibilityHidden(true)
+            }.frame(height: Design.Size.s16).accessibilityHidden(true)
         }
     }
 }
@@ -113,7 +113,7 @@ struct ActivityView: View {
 
     var body: some View {
         HStack(spacing: Design.Space.s) {
-            if let cg = activity.image?.cgImage(forProposedRect: nil, context: nil, hints: nil) { Image(decorative: cg, scale: 2).resizable().frame(width: 24, height: 24) }
+            if let cg = activity.image?.cgImage(forProposedRect: nil, context: nil, hints: nil) { Image(decorative: cg, scale: 2).resizable().frame(width: Design.Size.s24, height: Design.Size.s24) }
             else { Image(systemName: activity.symbol).font(Design.icon(.medium, weight: .semibold)).foregroundStyle(activity.tint) }
             VStack(alignment: .leading, spacing: Design.Space.hairline) {
                 Text(verbatim: activity.title).font(Design.titleStrong).lineLimit(1)
@@ -122,13 +122,13 @@ struct ActivityView: View {
             Spacer(minLength: 0)
             if let p = activity.progress, Preferences.hudStyle.value == "circle" {
                 ZStack {
-                    Circle().stroke(.white.opacity(0.2), lineWidth: 4)
+                    Circle().stroke(Fill.strong, lineWidth: 4)
                     Circle().trim(from: 0, to: min(max(p, 0), 1)).stroke(activity.tint, style: StrokeStyle(lineWidth: 4, lineCap: .round)).rotationEffect(.degrees(-90))
                     Text("\(Int(min(max(p, 0), 1) * 100))").font(Design.text(.micro, weight: .semibold, design: .rounded))
-                }.frame(width: 34, height: 34).accessibilityElement(children: .ignore)
+                }.frame(width: Design.Size.s36, height: Design.Size.s36).accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text("Progress")).accessibilityValue(Text(verbatim: "\(Int(min(max(p, 0), 1) * 100)) %"))
             } else if let p = activity.progress {
-                Capsule().fill(.white.opacity(0.2)).frame(width: 90, height: 5)
+                Capsule().fill(Fill.strong).frame(width: Design.Size.s92, height: Design.Size.s4)
                     .overlay(alignment: .leading) { Capsule().fill(activity.tint).frame(width: 90 * min(max(p, 0), 1)) }
                     .accessibilityElement(children: .ignore).accessibilityLabel(Text("Progress"))
                     .accessibilityValue(Text(verbatim: "\(Int(min(max(p, 0), 1) * 100)) %"))
@@ -191,7 +191,7 @@ struct ExpandedView: View {
             .padding(.bottom, Design.Space.s)
             .zIndex(1)
 
-            Rectangle().fill(Design.hairline).frame(height: 0.5).padding(.horizontal, Design.Space.xl)
+            Rectangle().fill(Design.hairline).frame(height: Design.Size.hairline).padding(.horizontal, Design.Space.xl)
 
             TabContent(tab: model.tab)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -225,9 +225,9 @@ struct ApprovalView: View {
                 Text(verbatim: approval.title).font(Design.titleStrong)
                 Spacer()
             }
-            Text(approval.detail).font(Design.text(.label, design: .monospaced)).foregroundStyle(.white.opacity(0.8))
+            Text(approval.detail).font(Design.text(.label, design: .monospaced)).foregroundStyle(Ink.high)
                 .lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Design.Space.xs).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Design.chipRadius))
+                .padding(Design.Space.xs).background(Fill.base, in: RoundedRectangle(cornerRadius: Design.chipRadius))
             HStack {
                 Button("Ask in terminal") { model.resolveApproval("ask") }
                 Spacer()
