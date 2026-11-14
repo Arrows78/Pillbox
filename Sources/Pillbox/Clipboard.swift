@@ -10,6 +10,8 @@ struct ClipItem: Identifiable, Codable, Equatable {
     var pinned = false
     /// Set when the text looks like a secret. Optional so history saved before this field still loads.
     var secret: Bool?
+    /// Bundle identifier of the app that was in front when this was copied. Optional, as older history has none.
+    var source: String?
 
     var searchable: String { [text, ocr].compactMap { $0 }.joined(separator: " ") }
 }
@@ -86,15 +88,16 @@ final class ClipboardService: ObservableObject {
         // Copies made while an excluded app is in front are not recorded.
         if ClipboardExclusions.isExcluded(NSWorkspace.shared.frontmostApplication?.bundleIdentifier, in: ClipboardExclusions.ids) { return }
 
+        let source = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         if let s = pb.string(forType: .string), !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             let secret = ClipboardSecrets.isSecret(s)
-            if let i = items.firstIndex(where: { $0.text == s }) { items[i].date = Date(); items[i].secret = secret }
-            else { items.append(ClipItem(text: s, secret: secret)) }
+            if let i = items.firstIndex(where: { $0.text == s }) { items[i].date = Date(); items[i].secret = secret; items[i].source = source }
+            else { items.append(ClipItem(text: s, secret: secret, source: source)) }
             CopyStackStore.shared.noteCopy(s)
         } else if let img = NSImage(pasteboard: pb) {
             let name = UUID().uuidString + ".png"
             let file = imageDir.appendingPathComponent(name)
-            let item = ClipItem(imageFile: name)
+            let item = ClipItem(imageFile: name, source: source)
             let id = item.id
             items.append(item)
             // Encoding and the write are slow for a screenshot, so they run off the main thread.

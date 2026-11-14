@@ -118,6 +118,10 @@ struct ClipCard: View {
                 Image(systemName: item.secret == true ? "key.fill" : kindSymbol).foregroundStyle(Design.secondary)
                     .hoverTip(item.secret == true ? localized("Secret item") : nil)
                 if item.pinned { Image(systemName: "pin.fill").foregroundStyle(.orange) }
+                if let app = sourceApp {
+                    Image(nsImage: NSWorkspace.shared.icon(forFile: app.url.path)).resizable().frame(width: 12, height: 12)
+                        .hoverTip(app.name).accessibilityLabel(Text(verbatim: app.name))
+                }
                 Text(item.date, style: .relative).foregroundStyle(Design.secondary).lineLimit(1)
                 Spacer(minLength: 0)
                 if hovering {
@@ -148,6 +152,12 @@ struct ClipCard: View {
     private var link: URL? {
         if let t = item.text, case .url(let u) = ClipboardService.kind(of: t) { return u }
         return nil
+    }
+
+    /// Name and location of the app the item was copied from, when it is still installed.
+    private var sourceApp: (name: String, url: URL)? {
+        guard let id = item.source, let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) else { return nil }
+        return (FileManager.default.displayName(atPath: url.path), url)
     }
 
     private var kindSymbol: String {
