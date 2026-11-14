@@ -234,7 +234,7 @@ extension SelfTest {
 
     /// The menu bar icon shows the most urgent state, and the menu's header only the event of the coming hours.
     static func statusMenu() {
-        check("status icon: a recording wins and is red", StatusIconLook.resolve(recording: true, timer: "12:00", micMuted: true, awake: true) == StatusIconLook(symbol: "record.circle.fill", title: "", alert: true))
+        check("status icon: a recording wins and is red", { let look = StatusIconLook.resolve(recording: true, timer: "12:00", micMuted: true, awake: true); return look.symbol == "record.circle.fill" && look.title.isEmpty && look.alert }())
         check("status icon: a timer shows its countdown", StatusIconLook.resolve(recording: false, timer: "04:59", micMuted: true, awake: true).title == "04:59")
         check("status icon: muted microphone before keep awake", StatusIconLook.resolve(recording: false, timer: nil, micMuted: true, awake: true).symbol == "mic.slash.fill")
         check("status icon: plain capsule when nothing is live", StatusIconLook.resolve(recording: false, timer: nil, micMuted: false, awake: false).symbol == "capsule.fill")

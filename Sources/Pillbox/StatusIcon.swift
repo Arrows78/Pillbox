@@ -9,13 +9,15 @@ struct StatusIconLook: Equatable {
     let title: String
     /// Drawn in red rather than as a template, so a recording is seen at a glance.
     let alert: Bool
+    /// What a screen reader says: the app and its state, so the state is not only in the shape or the colour.
+    let label: String
 
     static func resolve(recording: Bool, timer: String?, micMuted: Bool, awake: Bool) -> StatusIconLook {
-        if recording { return StatusIconLook(symbol: "record.circle.fill", title: "", alert: true) }
-        if let timer { return StatusIconLook(symbol: "timer", title: timer, alert: false) }
-        if micMuted { return StatusIconLook(symbol: "mic.slash.fill", title: "", alert: false) }
-        if awake { return StatusIconLook(symbol: "cup.and.saucer.fill", title: "", alert: false) }
-        return StatusIconLook(symbol: "capsule.fill", title: "", alert: false)
+        if recording { return StatusIconLook(symbol: "record.circle.fill", title: "", alert: true, label: "Pillbox, " + localized("Recording")) }
+        if let timer { return StatusIconLook(symbol: "timer", title: timer, alert: false, label: "Pillbox, " + localized("Timer") + " " + timer) }
+        if micMuted { return StatusIconLook(symbol: "mic.slash.fill", title: "", alert: false, label: "Pillbox, " + localized("Microphone muted")) }
+        if awake { return StatusIconLook(symbol: "cup.and.saucer.fill", title: "", alert: false, label: "Pillbox, " + localized("Keeping the Mac awake")) }
+        return StatusIconLook(symbol: "capsule.fill", title: "", alert: false, label: "Pillbox")
     }
 }
 
@@ -48,9 +50,10 @@ final class StatusIcon {
                                           micMuted: AudioControl.shared.micMuted, awake: CaffeineService.shared.active)
         guard look != shown, let button else { return }
         shown = look
-        let image = NSImage(systemSymbolName: look.symbol, accessibilityDescription: "Pillbox")
+        let image = NSImage(systemSymbolName: look.symbol, accessibilityDescription: look.label)
         image?.isTemplate = !look.alert
         button.image = image
+        button.setAccessibilityLabel(look.label)
         button.contentTintColor = look.alert ? .systemRed : nil
         button.title = look.title.isEmpty ? "" : " " + look.title
         button.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
