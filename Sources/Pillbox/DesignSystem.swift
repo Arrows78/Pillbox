@@ -272,15 +272,23 @@ extension Tab {
 
 /// Group of related tabs; the bar draws a hairline between two neighbours of different families.
 enum TabFamily {
-    case daily, work, tools
+    /// Time, plans and quick notes.
+    case daily
+    /// Listening and watching: music and the teleprompter.
+    case media
+    /// Tools for building: pull requests, AI usage, a terminal, the launcher.
+    case dev
+    /// Personal reference: prices, the clipboard, the shelf.
+    case personal
 }
 
 extension Tab {
     var family: TabFamily {
         switch self {
-        case .home, .music, .timer, .calendar, .reminders, .notifications, .notes: .daily
-        case .stocks, .ai, .pulls, .clipboard, .shelf: .work
-        case .launcher, .terminal, .prompter: .tools
+        case .home, .timer, .calendar, .reminders, .notifications, .notes: .daily
+        case .music, .prompter: .media
+        case .pulls, .ai, .terminal, .launcher: .dev
+        case .stocks, .clipboard, .shelf: .personal
         }
     }
 }

@@ -1,7 +1,8 @@
 import SwiftUI
 
 enum Tab: String, CaseIterable, Identifiable {
-    case home, music, timer, stocks, ai, pulls, reminders, notifications, notes, clipboard, shelf, launcher, terminal, prompter, calendar
+    // Grouped by family (see TabFamily): the bar draws its separators between the families, so each one is contiguous.
+    case home, timer, calendar, reminders, notifications, notes, music, prompter, pulls, ai, terminal, launcher, stocks, clipboard, shelf
     var id: String { rawValue }
 
     /// Tabs the user turned off in Settings › Island, stored as a comma-separated list. Home can never be hidden.

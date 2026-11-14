@@ -5,11 +5,12 @@ import XCTest
 final class TabFamilyTests: XCTestCase {
     func testEveryTabHasAFamilyAndEveryFamilyIsUsed() {
         let used = Set(Tab.allCases.map(\.family))
-        XCTAssertEqual(used, [.daily, .work, .tools])
+        XCTAssertEqual(used, [.daily, .media, .dev, .personal])
     }
 
     func testSeparatorsOnlyWhereNeighboursDiffer() {
-        XCTAssertEqual(TabBarMetrics.separators(in: [.home, .music, .timer]), 0)
+        XCTAssertEqual(TabBarMetrics.separators(in: [.home, .timer, .calendar]), 0)
+        XCTAssertEqual(TabBarMetrics.separators(in: [.home, .music, .timer]), 2)
         XCTAssertEqual(TabBarMetrics.separators(in: [.home, .stocks, .launcher]), 2)
         XCTAssertEqual(TabBarMetrics.separators(in: [.home, .stocks, .music]), 2)
         XCTAssertEqual(TabBarMetrics.separators(in: [.home]), 0)
