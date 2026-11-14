@@ -164,6 +164,24 @@ enum Level {
     static let wash = 0.16, soft = 0.22, mid = 0.3, bold = 0.45, strong = 0.6, solid = 0.7, opaque = 0.85
 }
 
+/// The colour a picture is on average, to tint what sits around it (the cover of the track that plays).
+enum ArtworkColor {
+    /// The picture drawn into one sRGB pixel, which averages it (and keeps the colour as the Color is read: in sRGB). Nil for a picture that cannot be drawn.
+    static func average(_ image: NSImage) -> Color? {
+        guard let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let drawn = pixel.withUnsafeMutableBytes { raw -> Bool in
+            guard let ctx = CGContext(data: raw.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                      space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            ctx.interpolationQuality = .medium
+            ctx.draw(cg, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            return true
+        }
+        guard drawn else { return nil }
+        return Color(red: Double(pixel[0]) / 255, green: Double(pixel[1]) / 255, blue: Double(pixel[2]) / 255)
+    }
+}
+
 /// Semantic colours: a state says what it means, the value comes from here.
 enum Status {
     static let alert = Color.red

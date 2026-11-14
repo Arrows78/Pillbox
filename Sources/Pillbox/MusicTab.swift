@@ -5,6 +5,8 @@ import SwiftUI
 struct MusicTab: View {
     @ObservedObject var music = MusicService.shared
     @ObservedObject var mixer = AppVolumeService.shared
+    /// The average colour of the cover, which tints the card behind the track. Nil until there is a cover.
+    @State private var coverTint: Color?
 
     var body: some View {
         if mixer.showing {
@@ -24,7 +26,10 @@ struct MusicTab: View {
 
                 VStack(alignment: .leading, spacing: Design.Space.xs) {
                     Text(music.title).font(Design.text(.titleLarge, weight: .bold)).lineLimit(1)
-                    Text(music.artist).font(Design.body).foregroundStyle(.secondary).lineLimit(1)
+                    HStack(spacing: Design.Space.s) {
+                        Text(music.artist).font(Design.body).foregroundStyle(.secondary).lineLimit(1)
+                        if let source = music.source { SourcePill(name: source.name, bundleID: source.bundleID) }
+                    }
                     if let lyric = music.currentLine {
                         LiveLyricLine(line: lyric).font(Design.bodyMedium).lineLimit(2)
                             .id(lyric.id).transition(.opacity).animation(Motion.standard, value: lyric.id)
@@ -50,12 +55,33 @@ struct MusicTab: View {
                         Spacer()
                         Button { music.toggleShuffle() } label: { Image(systemName: "shuffle").foregroundStyle(music.shuffling ? Color.accentColor : Ink.mid) }.accessibilityLabel("Shuffle").accessibilityAddTraits(music.shuffling ? .isSelected : [])
                         Button { music.toggleRepeat() } label: { Image(systemName: "repeat").foregroundStyle(music.repeating ? Color.accentColor : Ink.mid) }.accessibilityLabel("Repeat").accessibilityAddTraits(music.repeating ? .isSelected : [])
-                        if music.player == .music { Button { music.favorite() } label: { Image(systemName: music.favorited ? "heart.fill" : "heart").foregroundStyle(music.favorited ? Color.pink : Ink.mid) }.accessibilityLabel("Favorite").accessibilityAddTraits(music.favorited ? .isSelected : []) }
+                        if music.player == .music { Button { music.favorite() } label: { Image(systemName: music.favorited ? "heart.fill" : "heart").foregroundStyle(music.favorited ? Tab.music.tint : Ink.mid) }.accessibilityLabel("Favorite").accessibilityAddTraits(music.favorited ? .isSelected : []) }
                         if AppVolumeService.supported { Button { mixer.showing = true } label: { Image(systemName: "slider.horizontal.3").foregroundStyle(Ink.mid) }.accessibilityLabel("App volume").hoverTip(localized("App volume")) }
                     }.buttonStyle(.plain).font(Design.icon(.medium))
                 }
             }
+            .padding(Design.Space.s)
+            .background((coverTint ?? .clear).opacity(Level.wash), in: RoundedRectangle(cornerRadius: Design.radius, style: .continuous))
+            .animation(Motion.standard, value: music.title)
+            .onAppear { coverTint = music.artwork.flatMap(ArtworkColor.average) }
+            .onChange(of: music.title) { _, _ in coverTint = music.artwork.flatMap(ArtworkColor.average) }
         }
+    }
+}
+
+/// The app a sound comes from, as a small pill: its icon and its name.
+struct SourcePill: View {
+    let name: String
+    let bundleID: String
+
+    var body: some View {
+        HStack(spacing: Design.Space.xs) {
+            if let icon = BlockedAppsStore.icon(bundleID) { Image(nsImage: icon).resizable().frame(width: Design.Size.s12, height: Design.Size.s12) }
+            Text(verbatim: name).font(Design.captionMedium).lineLimit(1)
+        }
+        .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.hairline)
+        .background(Fill.base, in: Capsule())
+        .accessibilityElement(children: .ignore).accessibilityLabel(Text("Playing from")).accessibilityValue(Text(verbatim: name))
     }
 }
 
@@ -169,9 +195,12 @@ struct ProgressBar: View {
             .contentShape(Rectangle())
             if let onSeek {
                 bar.gesture(DragGesture(minimumDistance: 0).onEnded { onSeek(total * min(max($0.location.x / g.size.width, 0), 1)) })
+                    .accessibilityAdjustableAction { dir in onSeek(min(max(value + (dir == .increment ? 10 : -10), 0), total)) }
             } else {
                 bar
             }
         }.frame(height: Design.Size.s4)
+        .accessibilityElement(children: .ignore).accessibilityLabel(Text("Position"))
+        .accessibilityValue(Text(verbatim: TimerService.format(value) + " / " + TimerService.format(total)))
     }
 }

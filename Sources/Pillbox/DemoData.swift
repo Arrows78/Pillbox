@@ -88,6 +88,16 @@ enum DemoData {
         // Shelf: files that exist on every Mac.
         ShelfService.shared.items = ["/System/Applications/Calendar.app", "/System/Applications/Notes.app", "/System/Applications/Preview.app", "/System/Applications/Utilities/Terminal.app"].map { ShelfItem(path: $0) }
 
+        // Music: a track on Spotify with a generated cover.
+        let music = MusicService.shared
+        music.player = .spotify
+        music.title = "Blue in Green"; music.artist = "Miles Davis"; music.album = "Kind of Blue"
+        music.duration = 337; music.position = 94; music.isPlaying = true
+        music.artwork = NSImage(size: NSSize(width: 300, height: 300), flipped: false) { rect in
+            NSGradient(colors: [NSColor(srgbRed: 0.05, green: 0.2, blue: 0.5, alpha: 1), NSColor(srgbRed: 0.1, green: 0.55, blue: 0.75, alpha: 1)])?.draw(in: rect, angle: 60)
+            return true
+        }
+
         // Notes: two open, one done.
         NotesStore.shared.notes = [
             Note(text: "Ask for the logo in SVG", date: ago(5)),

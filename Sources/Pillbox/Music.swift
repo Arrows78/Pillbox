@@ -44,6 +44,13 @@ final class MusicService: ObservableObject {
 
     var hasTrack: Bool { (player != nil || browserNow != nil) && !title.isEmpty }
 
+    /// Where the sound comes from: Spotify, Music, or the browser that plays it. Nil when nothing plays.
+    var source: (name: String, bundleID: String)? {
+        if let p = player { return (p.rawValue, p.bundleID) }
+        if let b = browserNow { return (b.browser, b.bundleID) }
+        return nil
+    }
+
     /// The line being sung, with its word stamps.
     var currentLine: LyricLine? { lyrics.last(where: { $0.time <= position + 0.2 }) }
 
