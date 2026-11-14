@@ -150,6 +150,13 @@ final class TerminalSessions: ObservableObject {
         selectedID = Self.selectionAfterClosing(order: order, closed: id, selected: selectedID ?? id)
     }
 
+    /// The name of a folder as a session's tab shows it: the last component, "~" for the home folder, "/" for the root.
+    nonisolated static func folderName(_ path: String, home: String = NSHomeDirectory()) -> String {
+        if path == home { return "~" }
+        let last = (path as NSString).lastPathComponent
+        return last.isEmpty ? "/" : last
+    }
+
     /// The session to show once `closed` is gone: the one still selected, or else the one that took the closed session's place.
     nonisolated static func selectionAfterClosing(order: [UUID], closed: UUID, selected: UUID) -> UUID? {
         guard let index = order.firstIndex(of: closed) else { return selected }
@@ -193,14 +200,19 @@ struct TerminalTab: View {
     private func sessionChip(_ session: TerminalSession) -> some View {
         let selected = session.id == store.selectedID
         return HStack(spacing: Design.Space.xs) {
-            Text(localized("Session %lld", session.number)).font(selected ? Design.labelStrong : Design.label)
+            // The folder the shell is in says what the session is doing; it is read again every two seconds, as a `cd` does not redraw the view.
+            TimelineView(.periodic(from: .now, by: 2)) { _ in
+                Text(verbatim: "\(session.number) · " + TerminalSessions.folderName(session.workingDirectory)).font(selected ? Design.labelStrong : Design.label)
+                    .lineLimit(1).frame(maxWidth: Design.Size.s120, alignment: .leading)
+                    .accessibilityLabel(Text(verbatim: localized("Session %lld", session.number) + ", " + TerminalSessions.folderName(session.workingDirectory)))
+            }
             if store.sessions.count > 1 {
                 Button { store.close(session.id) } label: { Image(systemName: "xmark").font(Design.icon(.xs, weight: .bold)).frame(width: Design.Size.s16, height: Design.Size.s16) }
                     .buttonStyle(.plain).help(localized("Close this session"))
             }
         }
         .padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
-        .background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(Color.white.opacity(selected ? 0.18 : 0.06)))
+        .background(RoundedRectangle(cornerRadius: Design.chipRadius).fill(selected ? Fill.strong : Fill.faint))
         .contentShape(Rectangle())
         .onTapGesture { store.select(session.id) }
     }
