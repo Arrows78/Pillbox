@@ -21,7 +21,7 @@ struct SettingsTabsPane: View {
                 SettingsRow(title: "Clear entries after", subtitle: "Older entries leave the shelf. The files themselves stay where they are.") {
                     Picker("", selection: $shelfKeepDays) {
                         Text("Never").tag(0); Text("1 day").tag(1); Text("7 days").tag(7); Text("30 days").tag(30)
-                    }.labelsHidden().frame(width: Design.Size.medium)
+                    }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
             }
             SettingsCard(title: "Clipboard") {
@@ -34,7 +34,7 @@ struct SettingsTabsPane: View {
                 SettingsRow(title: "Remove secrets after", subtitle: "Secrets are API keys, tokens and card numbers. Pinned items stay.") {
                     Picker("", selection: $clipboardSecretMinutes) {
                         Text("Never").tag(0); Text(verbatim: "1 min").tag(1); Text(verbatim: "5 min").tag(5); Text(verbatim: "30 min").tag(30)
-                    }.labelsHidden().frame(width: Design.Size.medium)
+                    }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
             }
             SettingsCard(title: "Menu bar") {
@@ -43,7 +43,7 @@ struct SettingsTabsPane: View {
                     SettingsRow(title: "Show the hidden icons for", subtitle: "After a click on the chevron, they hide again by themselves.") {
                         Picker("", selection: $menuBarAutoHide) {
                             Text("Until I hide them").tag(0); Text(verbatim: "5 s").tag(5); Text(verbatim: "10 s").tag(10); Text(verbatim: "30 s").tag(30)
-                        }.labelsHidden().frame(width: Design.Size.medium)
+                        }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                     }
                 }
                 SettingsToggle("Next calendar event in the menu bar", "Needs Calendars access. A click on it lists today's events.", isOn: $menuBarCalendar)
@@ -51,7 +51,7 @@ struct SettingsTabsPane: View {
                     SettingsRow(title: "Show it only when it is near", subtitle: "Further away, the menu bar shows nothing for it.") {
                         Picker("", selection: $menuBarCalendarHours) {
                             Text("Always").tag(0); Text(verbatim: "1 h").tag(1); Text(verbatim: "3 h").tag(3); Text(verbatim: "6 h").tag(6)
-                        }.labelsHidden().frame(width: Design.Size.medium)
+                        }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                     }
                 }
                 ForEach(MenuBarDetach.detachable) { tab in DetachToggle(tab: tab) }

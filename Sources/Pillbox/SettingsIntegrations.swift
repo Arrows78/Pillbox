@@ -82,7 +82,7 @@ struct SettingsIntegrationsPane: View {
                 SettingsRow(title: "Theme", subtitle: "Colors of every terminal session.") {
                     Picker("", selection: $terminalTheme) {
                         Text("Dark").tag(TerminalTheme.dark.rawValue); Text("Light").tag(TerminalTheme.light.rawValue)
-                    }.labelsHidden().frame(width: Design.Size.medium)
+                    }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 .onChange(of: terminalTheme) { _, _ in TerminalSessions.lookChanged() }
             }

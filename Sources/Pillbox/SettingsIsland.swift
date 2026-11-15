@@ -81,17 +81,17 @@ struct SettingsIslandPane: View {
                     Picker("", selection: displaySelection) {
                         Text("Automatic").tag("")
                         ForEach(Array(NSScreen.screens.enumerated()), id: \.offset) { index, screen in Text(verbatim: screen.localizedName).tag(String(index)) }
-                    }.labelsHidden().frame(width: Design.Size.medium)
+                    }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsRow(title: "Panel size") { Slider(value: $panelScale, in: 0.8...1.3).frame(width: Design.Size.slider) }
                 SettingsToggle("Hide the island in full screen", isOn: $hideInFullScreen)
                 SettingsToggle("Hide the island while the screen is mirrored", "A projector or a TV copies the whole screen, so the island goes away outright.", isOn: $hideWhileMirroring)
                 SettingsRow(title: "Close the island after", subtitle: "Without any input. Fields being edited and the Terminal keep it open.") {
-                    Picker("", selection: $idleCollapse) { Text("Never").tag(0); Text("10 s").tag(10); Text("30 s").tag(30); Text("1 min").tag(60) }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $idleCollapse) { Text("Never").tag(0); Text("10 s").tag(10); Text("30 s").tag(30); Text("1 min").tag(60) }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsToggle("Haptic feedback when the island opens", "A light tap of the trackpad.", isOn: $hapticIsland)
                 SettingsRow(title: "Hide the pointer when it rests", subtitle: "In every app, handy for films. Any movement brings it back.") {
-                    Picker("", selection: $hidePointer) { Text("Never").tag(0); Text("5 s").tag(5); Text("10 s").tag(10); Text("30 s").tag(30) }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $hidePointer) { Text("Never").tag(0); Text("5 s").tag(5); Text("10 s").tag(10); Text("30 s").tag(30) }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsToggle("Show a mini player when hovering during playback", isOn: $peekOnHover)
                 SettingsToggle("Shake a dragged file to open the shelf", isOn: $shakeToOpen)
@@ -99,37 +99,37 @@ struct SettingsIslandPane: View {
             SettingsCard(title: "Panel size per tab") {
                 ForEach(Tab.allCases) { tab in
                     SettingsRow(title: LocalizedStringKey(tab.title)) {
-                        Picker("", selection: panelSize(of: tab)) { ForEach(PanelSize.allCases) { Text(verbatim: $0.title).tag($0) } }.labelsHidden().frame(width: Design.Size.medium)
+                        Picker("", selection: panelSize(of: tab)) { ForEach(PanelSize.allCases) { Text(verbatim: $0.title).tag($0) } }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                     }
                 }
             }
             SettingsNote("The size applies when the panel opens on that tab. Switching tabs keeps it. Panel size above scales every tab.")
             SettingsCard(title: "Pill wings") {
                 SettingsRow(title: "Left wing", subtitle: "What shows beside the notch while something is live. Recording, calls and other alerts still come first.") {
-                    Picker("", selection: $wingLeft) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $wingLeft) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsRow(title: "Right wing") {
-                    Picker("", selection: $wingRight) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $wingRight) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsToggle("Show content on the resting pill", "Shown on the wings when nothing else is live.", isOn: $idleClock)
                 if idleClock {
                     SettingsRow(title: "Resting pill, left") {
-                        Picker("", selection: $restingLeft) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium)
+                        Picker("", selection: $restingLeft) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                     }
                     SettingsRow(title: "Resting pill, right") {
-                        Picker("", selection: $restingRight) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium)
+                        Picker("", selection: $restingRight) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                     }
                 }
             }
             SettingsCard(title: "Island appearance") {
                 SettingsRow(title: "Island theme", subtitle: "The collapsed pill always stays black to blend into the notch.") {
-                    Picker("", selection: $islandTheme) { ForEach(IslandTheme.allCases) { Text(LocalizedStringKey($0.title)).tag($0.rawValue) } }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $islandTheme) { ForEach(IslandTheme.allCases) { Text(LocalizedStringKey($0.title)).tag($0.rawValue) } }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsRow(title: "Volume and brightness style") {
-                    Picker("", selection: $hudStyle) { Text("Bar").tag("notch"); Text("Edge bar").tag("edge"); Text("Circle").tag("circle") }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $hudStyle) { Text("Bar").tag("notch"); Text("Edge bar").tag("edge"); Text("Circle").tag("circle") }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsRow(title: "Timer mascot") {
-                    Picker("", selection: $mascot) { ForEach(Mascot.allCases) { m in Text(verbatim: (m.emoji ?? "") + " " + m.title).tag(m.rawValue) } }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $mascot) { ForEach(Mascot.allCases) { m in Text(verbatim: (m.emoji ?? "") + " " + m.title).tag(m.rawValue) } }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsRow(title: "Idle animation", subtitle: lottiePath.isEmpty ? LocalizedStringKey("None") : LocalizedStringKey((lottiePath as NSString).lastPathComponent)) {
                     HStack {
@@ -143,10 +143,10 @@ struct SettingsIslandPane: View {
             }
             SettingsCard(title: "Pill gestures") {
                 SettingsRow(title: "Double-click the pill") {
-                    Picker("", selection: $doubleClickAction) { ForEach(PillAction.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $doubleClickAction) { ForEach(PillAction.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
                 SettingsRow(title: "Triple-click the pill") {
-                    Picker("", selection: $tripleClickAction) { ForEach(PillAction.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: Design.Size.medium)
+                    Picker("", selection: $tripleClickAction) { ForEach(PillAction.allCases) { Text(verbatim: $0.title).tag($0.rawValue) } }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
             }
         }

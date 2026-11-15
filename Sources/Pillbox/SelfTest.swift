@@ -95,6 +95,10 @@ enum ViewRenderer {
         }
         let day = CalendarTab(selectedDay: 1).padding(.horizontal, Design.Space.xl).padding(.top, model.geometry.height + Design.Size.s56)
         save("tab-calendar-day", island(day, PanelSize.of(.calendar).size), size: PanelSize.of(.calendar).size)
+        // The Settings window, on four of its panes.
+        for pane in [SettingsPane.general, .island, .alerts, .tabs] {
+            save("settings-\(pane.rawValue)", SettingsView(pane: pane), size: CGSize(width: Design.Size.s780, height: Design.Size.s580))
+        }
         // The teleprompter, a few lines in: what is above the reading line fades, and the controls are away while it runs.
         let tele = Teleprompter.shared
         tele.editing = false; tele.textHeight = 400; tele.tick(2)

@@ -218,7 +218,7 @@ struct SettingsSidebar: View {
             SettingsSidebarFooter()
         }
         .padding(.horizontal, Design.Space.s).padding(.top, Design.Space.titleBar)
-        .frame(width: Design.Size.column)
+        .frame(width: Design.Size.s220)
         .background(Color(nsColor: SettingsStyle.sidebar))
         .onChange(of: query) { _, _ in
             if let first = panes.first, !panes.contains(pane) { pane = first }
