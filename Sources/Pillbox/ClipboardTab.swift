@@ -37,8 +37,9 @@ struct ClipboardHistory: View {
                 if clip.items.isEmpty { EmptyState(symbol: "doc.on.clipboard", title: "Clipboard history is empty", message: "Copy text or an image and it shows up here") }
                 else { EmptyState(symbol: "magnifyingglass", title: "No matches", actionTitle: "Show all") { clip.query = ""; clip.filter = .all } }
             } else {
+                // Two rows: a card is a few lines, so one tall row showed four entries and left them mostly empty.
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: Design.gap) {
+                    LazyHGrid(rows: [GridItem(.flexible(), spacing: Design.gap), GridItem(.flexible())], spacing: Design.gap) {
                         ForEach(items) { item in ClipCard(item: item) }
                     }.padding(.trailing, Design.Space.xxl)
                 }.trailingFade()
@@ -205,7 +206,7 @@ struct ClipCard: View {
                         Text(verbatim: ClipboardSecrets.masked(t)).font(Design.label.monospaced()).foregroundStyle(Design.secondary)
                             .accessibilityLabel(Text("Secret item")).accessibilityHint(Text("Point at it to show it"))
                     } else {
-                        Text(t.trimmingCharacters(in: .whitespacesAndNewlines)).font(Design.label).lineLimit(9)
+                        Text(t.trimmingCharacters(in: .whitespacesAndNewlines)).font(Design.label).lineLimit(t.count > 140 ? 3 : 4)
                     }
                     if t.count > 140 { Text("\(t.count) chars · \(t.split(whereSeparator: \.isWhitespace).count) words").font(Design.micro).foregroundStyle(Design.secondary) }
                 }
