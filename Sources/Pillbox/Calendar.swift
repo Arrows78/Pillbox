@@ -22,6 +22,14 @@ struct AgendaDay: Equatable {
 
 /// Pure date helpers behind the Calendar tab, so the grouping can be tested without EventKit.
 enum AgendaGrouping {
+    /// The colours of the dots a day shows in the strip: one per calendar (so a busy day in one calendar is one dot), at most `limit`,
+    /// in the order the events come.
+    static func dotColors(_ day: AgendaDay, limit: Int = 3) -> [Color] {
+        var seen = Set<String>(), out: [Color] = []
+        for e in day.events where seen.insert(e.calendar).inserted { out.append(e.color) }
+        return Array(out.prefix(limit))
+    }
+
     /// Whether a timed event is going on at `now`. An all-day event is never "now": it would accent the first card of every day.
     static func isCurrent(_ e: AgendaEvent, now: Date) -> Bool { !e.allDay && e.start <= now && e.end > now }
 
@@ -108,14 +116,17 @@ final class AgendaModel: ObservableObject {
 struct CalendarTab: View {
     @ObservedObject var model = AgendaModel.shared
     @ObservedObject var feeds = ICSFeeds.shared
-    /// Today and tomorrow, or the seven days of the week.
-    @State private var week = false
+    /// The day of the week strip that is open (0 is today), or nil for the agenda of today and tomorrow.
+    @State private var selectedDay: Int?
+
+    init(selectedDay: Int? = nil) { _selectedDay = State(initialValue: selectedDay) }
     @State private var adding = false
     /// The calendars the menu shows; the same set Settings edits (CalendarChoice.hiddenKey).
     @State private var hidden = CalendarChoice.hidden
 
     private func days(at now: Date) -> [AgendaDay] {
-        AgendaGrouping.days(model.events, count: week ? 7 : 2, now: now).filter { !$0.events.isEmpty }
+        if let selectedDay { return AgendaGrouping.days(model.events, count: 7, now: now).filter { $0.offset == selectedDay } }
+        return AgendaGrouping.days(model.events, count: 2, now: now).filter { !$0.events.isEmpty }
     }
 
     var body: some View {
@@ -131,10 +142,10 @@ struct CalendarTab: View {
                     header
                     if adding {
                         NewEventForm { adding = false }
-                    } else if days(at: Date()).isEmpty {
+                    } else if days(at: Date()).allSatisfy({ $0.events.isEmpty }) {
                         VStack(spacing: Design.Space.xs) {
                             Image(systemName: "calendar").font(Design.icon(.large)).foregroundStyle(Ink.faint)
-                            Text(week ? "No events this week" : "No events today or tomorrow").foregroundStyle(.secondary)
+                            Text(selectedDay == nil ? "No events today or tomorrow" : "No events that day").foregroundStyle(.secondary)
                             if !feeds.failed.isEmpty {
                                 Text("Some calendar links could not be loaded").font(Design.label).foregroundStyle(Status.caution)
                             }
@@ -165,10 +176,7 @@ struct CalendarTab: View {
 
     private var header: some View {
         HStack(spacing: Design.Space.s) {
-            Picker("", selection: $week) {
-                Text("Two days").tag(false)
-                Text("Week").tag(true)
-            }.pickerStyle(.segmented).labelsHidden().frame(width: Design.Size.narrow)
+            CalendarDayStrip(days: AgendaGrouping.days(model.events, count: 7, now: Date()), selected: $selectedDay)
             Spacer()
             if EKEventStore.authorizationStatus(for: .event) == .fullAccess { calendarMenu }
             if !adding { Button("New event") { adding = true }.buttonStyle(PillButtonStyle()) }
@@ -224,6 +232,41 @@ struct CalendarTab: View {
         .background(current ? e.color.opacity(Level.wash) : Design.card, in: shape)
         .overlay(shape.strokeBorder(current ? e.color.opacity(Level.strong) : .clear, lineWidth: 1))
         .accessibilityElement(children: .contain).accessibilityAddTraits(current ? .isSelected : [])
+    }
+}
+
+/// The seven days from today as a strip: the weekday, the date and a dot per calendar with something on, so a glance says which days are busy.
+/// A click opens the day; "Two days" goes back to the agenda of today and tomorrow.
+struct CalendarDayStrip: View {
+    let days: [AgendaDay]
+    @Binding var selected: Int?
+
+    var body: some View {
+        HStack(spacing: Design.Space.xs) {
+            Button { selected = nil } label: {
+                Text("Two days").font(Design.labelStrong).foregroundStyle(selected == nil ? Ink.full : Ink.mid).lineLimit(1).fixedSize()
+                    .padding(.horizontal, Design.Space.s).frame(height: Design.Size.s40)
+                    .background(selected == nil ? Tab.calendar.tint.opacity(Level.mid) : Fill.faint, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+            }.buttonStyle(.plain).accessibilityAddTraits(selected == nil ? .isSelected : [])
+            ForEach(days, id: \.offset) { day in
+                let on = selected == day.offset
+                Button { selected = on ? nil : day.offset } label: {
+                    VStack(spacing: Design.Space.hairline) {
+                        Text(day.start, format: .dateTime.weekday(.narrow)).font(Design.micro).foregroundStyle(on ? Ink.full : Design.secondary)
+                        Text(day.start, format: .dateTime.day()).font(Design.labelStrong).foregroundStyle(on ? Ink.full : (day.offset == 0 ? Tab.calendar.tint : Ink.high))
+                        HStack(spacing: Design.Space.hairline) {
+                            ForEach(Array(AgendaGrouping.dotColors(day).enumerated()), id: \.offset) { _, c in Circle().fill(c).frame(width: Design.Size.s4, height: Design.Size.s4) }
+                        }.frame(height: Design.Size.s4)
+                    }
+                    .frame(width: Design.Size.s36, height: Design.Size.s40)
+                    .background(on ? Tab.calendar.tint.opacity(Level.mid) : Fill.faint, in: RoundedRectangle(cornerRadius: Design.tileRadius, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore).accessibilityAddTraits(on ? .isSelected : [])
+                .accessibilityLabel(Text(day.start, format: .dateTime.weekday(.wide).day().month(.wide)))
+                .accessibilityValue(Text(verbatim: day.events.isEmpty ? localized("No events") : day.events.count == 1 ? localized("1 event") : localized("%lld events", day.events.count)))
+            }
+        }
     }
 }
 

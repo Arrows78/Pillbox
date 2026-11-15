@@ -1043,3 +1043,7 @@
 "Keeping the Mac awake" = "Manteniendo el Mac despierto";
 "%lld overdue" = "%lld vencidos";
 "%lld today" = "%lld hoy";
+"No events that day" = "Ningún evento ese día";
+"No events" = "Sin eventos";
+"1 event" = "1 evento";
+"%lld events" = "%lld eventos";
