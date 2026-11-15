@@ -1041,3 +1041,5 @@
 "Nothing in the apps, the shortcuts or the actions" = "Nichts in den Apps, Kurzbefehlen oder Aktionen";
 "Recording" = "Aufnahme läuft";
 "Keeping the Mac awake" = "Mac bleibt wach";
+"%lld overdue" = "%lld überfällig";
+"%lld today" = "%lld heute";

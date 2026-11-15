@@ -13,6 +13,9 @@ struct HomeTab: View {
     @ObservedObject var batteryLog = BatteryLog.shared
     @ObservedObject var recorder = ScreenRecorder.shared
     @ObservedObject var dictation = DictationService.shared
+    @ObservedObject var reminders = RemindersService.shared
+    @ObservedObject var notifications = NotificationMirror.shared
+    @ObservedObject var usage = AIUsageService.shared
     @State private var batteryChart = false
     @AppStorage(HomeLayout.cardsKey) private var cardsRaw = ""
     @AppStorage(HomeLayout.tilesKey) private var tilesRaw = ""
@@ -32,6 +35,10 @@ struct HomeTab: View {
                     Label("Weather needs Location access", systemImage: "location.slash").font(Design.label).foregroundStyle(Status.caution).lineLimit(1)
                 }
                 HourlyStrip()
+                // What waits for you, one tap from its tab. With the weather strip showing, there is room for two.
+                TodayGlanceView(chips: Array(TodayGlance.chips(reminders: reminders.items, notifications: notifications.items.map { $0.filter { !notifications.dismissed.contains($0.id) }.count } ?? 0,
+                                                           usage: usage.providers.compactMap(\.limitPercent).max(), now: Date()).prefix(weather.temperature == nil ? 3 : 2)))
+                    .padding(.top, Design.Space.xs)
                 Spacer(minLength: 4)
                 NetworkLine(down: stats.down, up: stats.up, samples: stats.netHistory)
                 ForEach(stats.bluetooth, id: \.self) { line in
@@ -78,7 +85,7 @@ struct HomeTab: View {
                 }
             }.frame(width: Design.Size.s280)
         }
-        .onAppear { stats.start() }
+        .onAppear { stats.start(); notifications.refresh() }
         .onDisappear { stats.stop() }
     }
 
@@ -229,5 +236,51 @@ struct HomeUpNext: View {
         .onTapGesture { NotchModel.shared.tab = .calendar }
         .onAppear { agenda.refresh() }
         .onChange(of: calendar.next?.start) { _, _ in agenda.refresh() }
+    }
+}
+
+/// One line of the summary on Home: the tab it leads to and what is waiting there.
+struct GlanceChip: Equatable {
+    let tab: Tab
+    let value: String
+    let tone: Color
+}
+
+/// The summary under the clock: reminders, notifications and AI usage, each only when there is something to say.
+enum TodayGlance {
+    /// Overdue reminders come before today's (the more urgent one is the one shown); a count of notifications; the fullest AI limit, in the colour of how full it is.
+    static func chips(reminders: [ReminderItem], notifications: Int, usage: Double?, now: Date, calendar: Calendar = .current) -> [GlanceChip] {
+        var out: [GlanceChip] = []
+        let groups = ReminderGrouping.sections(reminders, now: now, calendar: calendar)
+        let overdue = groups.first { $0.section == .overdue }?.items.count ?? 0
+        let today = groups.first { $0.section == .today }?.items.count ?? 0
+        if overdue > 0 { out.append(GlanceChip(tab: .reminders, value: localized("%lld overdue", overdue), tone: Status.alert)) }
+        else if today > 0 { out.append(GlanceChip(tab: .reminders, value: localized("%lld today", today), tone: Ink.high)) }
+        if notifications > 0 { out.append(GlanceChip(tab: .notifications, value: "\(notifications)", tone: Ink.high)) }
+        if let usage { out.append(GlanceChip(tab: .ai, value: "\(Int(usage.rounded())) %", tone: Load.tone(usage / 100, base: Ink.high))) }
+        return out
+    }
+}
+
+struct TodayGlanceView: View {
+    let chips: [GlanceChip]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Design.Space.xs) {
+            ForEach(chips, id: \.tab) { chip in
+                Button { NotchModel.shared.tab = chip.tab } label: {
+                    HStack(spacing: Design.Space.xs) {
+                        Image(systemName: chip.tab.symbol).font(Design.icon(.small)).foregroundStyle(chip.tab.tint).frame(width: Design.Size.s16)
+                        Text(verbatim: chip.tab.title).font(Design.label).foregroundStyle(Ink.mid).lineLimit(1)
+                        Spacer(minLength: Design.Space.xs)
+                        Text(verbatim: chip.value).font(Design.labelStrong).foregroundStyle(chip.tone).lineLimit(1)
+                    }
+                    .padding(.horizontal, Design.Space.s).frame(height: Design.Size.s24)
+                    .rowCard()
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore).accessibilityLabel(Text(verbatim: chip.tab.title)).accessibilityValue(Text(verbatim: chip.value))
+            }
+        }
     }
 }

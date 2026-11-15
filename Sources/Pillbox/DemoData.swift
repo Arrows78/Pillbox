@@ -88,6 +88,11 @@ enum DemoData {
         // Shelf: files that exist on every Mac.
         ShelfService.shared.items = ["/System/Applications/Calendar.app", "/System/Applications/Notes.app", "/System/Applications/Preview.app", "/System/Applications/Utilities/Terminal.app"].map { ShelfItem(path: $0) }
 
+        // Prompter: two scripts, the second one selected (a new data folder has none).
+        let prompter = PrompterStore.shared
+        prompter.add(); prompter.setText("Welcome back.\nToday: the roadmap, the open questions, and what we decide before Friday.")
+        prompter.add(); prompter.setText("Good evening, and thank you for joining us.\nTonight we look at three things: the plan, the numbers, and what comes next.\nLet us start with the plan.\nIt has four steps, and each one builds on the last.\nThe first is the simplest, and it is the one most teams skip.")
+
         // Launcher: apps that exist on every Mac, shortcuts and actions.
         LauncherStore.shared.paths = ["/System/Applications/Calendar.app", "/System/Applications/Notes.app", "/System/Applications/Preview.app", "/System/Applications/Utilities/Terminal.app"]
         ShortcutsService.shared.preview(["Morning routine", "Resize image", "Send to Antoine", "Turn on focus", "Quick note"])
