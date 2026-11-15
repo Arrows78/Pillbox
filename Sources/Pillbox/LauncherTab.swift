@@ -169,7 +169,7 @@ struct ActionChip: View {
             HStack(spacing: Design.Space.xs) {
                 Image(systemName: action.kind == .shell ? "terminal" : action.kind == .web ? "macwindow" : "link").foregroundStyle(Status.caution)
                 Text(verbatim: action.name).lineLimit(1)
-            }.font(Design.label).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.xs)
+            }.font(Design.label).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, Design.Space.s).padding(.vertical, Design.Space.s)
             .rowCard()
         }.buttonStyle(.plain).contextMenu { Button("Remove") { store.remove(action) } }
     }

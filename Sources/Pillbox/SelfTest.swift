@@ -79,7 +79,8 @@ enum ViewRenderer {
         }
         // Drawn under a real 32 pt notch, so the header takes the room it takes on a MacBook.
         model.geometry = NotchGeometry(width: 185, height: 32, notch: true)
-        DemoData.install()
+        // PILLBOX_NO_DEMO=1 renders the tabs as they are without data, to compare with a version that had no sample data.
+        if ProcessInfo.processInfo.environment["PILLBOX_NO_DEMO"] == nil { DemoData.install() }
         for tab in Tab.allCases where tab != .terminal {
             model.tab = tab; model.expanded = true
             model.panelSize = PanelSize.of(tab)

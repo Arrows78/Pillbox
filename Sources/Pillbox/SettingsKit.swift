@@ -177,7 +177,7 @@ struct SettingsPage<Content: View>: View {
                         .padding(.top, Design.Space.s)
                 }
             }
-            .padding(.horizontal, Design.Space.xxl).padding(.top, Design.Space.xxxl).padding(.bottom, Design.Space.xxl)
+            .padding(.horizontal, Design.Space.xxl).padding(.top, Design.Space.paneTop).padding(.bottom, Design.Space.xxl)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -217,7 +217,7 @@ struct SettingsSidebar: View {
             Spacer()
             SettingsSidebarFooter()
         }
-        .padding(.horizontal, Design.Space.s).padding(.top, Design.Space.xxxl)
+        .padding(.horizontal, Design.Space.s).padding(.top, Design.Space.titleBar)
         .frame(width: Design.Size.column)
         .background(Color(nsColor: SettingsStyle.sidebar))
         .onChange(of: query) { _, _ in

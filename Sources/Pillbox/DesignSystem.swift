@@ -65,6 +65,11 @@ extension Design {
         static let xxl: CGFloat = 24
         static let xxxl: CGFloat = 32
         static let huge: CGFloat = 40
+        /// The margin of a full-screen view: the lyrics.
+        static let margin: CGFloat = 60
+        /// Clearance under the traffic lights of a window with no title bar: the top of the Settings sidebar, and of its pane.
+        static let titleBar: CGFloat = 38
+        static let paneTop: CGFloat = 34
     }
 }
 
