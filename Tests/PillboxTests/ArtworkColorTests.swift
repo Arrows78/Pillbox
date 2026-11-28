@@ -17,7 +17,7 @@ final class ArtworkColorTests: XCTestCase {
 
     private func components(_ color: Color?) -> (r: Double, g: Double, b: Double)? {
         guard let c = color.map(NSColor.init)?.usingColorSpace(.sRGB) else { return nil }
-        return (c.redComponent, c.greenComponent, c.blueComponent)
+        return (Double(c.redComponent), Double(c.greenComponent), Double(c.blueComponent))
     }
 
     func testASolidPictureGivesItsColour() throws {
