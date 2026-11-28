@@ -13,7 +13,14 @@ enum DemoData {
         let stocks = StocksService.shared
         stocks.previewing = true
         stocks.watchlist = [Watch(symbol: "AAPL", above: 240, below: 210), Watch(symbol: "MSFT"), Watch(symbol: "^GSPC"), Watch(symbol: "BTC-USD"), Watch(symbol: "WPEA.PA")]
-        func wave(_ base: Double, _ drift: Double) -> [Double] { (0..<40).map { i in base + drift * Double(i) / 40 + sin(Double(i) / 3) * base * 0.004 } }
+        func wave(_ base: Double, _ drift: Double) -> [Double] {
+            (0..<40).map { i -> Double in
+                let t = Double(i)
+                let trend: Double = drift * t / 40
+                let ripple: Double = sin(t / 3) * base * 0.004
+                return base + trend + ripple
+            }
+        }
         stocks.quotes = [
             "AAPL": Quote(symbol: "AAPL", price: 228.4, previousClose: 224.1, series: wave(224, 4.3), state: "Open"),
             "MSFT": Quote(symbol: "MSFT", price: 412.9, previousClose: 418.7, series: wave(418, -5.8), state: "Open"),
