@@ -4,6 +4,66 @@ All notable changes to Pillbox are listed here, newest first. The file is genera
 from the commit messages (Conventional Commits) and the `v*` tags: do not edit it by hand. See
 `docs/RELEASING.md`. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.14.0] - 2026-11-28
+
+### Added
+
+- **clipboard**: Each entry shows the app it was copied from
+- **palette**: The list is grouped by category when the query is empty
+- **stocks**: A change pill with an arrow, and a detail under each row
+- **pull requests**: The checks at the left, the review in a column, repositories that fold
+- **reminders**: Sections by date, a mark besides the colour for a late one, a fade on completion
+- **notifications**: Grouped by app, with a count, foldable, and a way to hide them
+- **ai usage**: The limit first, three figures side by side, gauges that warn
+- **calendar**: The event going on is accented, and a red line marks the time
+- **clipboard**: A secret is hidden until the pointer is over it, and shows when it goes
+- **shelf**: Each tile says how long the file has been there
+- **music**: A card tinted by the cover, the source of the sound, a progress bar a screen reader can use
+- **launcher**: One search for the three pages, shortcuts you can tell apart, tiles a screen reader can use
+- **home**: Each quick tile that is on takes the colour of its function
+- **palette**: The letters a search found are in bold
+- **menu bar**: A screen reader hears the state of the icon
+- **terminal**: A session's tab shows the folder its shell is in
+- **prompter**: The line being read stands out, and nothing strikes through the text
+- **home**: The empty column under the clock says what is waiting
+- **clipboard**: The history is a grid of two rows
+- **calendar**: A strip of seven days shows which are busy, and a click opens one
+- **notes**: The finished notes are folded away under the ones to do
+- **island**: The width of the pill wings is a setting, so they can leave the menu bar icons beside the notch uncovered
+
+### Changed
+
+- **design**: The type scale covers the sizes the views use
+- **design**: Medium and semibold sizes of the scale are tokens too
+- **design**: Every corner radius in the views is a token
+- **design**: Every text and symbol size is a role of the scale
+- **tabs**: Four families, and the default order keeps each one together
+- **design**: Motion, status colours and spacing are tokens
+- **design**: Opacities and frame sizes are tokens
+- **design**: The last literal sizes of layouts have names
+- **design**: The view opacities and offsets of the teleprompter and palette are tokens
+- **design**: Tint levels are tokens
+- **design**: The colours written as .red, .orange and the like use the Status tokens
+- **timer**: The ring follows the height of the panel, and the secondary rows are one quiet footer
+- **design**: Full white and solid black are tokens, and a note says when it was written
+- **design**: The whites written in a ternary, and the teleprompter's mask, use the tokens
+- **design**: The dimmed and disabled states use two levels, and the Settings selection a token
+
+### Fixed
+
+- **design**: Secondary and tertiary text reach the contrast they need
+- **island**: The progress of a live island is read by VoiceOver
+- **home**: The track's title and artist are readable beside the cover
+- **design**: Four spacings the grid had moved too far are back to their size
+- **settings**: The controls on the right share one edge, and the sidebar is wide enough for its labels
+- **snap**: The snap zones only follow a drag that really moves a window, not a selection of text or files
+- **window**: The move with the mouse starts from the window itself too, and a lost release no longer leaves a drag alive
+- **ai-usage**: The daily chart fills the room under the figures instead of staying small at the bottom
+- **keychain**: The Keychain is no longer read at launch: the API token only when the API is on, and a saved key is checked without reading it
+- **settings**: Regenerate the settings search index for the wing width
+- **build**: Split the sample chart expression so release builds type-check it
+- **build**: The artwork colour test converts its components to Double so it compiles on CI
+
 ## [0.13.0] - 2026-11-14
 
 ### Added
@@ -28,7 +88,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 
 - **brightness**: Read the laptop's own screen, not the main display
 
-## [0.12.0] - 2026-11-11
+## [0.12.0] - 2026-11-14
 
 ### Added
 
@@ -39,7 +99,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 - **shelf**: Copy a file itself, and share through the system menu
 - **reminders**: Filter the list to all, today or overdue
 
-## [0.11.0] - 2026-11-11
+## [0.11.0] - 2026-11-14
 
 ### Added
 
@@ -54,7 +114,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 - **island**: Show activity titles once, as they were localised
 - **island**: Localise the English activity titles the view used to translate
 
-## [0.10.0] - 2026-11-11
+## [0.10.0] - 2026-11-14
 
 ### Added
 
@@ -65,7 +125,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 - **music**: Show music playing in a browser tab
 - **clipboard**: Excluded apps, secret expiry and paste as plain text
 
-## [0.9.0] - 2026-11-11
+## [0.9.0] - 2026-11-14
 
 ### Added
 
@@ -78,7 +138,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 
 - **app**: Pause background polling while the screen is hidden
 
-## [0.8.0] - 2026-11-11
+## [0.8.0] - 2026-11-14
 
 ### Added
 
@@ -94,7 +154,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 - **music**: Follow the players' notifications instead of asking every second
 - **app**: Gather the launch switches, split left and right clicks, build strictly
 
-## [0.7.1] - 2026-11-11
+## [0.7.1] - 2026-11-14
 
 ### Changed
 
@@ -104,7 +164,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 - **settings**: Ten panes, one file each, with a search
 - **app**: Start every feature from one registry
 
-## [0.7.0] - 2026-11-11
+## [0.7.0] - 2026-11-14
 
 ### Added
 
@@ -119,7 +179,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 - **menu**: An Edit menu so the text fields accept copy, paste and select all
 - **ai-usage**: A list of tools instead of a segmented control, and dimming per row
 
-## [0.6.1] - 2026-11-11
+## [0.6.1] - 2026-11-14
 
 ### Changed
 
@@ -132,7 +192,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 - Correct the review findings across the app
 - Show every snap zone, bound accessibility waits, share one event store
 
-## [0.6.0] - 2026-11-11
+## [0.6.0] - 2026-11-14
 
 ### Added
 
@@ -269,6 +329,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 
 - Initial release.
 
+[0.14.0]: https://github.com/Arrows78/Pillbox/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/Arrows78/Pillbox/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/Arrows78/Pillbox/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/Arrows78/Pillbox/compare/v0.10.0...v0.11.0
