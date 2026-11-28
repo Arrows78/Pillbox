@@ -38,6 +38,8 @@ final class WindowDrag {
     }
 
     private func begin(_ e: NSEvent) {
+        // A release Pillbox never saw (one over its own window) must not leave the last grab alive for an ordinary drag.
+        grab = nil
         let mods = e.modifierFlags.intersection(.deviceIndependentFlagsMask)
         guard mods.contains([.control, .option]), AXIsProcessTrusted() else { return }
         let p = NSEvent.mouseLocation
