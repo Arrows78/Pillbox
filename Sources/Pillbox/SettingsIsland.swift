@@ -22,6 +22,7 @@ struct SettingsIslandPane: View {
     @AppStorage(Preferences.targetDisplay.key) private var targetDisplay = Preferences.targetDisplay.defaultValue
     @AppStorage(Preferences.mascot.key) private var mascot = Preferences.mascot.defaultValue
     @AppStorage(Preferences.lottiePath.key) private var lottiePath = Preferences.lottiePath.defaultValue
+    @AppStorage(Preferences.wingWidth.key) private var wingWidth = Preferences.wingWidth.defaultValue
     @AppStorage(Preferences.pillWidth.key) private var pillWidth = Preferences.pillWidth.defaultValue
     @AppStorage(Preferences.idleClock.key) private var idleClock = Preferences.idleClock.defaultValue
     @AppStorage(Preferences.wingLeft.key) private var wingLeft = Preferences.wingLeft.defaultValue
@@ -111,6 +112,7 @@ struct SettingsIslandPane: View {
                 SettingsRow(title: "Right wing") {
                     Picker("", selection: $wingRight) { wingOptions() }.labelsHidden().frame(width: Design.Size.medium, alignment: .trailing)
                 }
+                SettingsRow(title: "Wing width", subtitle: "Narrower wings leave more of the menu bar icons beside the notch visible.") { Slider(value: $wingWidth, in: 36...80).frame(width: Design.Size.slider) }
                 SettingsToggle("Show content on the resting pill", "Shown on the wings when nothing else is live.", isOn: $idleClock)
                 if idleClock {
                     SettingsRow(title: "Resting pill, left") {

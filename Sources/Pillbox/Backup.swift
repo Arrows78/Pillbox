@@ -31,6 +31,7 @@ enum SettingsBackup {
         k["panelScale"] = .number(0.8...1.3)
         k[Preferences.tabPanelSizes.key] = .text(nil)   // "tab=size" pairs; the reader skips what it does not know
         k["pillWidth"] = .number(120...260)
+        k[Preferences.wingWidth.key] = .number(36...80)
         k["fullChargeLevel"] = .number(80...100)
         k["usageAlert"] = .number(0...100)
         k["drainAlert"] = .number(0...100)

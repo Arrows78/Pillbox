@@ -1047,3 +1047,5 @@
 "No events" = "Keine Termine";
 "1 event" = "1 Termin";
 "%lld events" = "%lld Termine";
+"Wing width" = "Breite der Flügel";
+"Narrower wings leave more of the menu bar icons beside the notch visible." = "Schmalere Flügel lassen mehr Menüleisten-Symbole neben der Notch sichtbar.";

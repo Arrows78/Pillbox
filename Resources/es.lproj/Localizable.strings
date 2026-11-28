@@ -1047,3 +1047,5 @@
 "No events" = "Sin eventos";
 "1 event" = "1 evento";
 "%lld events" = "%lld eventos";
+"Wing width" = "Ancho de las alas";
+"Narrower wings leave more of the menu bar icons beside the notch visible." = "Unas alas más estrechas dejan más iconos de la barra de menús junto al notch.";

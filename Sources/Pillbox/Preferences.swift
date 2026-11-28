@@ -66,6 +66,8 @@ enum Preferences {
     static let fullCharge = Preference<Int>("fullChargeLevel", 100)
     static let drainAlert = Preference<Int>("drainAlert", 0)
     static let bluetoothIsland = Preference<Bool>("bluetoothIsland", false)
+    /// The width of each wing beside the notch; narrower wings leave the menu bar icons next to the notch uncovered.
+    static let wingWidth = Preference<Double>("wingWidth", 62.0)
     static let pillWidth = Preference<Double>("pillWidth", 170.0)
     static let devAPI = Preference<Bool>("devAPIEnabled", false)
     static let appearance = Preference<String>("appearance", "system")

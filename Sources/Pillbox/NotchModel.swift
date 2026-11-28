@@ -181,7 +181,7 @@ final class NotchModel: ObservableObject {
     static let windowSize = CGSize(width: 1200, height: 540)
     /// The Standard size, which every tab had before sizes were chosen per tab.
     static let expandedSize = PanelSize.standard.size
-    static let wing: CGFloat = 62
+    static var wing: CGFloat { CGFloat(min(max(UserDefaults.standard.object(forKey: Preferences.wingWidth.key) as? Double ?? 62, 36), 80)) }
 
     /// User-chosen scale of the open panel (0.8 to 1.3).
     static var scale: CGFloat { CGFloat(min(max(UserDefaults.standard.object(forKey: "panelScale") as? Double ?? 1, 0.8), 1.3)) }
