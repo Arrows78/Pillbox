@@ -25,141 +25,74 @@
 
 ## ✨ Features
 
+The highlights below. The full list, with every option and limit, is in **[docs/FEATURES.md](docs/FEATURES.md)**.
+
 ### 🏝️ Island
 
-- **Hover to open**, auto-close when the pointer leaves, adjustable delay. A flick to the top edge counts.
-- **Tabs**: Home, Music, Timer, Stocks, AI usage, Pull requests, Reminders, Notifications, Notes, Clipboard, Shelf, Launcher, Terminal, Prompter, Calendar. Switch with ⌘1–9 or a two-finger swipe. The selected tab shows its name; tabs that do not fit go behind a **…** menu.
-- **Live wings** on the collapsed pill: album art and equalizer, running timer, keep-awake countdown, microphone and camera dots, a pinned stock.
-- **Activity islands**: short messages in place of the pill, with an optional action button.
-- **Any Mac**: virtual pill with an adjustable width when there is no hardware notch.
-- **English, French, Spanish and German**, following the macOS language. Dates, weekdays and relative times follow it too. The Spanish and German texts are machine translations that no native speaker has reviewed yet.
-- **Several islands in a row**: when events pile up (a download, a build, a notification…) they wait their turn instead of replacing each other, an update of the island on screen (a volume bar) replaces it in place, and the backlog is capped.
-- **Themes**: black, graphite, translucent glass or accent for the open panel. The collapsed pill stays black so it melts into the notch.
-- **Gestures on the pill**: double and triple clicks run an action you choose (play / pause, keep awake, palette, clipboard, shelf, settings), and a right click opens a menu with **Quit Pillbox**, which also works without a menu bar icon.
-- **VoiceOver**: icon-only controls carry labels and the toggles announce their state.
+- **Hover to open**, auto-close when the pointer leaves. Tabs: Home, Timer, Calendar, Reminders, Notifications, Notes, Music, Prompter, Pull requests, AI usage, Terminal, Launcher, Stocks, Clipboard, Shelf.
+- **Switch tabs** with ⌘1–9 (your visible tabs, in your order) or a two-finger swipe; hide and reorder them in Settings.
+- **Live wings** on the collapsed pill (art and equalizer, timer, keep-awake, mic and camera dots, a pinned stock) and **activity islands** that queue instead of replacing each other.
+- **Any Mac**: a virtual pill where there is no notch. Four themes, quiet hours, and a panel size from 80 to 130 %.
+- **English, French, Spanish and German** (Spanish and German are machine translations, not yet reviewed by a native speaker). VoiceOver labels throughout.
 
 ### 🎵 Music
 
-- **Spotify and Apple Music**: title, artist, artwork, seek, previous / play / next.
-- **Synced lyrics** from LRCLIB, the current line shown under the title.
-- **Floating player**: a small always-on-top player in four sizes (right-click to choose), with a swipe on the cover to skip tracks. **Full-screen lyrics** show the current line big and its neighbours dimmed; Esc or a click closes them. Both are in the palette.
-- **Shuffle and repeat** for both players (state read back from the app), and a **favourite** heart for Apple Music.
+- **Spotify and Apple Music**: artwork, seek, transport, shuffle, repeat and favourite.
+- **Synced lyrics** (LRCLIB), a **floating player** and full-screen lyrics.
+- **App volume** and a **system equalizer** (macOS 14.4+ for app volume).
 
 ### ⏱️ Timer
 
-- **Focus, break, countdown and stopwatch**, all wall-clock based so they never drift.
-- **Chaining** focus into break, named timers, repeat, daily streak and a 7-day chart.
-- **Block distracting apps** (opt-in, Settings › Alerts): while a Focus timer runs, the apps you pick are hidden as soon as they launch or come to the front, with an island that offers **Allow 5 min**. Breaks, countdowns and the stopwatch never block.
+- **Focus, break, countdown and stopwatch**, wall-clock based so they never drift, with chaining, streaks and a 7-day chart.
+- **Block distracting apps** while a Focus timer runs (opt-in), ambient noise and emoji mascots.
 
 ### 📋 Clipboard
 
-- **History** with pins, search and a cap that never drops pinned items.
-- **Smart cards** for links, hex colours and emails, with character and word counts for long text.
-- **OCR** (Vision) of copied images, so search finds words inside screenshots.
-- **Double-click to paste** into the front app. Concealed items from password managers are skipped.
-- **Snippets**: reusable text, pasted from the Snippets view or by name from the command palette.
-
-### 🧩 More from the island
-
-- **Mini player on hover** (opt-in): hovering the pill during playback opens the Music tab.
-- **Double-press Control** (opt-in) opens the notch on any Mac.
-- **Snap zones** (opt-in): drag a window to the notch and eight zones appear (halves, thirds, centre and full screen); release over one to snap. A real file drag is told apart from a window drag through the drag pasteboard's change count.
-- **Volume and brightness style**: bar in the island, a slim **edge bar** on the right of the screen, or a circle. **Brightness island** for the built-in display (private DisplayServices API: silently absent where unavailable).
-- **App volume** (macOS 14.4+): the Music tab (slider button, or "App volume" in the palette) lists the apps playing sound, with a volume bar and a mute button each. Muting uses a Core Audio process tap; a lower volume taps the app and plays it back at that level through a private aggregate device. Nothing runs while every app is at 100 %, settings last until quit, and changing the output device rebuilds the taps. Asks for audio capture.
-- **Live audio spectrum** (opt-in): the pill's equalizer follows real system audio through a Core Audio process tap (macOS 14.4+, asks for audio capture).
-- **Focus mode island** and **notification mirror** tab: both read system files and need **Full Disk Access**. Everything stays on the Mac. An opt-in setting also shows each new notification as an island.
-- **Desktop name island** (opt-in): switching Spaces briefly shows *Desktop 3*, or the app's name in a full-screen space (private CGS API: silently absent where unavailable).
-- **Call island**: while Zoom, Teams, FaceTime, WhatsApp, Slack, Discord or Skype is open and the microphone is live, the pill shows the call and its duration.
-- **Timer mascots**: pick an emoji companion for the timer (the plant grows as the session goes on).
-- **Idle animation**: choose your own Lottie JSON for the pill (Settings › Island).
-- **Hyper key** (opt-in): Caps Lock becomes ⌃⌥⇧⌘, and a quick press sends Escape. It remaps Caps Lock to F18 with `hidutil` and an event tap adds the modifiers; the remap is undone when Pillbox quits and never survives a reboot.
-- **Menu bar**: hide icons behind a divider (⌘-drag them to its left), show the next calendar event with a countdown, and pop Timer, Stocks, AI usage, Reminders, Notes or Clipboard out as their own menu bar icons with a popover.
-- **Desktop widgets** (opt-in): clock, world clocks, weather and now playing, draggable, sitting under your windows.
-- **Window watch**: watch a part of the screen (a percentage, a build status, a price) and get an island when its text changes. Needs Screen Recording.
-- **Ask about screen**: pick an area, read its text on device (Vision), then copy it, search it, translate it, open its links, or ask a question with your own Anthropic API key stored in the Keychain. Only the recognised text is sent, never the picture.
-- **Screen recording**: record the display under the pointer or an area you pick, from the palette. The pill shows a red dot and the elapsed time; stop from the pill's right-click menu, the button in the open panel or the palette. The movie (H.264 .mov, no sound) lands on the Desktop and on the shelf, and Pillbox's own windows are left out of it.
-- **Read QR code on screen** (palette): finds QR codes and barcodes on every display with Vision, on device, and shows the content in an island with **Open link** for web links or **Copy** for anything else.
-
-### 📅 Calendar
-
-- **Calendar** tab: today's and tomorrow's events with their calendar colour, past ones dimmed, and a **Join** button when the event holds a Zoom, Meet, Teams, Webex, Whereby or FaceTime link.
-
-### ✅ Reminders
-
-- **Apple Reminders** tab: open reminders sorted by due date (overdue in red), tick to complete, and add one from a single line: `call mum tomorrow at 9am` becomes the title *call mum* with a due date and an alert. It syncs through iCloud like the Reminders app.
+- **History** with pins and search, capped at 60 unpinned items; **OCR** of copied images; smart cards for links, colours and emails.
+- **Snippets**, a **copy stack** to paste several items in order, and import from Maccy or Alfred.
+- Concealed items from password managers are skipped.
 
 ### 🗂️ Shelf and apps
 
-- **File shelf**: drop files on the notch, or drag a file toward it, or shake it, and the shelf opens. Drag items back out later. Items survive relaunches.
-- **Shelf actions**: AirDrop, zip and unzip (native `ditto`, archives expand into a new folder and nothing is overwritten), reveal in Finder.
-- **Annotate** an image on the shelf (button or right click): arrows, rectangles, pen, text and a pixelate box to hide personal details, six colours and undo. **Save** writes a copy next to the original (`name annotated.png`, the original is never touched) and stages it on the shelf; **Copy** puts it on the clipboard.
-- **Convert** (offline, system frameworks): images between PNG, JPEG, HEIC, TIFF and PDF, background removal (Vision); video to MP4, HEVC or audio only; audio to AAC, WAV or AIFF.
-- **Screenshots**: a new screenshot (wherever macOS saves them) becomes an island and is staged on the shelf, ready to drag into any app.
-- **Quick actions and web mini-apps**: in **Settings › Quick actions**, add a shell command (run with a 15 s limit and a result island), a link (web and mail only) or a web mini-app that opens in its own small window. They live in the Launcher's **Actions** view and in the palette.
-- **Launcher**: pin apps and reorder by dragging, or switch to **Shortcuts** for a one-tap grid of your Apple Shortcuts (run through the system `shortcuts` command, with a result island).
-- **Notes**: a quick checklist that stays in the pill.
+- **File shelf**: drop files on the notch and drag them back out later; AirDrop, zip, reveal in Finder.
+- **Annotate** and **convert** images, audio and video, offline; screenshots land on the shelf.
+- **Launcher** for pinned apps and Apple Shortcuts, **quick actions** (shell commands, links, web mini-apps), **Notes** and a real **Terminal** tab.
 
 ### 📈 Stocks and weather
 
-- **Watchlist** with day sparklines and pre-market, open, after-hours and closed states (Yahoo Finance).
-- **Price alerts** at ±2 % or ±5 % of the current price, and one symbol pinned to the collapsed pill.
-- **Weather** on Home from Open-Meteo, using your location (Celsius or Fahrenheit following your region).
+- **Watchlist** with sparklines (Yahoo Finance), price alerts at ±2 % or ±5 %, and one symbol pinned to the pill.
+- **Weather** on Home from Open-Meteo, with an optional rain alert.
 
 ### 🤖 AI tools
 
-- **AI usage**: tokens for the last 5 hours, today and 7 days, for **Claude Code** (`~/.claude/projects`) and **Codex** (`~/.codex/sessions`), read from the local logs. For Codex the limit window the CLI reports (percent used, reset time) is shown too. Nothing leaves the Mac, and cache reads are not counted.
-- **Limit alert** (opt-in): a warning island when a reported limit window reaches 70, 80 or 90 %, once per window. It uses the limit Codex reports; Claude Code logs carry no limit, so only its token counts are shown.
-- **Pull requests**: your open PRs and the ones waiting for your review, through the GitHub CLI (`gh`) and its existing login. Pillbox stores no token. Click one to open it.
-- **Terminal**: a real xterm-compatible login shell in its own tab ([SwiftTerm](https://github.com/migueldeicaza/SwiftTerm)). It keeps running when you switch tabs and restarts if you exit it.
-- **Long commands**: **Settings › Developer API › Copy zsh hook** gives an opt-in `preexec` / `precmd` snippet that shows an island when a command ran for 15 seconds or more.
-- **Agent approvals**: when Claude Code is about to run a tool, an Allow / Deny island appears and your answer goes back through a `PreToolUse` hook. *Ask in terminal*, or two minutes without an answer, hands the decision back to Claude Code's normal prompt. Enable the local API, then **Settings › Developer API › Copy Claude Code approval hook** and paste the result into `~/.claude/settings.json`.
+- **AI usage**: tokens for Claude Code, Codex, Gemini CLI, OpenCode and Cursor (plus Copilot, opt-in), read from local logs, with a limit alert.
+- **Pull requests** from GitHub (`gh`) or GitLab (`glab`), using their existing login.
+- **Agent approvals**: Allow / Deny islands for Claude Code tool calls and other agents.
+- **Long-command and build islands**, and a Claude Code turn summary.
 
 ### 🔔 Alerts and tools
 
-- **Battery**: plugged in, unplugged, charged at a level you choose (80–100 %), low battery.
-- **Battery history**: tap the battery gauge on Home for the last 24 hours of charge (sampled every 5 minutes, 48 hours kept), with charging periods, time remaining, maximum capacity and cycle count. Time remaining also shows under the gauge on battery.
-- **Fast drain** (opt-in): an island when the level falls faster than 3, 5 or 8 % in 10 minutes on battery.
-- **Bluetooth audio** (opt-in): an island when AirPods or headphones connect, with the battery of each bud and the case when macOS reports it, and when they disconnect. Asks for Bluetooth access when turned on.
-- **Downloads**: the pill shows the size of a download in progress (partial files and Safari's `.download` folders), then an island with a Reveal button when it lands in Downloads, whatever the browser.
-- **Builds**: a stopwatch on the pill while `xcodebuild` or `swift build` runs, and its duration when it ends (no error count).
-- **Break reminder** (opt-in): after 20, 30, 45 or 60 minutes of activity, one minute without input counts as a break.
-- **Privacy indicator**: dots on the pill while any app uses the microphone or the camera.
-- **Camera island** (opt-in): an island the moment an app turns the camera on. macOS does not say which app it is, so the app in front is named as the likely one. Pillbox's own mirror never triggers it.
-- **Volume** island with a level bar, **Caps Lock** island.
-- **Keystrokes** (off by default): shows the shortcuts you press, or everything you type if you turn *Shortcuts only* off. Never shown while macOS secure input is on (password fields), never stored.
-- **Activity counter** (off by default, Settings › Alerts): counts clicks, keystrokes and how far the mouse travels (converted to metres from each screen's physical size), per day, with a 7-day bar chart. Only daily totals are kept, on the Mac, for 7 days, never which keys. `Activity today` in the palette shows today's figures. Needs Input Monitoring.
-- **Mic mute**: one switch mutes the input device itself, so every call app goes silent.
-- **Camera mirror**: a local preview under the notch. Nothing is recorded.
-- **Cleaning**: lock the keyboard for 60 s (⌘⎋ unlocks) or black out the displays.
-- **Window snapping**: halves, thirds, centre and full screen from the command palette.
-- **Keep awake**: indefinite, 30 min, 1 h, 2 h or until 6 pm (right-click the Awake button on Home).
-- **Drives**: an island with a one-tap **Eject** when a removable drive is plugged in, then *Safe to disconnect*.
-- **Hide from capture**: asks screenshot and screen-sharing tools to leave the island out (some apps may still capture it).
-- **Colour eyedropper** (HEX copied), **area screenshot** to the clipboard.
-- **Panel size**: a slider in Settings scales the open panel from 80 to 130 %.
-- **Copy stack** (opt-in): copy several things in a row and paste them back in order with `⌃⌥V` (needs Accessibility to type the paste).
-- **Dictation** (opt-in, Settings › Shortcuts): `⌃⌥D` starts listening, the pill shows a microphone with the live level and your words, `⌃⌥D` again or Escape pastes the text in the front app and copies it (just copies without Accessibility), ✕ throws it away. `Dictate` in the palette too. Recognition runs on the Mac when it can.
-- **Calculation history**: the palette keeps your last ten results and lists them when it is empty; pick one to copy it again.
-- **Home**: clock, weather, next calendar event, CPU, memory and battery gauges, live network speed with a 10-minute sparkline, the battery of your Magic Mouse, Keyboard and Trackpad, and your AirPods and other Bluetooth accessories (per bud and case).
-- **Sound output switcher**: the speaker menu in the island header (and the palette) changes the output device in one tap.
-- **Display options**: choose which display hosts the island, and hide it in full screen.
-- **Hide the notch**: an option that paints the top strip black behind the menu bar, so the notch blends into it.
-- **Teleprompter**: the **Prompter** tab keeps a list of scripts, with Slow / Normal / Fast / Sprint speeds and **Start**, which shows the script scrolling under the webcam (`Open teleprompter` in the palette too). Turn on the microphone switch and it **follows your voice** instead, with on-device speech recognition. The panel is excluded from screen sharing and recordings, so only you see it.
+- **System and battery**: battery alerts and 24 h history, fast-drain alert, Bluetooth audio, downloads, drives with one-tap Eject, call and privacy indicators.
+- **Screen tools**: colour picker, area screenshot, screen recording, QR codes, window watch, and **Ask about screen** (Vision OCR, optional Anthropic key).
+- **Focus and wellbeing**: break reminder, eye breaks, keyboard-cleaning lock, Focus mode island.
+- **Display and audio**: volume and brightness islands, external display brightness, extra brightness on XDR screens, keyboard backlight, mic mute.
+- **Windows and input**: eight snap zones, window drag, Hyper key, keystroke display, dictation.
+- **Menu bar and desktop**: hide menu bar icons, pop tabs out as their own icons, desktop widgets.
+- **Calendar and reminders**: next event with a Join button, meeting alerts, `.ics` subscriptions, Apple Reminders with natural-language entry.
 
 ### ⌨️ Command palette
 
-`⌃⌥K` opens it from anywhere. Type `event dinner tomorrow 8pm` to add a calendar event (one hour, default calendar) or `note buy milk` to save an Apple Note. Otherwise: jump to a tab, toggle keep awake, start a timer, pick a colour, switch the sound output, run a Shortcut, search the clipboard and paste, or type a calculation.
-
-Anything else becomes a **web search** with your default engine (Google, DuckDuckGo, Bing, Brave, Ecosia, YouTube, Wikipedia, GitHub or Apple Maps, set in Settings). Start with a bang to pick one: `yt lofi`, `gh swiftterm`, `w notch`. `tr good morning` opens a translation in your language.
+- `⌃⌥K` opens it from anywhere: jump to a tab, start a timer, run a Shortcut, paste from the clipboard history, calculate, convert units.
+- `event dinner tomorrow 8pm` adds a calendar event and `note buy milk` saves an Apple Note.
+- Anything else is a **web search**, with bangs such as `yt`, `gh` and `w`, and `tr` to translate.
 
 ### 🔌 For AI apps
 
-- **MCP server**: `Pillbox --mcp` speaks the Model Context Protocol over stdio, so an AI app can start or stop a timer, control the music, add a file to the shelf, show a message in the notch or keep the Mac awake. **Settings › Developer API › Copy MCP configuration** gives the JSON to paste into the app. Every call goes through the local API, so it works only while that switch is on. Arguments are validated (timers 1 to 180 minutes, files must exist) and an unknown tool is refused.
-- **Turn summary**: a Claude Code `Stop` hook (**Copy Claude Code turn-summary hook**) shows how many tokens the turn that just ended used, cache reads excluded. The API only reads transcripts under `~/.claude`.
+- **MCP server**: `Pillbox --mcp` lets an AI app start timers, control the music, add files to the shelf, show a message or keep the Mac awake. It works only while the local API is on.
 
 ### 🔗 Developer API
 
-Off by default. When enabled in **Settings**, scripts and CI can show a message in the notch:
+Off by default (**Settings › Developer API**). Scripts and CI can show a message in the notch; `/approve`, `/action` and `/turn` serve the AI hooks. It listens on `127.0.0.1` only, with a per-install token.
 
 ```bash
 curl -X POST http://127.0.0.1:9998/notify \
@@ -167,7 +100,7 @@ curl -X POST http://127.0.0.1:9998/notify \
   -d '{"title":"Build done","message":"main passed","symbol":"hammer.fill","duration":4}'
 ```
 
-`POST /approve` takes a Claude Code hook payload and answers with its decision (see AI tools). `POST /action` runs one of the tool calls above and `POST /turn` takes a Claude Code `Stop` hook payload. Requests may arrive in several TCP segments: the API reads up to `Content-Length`. The token is generated per install (**Settings › Developer API › Copy example request**). Titles are limited to 120 characters, messages to 500, durations to 1–10 seconds.
+Titles are limited to 120 characters, messages to 500, durations to 1–10 seconds. Details in [docs/FEATURES.md](docs/FEATURES.md#developer-api).
 
 ## ⌨️ Default shortcuts
 
@@ -175,34 +108,39 @@ curl -X POST http://127.0.0.1:9998/notify \
 | --- | --- |
 | `⌃⌥K` | Command palette |
 | `⌃⌥N` | Toggle the notch |
-| `⌃⌥V` | Paste the next item of the copy stack |
+| `⌃⌥V` | Paste the next item of the copy stack (opt-in) |
 | `⌃⌥D` | Dictate (off until you turn it on in Settings › Shortcuts) |
 | `⌘1`–`⌘9` | Switch tab while the notch is open |
+| `⌃⌥` + drag | Move the window under the pointer, add `⇧` to resize (opt-in) |
 
-The palette also takes `yt`, `gh`, `w`, `ddg`, `b`, `br`, `e`, `map` search bangs and `tr` to translate.
+Search bangs in the palette: `g`, `ddg`, `b`, `br`, `e`, `yt`, `w`, `gh`, `map`, and `tr` to translate.
 
 ## 🛠️ Scripts
 
+<details>
+<summary>Build, check and debug commands</summary>
+
 | Command | Description |
 | --- | --- |
-| `./build.sh` | Builds `build/Pillbox.app`, then **installs it into `/Applications`** and relaunches it. `PILLBOX_NO_INSTALL=1` skips the install (CI does too), `PILLBOX_UNIVERSAL=1` builds for Apple Silicon and Intel. |
-| `./install.sh` | Builds, installs into `/Applications` and relaunches. `--no-launch` skips the relaunch. |
-| `./scripts/ci.sh` | Runs the release tool tests, the release files check, the translations check, the build and the self-test in English and French: the same checks as CI. |
+| `./build.sh` | Builds `build/Pillbox.app`, then **installs it into `/Applications`** and relaunches it. `PILLBOX_NO_INSTALL=1` skips the install (CI does too), `PILLBOX_UNIVERSAL=1` builds for Apple Silicon and Intel, `PILLBOX_SIGN_IDENTITY` picks the signing identity. |
+| `./install.sh` | Builds, installs into `/Applications` and relaunches. `--no-launch` skips the relaunch, `--no-build` reuses the last build. |
+| `./scripts/ci.sh` | The same checks as CI: release tool tests, release files check, translations check, settings index check, `swift test`, the build, then the self-test in English, French, Spanish and German. |
 | `python3 scripts/check_l10n.py` | Fails when an English text has no French, Spanish or German translation. |
 | `python3 scripts/gen_lproj.py` | Rebuilds the Spanish and German strings from `scripts/data/translations.tsv`, refusing missing keys and changed placeholders. |
+| `python3 scripts/gen_settings_index.py` | Rebuilds `SettingsIndex.swift` (the titles the settings search matches); `--check` fails when it is out of date. |
 | `scripts/make_signing_identity.sh` | Creates a self-signed `Pillbox Local Signing` certificate in your login keychain so rebuilds keep their permissions (asks for your password; not a Developer ID). |
-| `build/Pillbox.app/Contents/MacOS/Pillbox --selftest` | Non-interactive checks (parsers, maths, timers, stores, shelf zip, conversions, usage scan, SQLite and Keychain access, island geometry, approvals) against a throwaway data folder. |
+| `build/Pillbox.app/Contents/MacOS/Pillbox --selftest` | Non-interactive checks (parsers, maths, timers, stores, shelf zip, conversions, usage scan, SQLite and Keychain access, island geometry, approvals) against a throwaway data folder. Add `-AppleLanguages "(fr)"` to run it in another language. |
 | `build/Pillbox.app/Contents/MacOS/Pillbox --render <dir>` | Draws the island, activities, approval, snap zones and some tabs to PNG without a screen. |
-| `build/Pillbox.app/Contents/MacOS/Pillbox --usage` | Prints the Claude Code and Codex usage scan and how long it took. |
-| `build/Pillbox.app/Contents/MacOS/Pillbox --open-tab <tab>` | Opens the notch on a tab and keeps it open (`home`, `music`, `timer`, `stocks`, `ai`, `reminders`, `notifications`, `notes`, `clipboard`, `shelf`, `launcher`, `terminal`, `prompter`, `calendar`). |
+| `build/Pillbox.app/Contents/MacOS/Pillbox --usage` | Prints the AI usage scan and how long it took. |
+| `build/Pillbox.app/Contents/MacOS/Pillbox --open-tab <tab>` | Opens the notch on a tab and keeps it open (`home`, `timer`, `calendar`, `reminders`, `notifications`, `notes`, `music`, `prompter`, `pulls`, `ai`, `terminal`, `launcher`, `stocks`, `clipboard`, `shelf`). |
+| `build/Pillbox.app/Contents/MacOS/Pillbox --mcp` | Runs the MCP server over stdio (what an AI app starts). |
 | `swift Resources/make_icon.swift <out.png>` | Renders the 1024 px app icon. |
 | `scripts/render_cask.sh VERSION SHA256` | Prints the Homebrew cask of a release (used by the release workflow). |
-| `python3 scripts/release.py prepare` | Next version, version bump and changelog from the commit messages ([`docs/RELEASING.md`](docs/RELEASING.md)). |
+| `python3 scripts/release.py prepare` | Next version, version bump and changelog from the commit messages. |
 
-To publish a release (details in [`docs/RELEASING.md`](docs/RELEASING.md)):
+To publish a release, see [`docs/RELEASING.md`](docs/RELEASING.md).
 
-1. `python3 scripts/release.py prepare` picks the next version from the commit messages (Conventional Commits), bumps `Resources/Info.plist` and rewrites `CHANGELOG.md`. Add `--dry-run` to preview it.
-2. Commit it (`chore(release): X.Y.Z`) and push the matching tag: the [release workflow](.github/workflows/release.yml) builds a universal app and publishes it as a GitHub release (pre-release for `0.x`), with `docs/releases/<version>.md` as notes when that file exists.
+</details>
 
 ## 🔐 Permissions
 
@@ -213,15 +151,16 @@ Pillbox asks for nothing at launch. **Settings › Permissions** (opened on firs
 | Automation (Spotify, Music) | Music | Read the current track and send transport commands. |
 | Calendars | Home, Calendar tab | Show the next event, today's and tomorrow's agenda. |
 | Reminders | Reminders tab | List, add and complete reminders. |
-| GitHub CLI login (`gh auth login`) | Pull requests tab | Read your PRs. Nothing is stored by Pillbox. |
+| GitHub CLI login (`gh auth login`), or `glab` for GitLab | Pull requests tab | Read your PRs. Nothing is stored by Pillbox. |
 | Automation (Notes) | `note` in the palette | Create an Apple Note. |
+| Contacts | Reply to a text from its notification | Find the phone number of the sender. |
 | Location | Home | Local weather. |
 | Camera | Camera mirror | Show the preview. |
 | Microphone, Speech Recognition | Prompter (voice following), Dictation | Follow your reading, turn speech into text. Asked only when you first use them; recognition runs on the Mac when it can. |
-| Input Monitoring | Keystroke display, double-press Control, activity counter | Observe key presses system-wide (the counter keeps only daily totals). |
+| Input Monitoring | Keystroke display, double-press Control, activity counter, typing sounds | Observe key presses system-wide (the counter keeps only daily totals). |
 | Screen Recording | Window watch, Ask about screen, screen recording, Read QR code | Read the pixels of an area you pick, record the screen, find QR codes. |
 | Full Disk Access | Notification mirror, Focus island | Read Notification Center and Do Not Disturb files. |
-| Accessibility | Hyper key, keyboard lock, window snapping, clipboard paste | Block keys, move windows, send ⌘V. |
+| Accessibility | Hyper key, keyboard lock, window snapping and drag, clipboard paste | Block keys, move windows, send ⌘V. |
 | Audio capture (System Audio Recording) | Live audio spectrum, App volume | Read app audio through a Core Audio process tap. Nothing is recorded. |
 | Downloads and Desktop folders | Download and screenshot alerts, screen recording | Notice new files, save recordings to the Desktop. |
 | Bluetooth | Bluetooth audio island (opt-in) | Notice AirPods and headphones connecting. |
@@ -233,11 +172,11 @@ Pillbox asks for nothing at launch. **Settings › Permissions** (opened on firs
 | Language | Swift (Swift Package, no Xcode project) |
 | Dependencies | [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) (MIT) for the terminal tab, [lottie-ios](https://github.com/airbnb/lottie-ios) (Apache 2.0) for the idle animation |
 | User interface | SwiftUI (island, tabs, settings), AppKit (borderless panel, hover and drag monitors) |
-| Media | AppleScript for Spotify and Music, LRCLIB for lyrics, AVFoundation (camera mirror) |
-| Web data | Open-Meteo (weather), Yahoo Finance (quotes) |
+| Media | AppleScript for Spotify and Music, LRCLIB for lyrics, AVFoundation (camera mirror, typing sounds) |
+| Web data | Open-Meteo (weather), Yahoo Finance (quotes), GitHub releases (updates) |
 | System | IOKit (battery, keep awake), IOBluetooth, Swift Charts, Mach (CPU and memory), CoreAudio and CoreMediaIO (volume, mic, camera), EventKit, CoreLocation, Network.framework, Accessibility |
 | Recognition | Vision (clipboard OCR) |
-| Persistence | JSON files in Application Support, `UserDefaults` for settings |
+| Persistence | JSON files in Application Support, `UserDefaults` for settings, the Keychain for secrets |
 
 ## 📦 Installation
 
@@ -278,39 +217,44 @@ A local build always ends with the app in `/Applications`, replacing the previou
 
 ## 📂 Project structure
 
+<details>
+<summary>Repository layout</summary>
+
 ```text
 Pillbox/
 ├── Package.swift             # Swift Package: the app target and the XCTest target
 ├── build.sh                  # Builds and signs build/Pillbox.app, installs it into /Applications
 ├── install.sh                # Builds, installs into /Applications, relaunches
 ├── Resources/                # Info.plist, app icon and its generator, en, fr, es and de .lproj
-├── scripts/                  # ci.sh, release.py and its tests, l10n tools and table, signing helper, hooks
+├── scripts/                  # ci.sh, release.py and its tests, l10n tools and table, signing helper, Claude Code hooks
 ├── packaging/homebrew/       # Cask template for the Homebrew tap
-├── docs/                     # Releasing guide, app icon
+├── docs/                     # Features, releasing guide, release notes, app icon
 ├── Tests/PillboxTests/       # XCTest suites (swift test)
-├── .github/workflows/        # CI and release
+├── .github/workflows/        # CI, prepare-release and release
 └── Sources/Pillbox/
     ├── main.swift, AppDelegate.swift      # Entry point, status item and main menu, hover and drag monitors
     ├── NotchModel, NotchPanel, NotchView  # Island state, click-through panel, island views
     ├── IslandQueue, IslandAppearance      # Queue of islands, themes
     ├── IdlePill, PointerHider, Haptics    # Resting pill, hide the pointer, haptics
     ├── CommandPalette, HotKeys, Calculator # Palette, global shortcuts, quick maths
-    ├── Settings, SettingsKit, SettingsControls, SettingsWindow
-    ├── Home/Music/Timer/Notes/Clipboard/Shelf/Launcher/Stocks/AIUsage/Reminders/Calendar/
-    │   Notifications/Terminal/Prompter/PullRequests tabs (…Tab.swift and their services)
+    ├── Settings*.swift                    # Settings window and its panes
+    ├── Home/Music/Timer/Notes/Clipboard/Shelf/Launcher/Stocks/AIUsage/Reminders/Notifications/ tabs (…Tab.swift and their services)
     ├── Music, Lyrics, FloatingPlayer, CopyStack   # Now playing, lyrics, floating player, copy stack
-    ├── TimerService, Wellbeing, BreakReminder     # Focus timer, eye breaks, ambient noise, break reminders
+    ├── TimerService, Pomodoro, Wellbeing, BreakReminder   # Focus timer, eye breaks, ambient noise, break reminders
     ├── Clipboard, ClipboardImport, Snippets, Notes, Launcher, Shelf, Converter, Annotate
-    ├── Stocks, Weather, AIUsage, Updater         # Quotes, weather, AI usage, updates (app and Homebrew)
-    ├── SystemStats, BatteryLog, Network, DeviceBatteries, Bluetooth, Caffeine, Tools (SystemActions)
-    ├── Audio, AppVolume, SystemEqualizer, Spectrum, TypingSounds, ExternalBrightness, ExtraBrightness
+    ├── Stocks, Weather, AIUsage, PullRequests, Updater    # Quotes, weather, AI usage, pull requests, updates (app and Homebrew)
+    ├── SystemStats, BatteryLog, Network, DeviceBatteries, Bluetooth, Caffeine, SystemActions
+    ├── Audio, AppVolume, SystemEqualizer, Spectrum, TypingSounds
+    ├── Brightness, ExternalBrightness, ExtraBrightness, KeyboardBacklight
     ├── Capture, ScreenTools, RegionPicker, AskAboutScreen, CameraMirror, Keychain
-    ├── Dictation, Teleprompter, Privacy, Focus, Spaces, CameraGuard, Brightness
+    ├── Dictation, Teleprompter, Privacy, Focus, Spaces, CameraGuard
     ├── WindowSnap, WindowDrag, SnapZones, AXWindow, Cleaning, ActivityCounter, Keystrokes
-    ├── LocalAPI, MCPServer, DesktopWidgets, MessageReply, CalendarService, ICSFeeds, PullRequests
+    ├── LocalAPI, MCPServer, DesktopWidgets, MessageReply, CalendarService, ICSFeeds
     ├── Permissions, Localization (localized()), DesignSystem (Design tokens), Store, Defaults, Pasteboard
     └── SelfTest.swift, SelfTest+*.swift   # Behind --selftest
 ```
+
+</details>
 
 ## 🌐 What leaves your Mac
 
@@ -323,8 +267,11 @@ Nothing is sent to the author, there is no telemetry, and no feature needs an ac
 | Weather | `api.open-meteo.com` | Your approximate coordinates (needs Location). |
 | Stocks | `query1.finance.yahoo.com` | The symbols of your watchlist. |
 | Ask about screen | `api.anthropic.com` | The text recognised in the area you picked and your question, only when you press **Ask** and have saved your own API key. Never the picture. |
-| Pull requests | GitHub, through the `gh` command | Nothing from Pillbox: `gh` uses its own login. |
-| Web search, translation, web mini-apps | Your browser, or a small window you configured | The query or link you chose. |
+| Pull requests, Copilot usage | GitHub or GitLab, through the `gh` and `glab` commands | Nothing from Pillbox: they use their own login. |
+| Update checks (opt-in, and *Check for updates…*) | `api.github.com`, `github.com` | A request for the latest release; with **Update**, the release zip and its checksum are downloaded. No identifier is sent. |
+| Homebrew check (opt-in) | Homebrew, through `brew outdated` | Nothing from Pillbox. |
+| Calendar subscriptions | The `.ics` links you add | A request to each link. |
+| Web search, translation, web mini-apps | Your browser (search engines, `translate.google.com`), or a small window you configured | The query or link you chose. |
 | Local API and MCP server | `127.0.0.1` only | Off by default, protected by a per-install token. |
 
 Everything else (OCR, clipboard history, usage scans, notifications, calendars, files) stays on the Mac.
@@ -337,7 +284,7 @@ Everything else (OCR, clipboard history, usage scans, notifications, calendars, 
 | Clipboard history and its images | `~/Library/Application Support/Pillbox/clipboard.json` and `Clipboard/` |
 | Shelf, notes, launcher, snippets, quick actions, watchlist, focus sessions, calculation history, battery history | `~/Library/Application Support/Pillbox/*.json` |
 | Your Anthropic API key (optional) | The macOS Keychain |
-| Local API token | `UserDefaults` (`devAPIToken`) |
+| Local API token | The macOS Keychain (`dev.labs.pillbox.devapi`) |
 
 Deleting `~/Library/Application Support/Pillbox` and the preferences resets the app.
 
@@ -345,12 +292,11 @@ Deleting `~/Library/Application Support/Pillbox` and the preferences resets the 
 
 Not done yet, or not verifiable without hardware or accounts:
 
-- **Phone and message islands**: answering calls and replying to messages from the island.
+- **Phone islands**: answering calls from the island (replying to a text from its notification already works).
 - **Song identification**: ShazamKit refuses a self-signed build (error 202, "Missing entitlements": it needs an App ID with the ShazamKit service).
-- **Audio and displays**: keyboard backlight, external display brightness, extra brightness.
 - **Widgets**: lock-screen and WidgetKit widgets (they need an Xcode project).
-- **Distribution**: automatic updates, notarised releases, and a native review of the Spanish and German texts.
-- **Smaller ones**: in-app translation (Apple's Translation framework), connecting AirPods from the island, browser video speed, importing other clipboard managers' history, knock to control.
+- **Distribution**: notarised releases, and a native review of the Spanish and German texts.
+- **Smaller ones**: in-app translation (Apple's Translation framework; `tr` opens your browser for now), importing more clipboard managers' history (Maccy and Alfred work), knock to control.
 
 Face Unlock is deliberately left out: it would mean storing your password to type it at the lock screen.
 
@@ -359,7 +305,7 @@ Face Unlock is deliberately left out: it would mean storing your password to typ
 Issues and pull requests are welcome.
 
 1. Fork the repository and create a branch.
-2. Make your change; extend the self-test in `Sources/Pillbox/SelfTest.swift` for anything testable without a screen, and add French strings for new texts.
+2. Make your change; extend the self-test in `Sources/Pillbox/SelfTest.swift` for anything testable without a screen, and add French, Spanish and German strings for new texts (`scripts/check_l10n.py` fails without them).
 3. Run the checks:
 
    ```bash
