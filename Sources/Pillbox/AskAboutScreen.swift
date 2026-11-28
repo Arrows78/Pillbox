@@ -14,7 +14,7 @@ final class AskModel: ObservableObject {
     @Published var error: String?
     init(text: String) { self.text = text }
 
-    var hasKey: Bool { Keychain.get(Self.keyService) != nil }
+    var hasKey: Bool { Keychain.exists(Self.keyService) }
 
     /// Links and dates found in the text.
     nonisolated static func links(in text: String) -> [URL] {

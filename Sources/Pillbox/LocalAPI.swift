@@ -39,8 +39,8 @@ final class DevAPI {
     }
 
     func apply() {
-        _ = Self.token   // makes sure a token exists before a request can arrive
-        Preferences.devAPI.value ? start() : stop()
+        // The Keychain is only opened when the API is on: reading the token at every launch made macOS ask for the password.
+        if Preferences.devAPI.value { _ = Self.token; start() } else { stop() }   // a token exists before a request can arrive
     }
 
     private func start() {

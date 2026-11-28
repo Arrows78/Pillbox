@@ -5,7 +5,7 @@ import ServiceManagement
 /// The Integrations pane: Ask about screen, the local developer API and quick actions.
 struct SettingsIntegrationsPane: View {
     @State private var apiKey = ""
-    @State private var keySaved = Keychain.get(AskModel.keyService) != nil
+    @State private var keySaved = Keychain.exists(AskModel.keyService)
     @AppStorage(Preferences.prUseGitHub.key) private var prUseGitHub = Preferences.prUseGitHub.defaultValue
     @AppStorage(Preferences.prUseGitLab.key) private var prUseGitLab = Preferences.prUseGitLab.defaultValue
     @AppStorage(Preferences.prGitLabHost.key) private var prGitLabHost = Preferences.prGitLabHost.defaultValue
