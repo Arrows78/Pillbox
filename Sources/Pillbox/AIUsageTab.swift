@@ -10,7 +10,12 @@ enum UsageUnit: String {
 struct AIUsageTab: View {
     /// The shortest bar of the daily chart and the height a day's peak adds to it, in points.
     private static let barBase: CGFloat = 6, barSpan: CGFloat = 40
-    private static func barHeight(_ tokens: Int, peak: Int) -> CGFloat { barBase + barSpan * CGFloat(tokens) / CGFloat(peak) }
+    /// The room under each bar for its day label.
+    private static let labelRoom: CGFloat = 16
+    /// `room` is the height the chart has: the peak day fills it, so the chart grows with the window instead of staying small.
+    private static func barHeight(_ tokens: Int, peak: Int, room: CGFloat) -> CGFloat {
+        barBase + max(barSpan, room - labelRoom - barBase) * CGFloat(tokens) / CGFloat(peak)
+    }
     @ObservedObject var usage = AIUsageService.shared
     @State private var selected = 0
     /// The usual rate-limit window (5 hours), for a provider that does not give its own.
@@ -86,7 +91,6 @@ struct AIUsageTab: View {
                 }
                 if provider.week == 0 { Text("No activity in the last 7 days").font(Design.caption).foregroundStyle(.secondary) }
             }
-            Spacer(minLength: 0)
             if unit != .requests {
                 VStack(alignment: .leading, spacing: Design.Space.xs) {
                     SectionHeader({
@@ -96,16 +100,18 @@ struct AIUsageTab: View {
                         case .tokens: Text("Tokens per day (cache reads excluded)")
                         }
                     }())
-                    HStack(alignment: .bottom, spacing: Design.Space.s) {
-                        ForEach(Array(provider.days.enumerated()), id: \.offset) { _, day in
-                            VStack(spacing: Design.Space.hairline) {
-                                Capsule().fill(Status.caution.opacity(day.tokens > 0 ? 1 : Level.empty)).frame(width: Design.Size.s20, height: Self.barHeight(day.tokens, peak: peak))
-                                Text(day.label).font(Design.micro).foregroundStyle(.secondary)
+                    GeometryReader { geo in
+                        HStack(alignment: .bottom, spacing: Design.Space.s) {
+                            ForEach(Array(provider.days.enumerated()), id: \.offset) { _, day in
+                                VStack(spacing: Design.Space.hairline) {
+                                    Capsule().fill(Status.caution.opacity(day.tokens > 0 ? 1 : Level.empty)).frame(width: Design.Size.s20, height: Self.barHeight(day.tokens, peak: peak, room: geo.size.height))
+                                    Text(day.label).font(Design.micro).foregroundStyle(.secondary)
+                                }
+                                .accessibilityElement(children: .ignore).accessibilityLabel(Text(verbatim: day.label)).accessibilityValue(Text(verbatim: AIUsageService.short(day.tokens)))
                             }
-                            .accessibilityElement(children: .ignore).accessibilityLabel(Text(verbatim: day.label)).accessibilityValue(Text(verbatim: AIUsageService.short(day.tokens)))
-                        }
-                    }.frame(maxWidth: .infinity, alignment: .center)
-                }
+                        }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                    }
+                }.frame(maxHeight: .infinity, alignment: .bottom)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
