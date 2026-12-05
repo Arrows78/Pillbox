@@ -77,8 +77,9 @@ extension SelfTest {
         check("notifications: unreadable database gives nil", NotificationReader.read(path: "/nonexistent/db") == nil)
 
         // Calls
-        check("calls: needs a live microphone and a call app", CallMonitor.detect(micLive: true, running: ["com.apple.finder", "us.zoom.xos"]) == "Zoom"
-              && CallMonitor.detect(micLive: false, running: ["us.zoom.xos"]) == nil && CallMonitor.detect(micLive: true, running: ["com.apple.finder"]) == nil)
+        check("calls: only a call app that captures the microphone counts", CallMonitor.detect(micUsers: ["com.apple.finder", "us.zoom.xos"]) == "Zoom"
+              && CallMonitor.detect(micUsers: ["com.tinyspeck.slackmacgap.helper"]) == "Slack"
+              && CallMonitor.detect(micUsers: ["com.apple.Safari", "com.example.us.zoom.xos"]) == nil && CallMonitor.detect(micUsers: []) == nil)
     }
 
     static func screenAskAndKeychain() {
