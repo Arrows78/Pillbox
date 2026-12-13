@@ -4,6 +4,16 @@ All notable changes to Pillbox are listed here, newest first. The file is genera
 from the commit messages (Conventional Commits) and the `v*` tags: do not edit it by hand. See
 `docs/RELEASING.md`. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.14.1] - 2026-12-13
+
+### Changed
+
+- **concurrency**: Make the code compile in Swift 6 language mode
+
+### Fixed
+
+- **call**: A call needs the call app itself to capture the microphone, not just to be open
+
 ## [0.14.0] - 2026-11-28
 
 ### Added
@@ -329,6 +339,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 
 - Initial release.
 
+[0.14.1]: https://github.com/Arrows78/Pillbox/compare/v0.14.0...v0.14.1
 [0.14.0]: https://github.com/Arrows78/Pillbox/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/Arrows78/Pillbox/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/Arrows78/Pillbox/compare/v0.11.0...v0.12.0
