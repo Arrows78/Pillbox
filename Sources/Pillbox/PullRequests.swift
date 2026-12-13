@@ -1,4 +1,5 @@
 import Foundation
+import os
 import AppKit
 import SwiftUI
 
@@ -64,16 +65,15 @@ enum GitHubPRs {
     /// Reads the checks and review state of each listed pull request, a few at a time, and returns the list with them.
     static func withDetails(_ list: [PullRequest], limit: Int = 12) -> [PullRequest] {
         guard let gh = tool else { return list }
-        var out = list
-        let indices = Array(out.indices.prefix(limit))
-        let lock = NSLock()
+        let out = OSAllocatedUnfairLock(initialState: list)
+        let indices = Array(list.indices.prefix(limit))
         DispatchQueue.concurrentPerform(iterations: indices.count) { k in
             let i = indices[k]
             let r = ProcessRunner.run(gh, ["pr", "view", list[i].url, "--json", "statusCheckRollup,reviewDecision"], timeout: 30)
             guard r.status == 0, let s = summarize(Data(r.output.utf8)) else { return }
-            lock.lock(); out[i].checks = s.checks; out[i].review = s.review; lock.unlock()
+            out.withLock { $0[i].checks = s.checks; $0[i].review = s.review }
         }
-        return out
+        return out.withLock { $0 }
     }
 
     static func fetch(_ kind: String) -> [PullRequest]? {

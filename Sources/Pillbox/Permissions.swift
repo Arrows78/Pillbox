@@ -177,7 +177,7 @@ final class PermissionsCenter: ObservableObject {
         if current == .denied || (current == .unavailable) { openSettings(k); return }
         switch k {
         case .accessibility:
-            _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
+            _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
         case .inputMonitoring: _ = CGRequestListenEventAccess()
         case .calendar: CalendarService.shared.start()
         case .screenRecording: _ = CGRequestScreenCaptureAccess()

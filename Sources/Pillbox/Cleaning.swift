@@ -27,7 +27,7 @@ final class CleaningLock: ObservableObject {
     func startKeyboardLock(seconds: Int = 60) {
         guard !active else { return }
         guard AXIsProcessTrusted() else {
-            let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+            let opts = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
             _ = AXIsProcessTrustedWithOptions(opts)
             NotchModel.shared.show(Activity(symbol: "lock.open", title: localized("Accessibility needed"), subtitle: localized("Allow Pillbox, then try again"), tint: Status.caution)); return
         }

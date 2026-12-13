@@ -132,7 +132,7 @@ final class StatsService: ObservableObject {
             $0.withMemoryRebound(to: integer_t.self, capacity: Int(vc)) { host_statistics64(mach_host_self(), HOST_VM_INFO64, $0, &vc) }
         }
         if vr == KERN_SUCCESS {
-            let used = Double(vm.active_count + vm.wire_count + vm.compressor_page_count) * Double(vm_kernel_page_size)
+            let used = Double(vm.active_count + vm.wire_count + vm.compressor_page_count) * Double(sysconf(_SC_PAGESIZE))
             memory = used / Double(ProcessInfo.processInfo.physicalMemory)
         }
     }

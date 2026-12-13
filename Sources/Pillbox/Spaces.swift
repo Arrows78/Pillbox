@@ -10,7 +10,8 @@ enum SpaceInfo {
     private typealias CopyFn = @convention(c) (Int32) -> Unmanaged<CFArray>?
     private typealias ActiveFn = @convention(c) (Int32) -> UInt64
     /// CoreGraphics first, then SkyLight: newer macOS releases moved these symbols there.
-    private static let handles: [UnsafeMutableRawPointer] = {
+    // Immutable: set once by the lazy initializer, never closed, so sharing the pointers across threads is safe.
+    nonisolated(unsafe) private static let handles: [UnsafeMutableRawPointer] = {
         let paths: [String] = ["/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
                                "/System/Library/PrivateFrameworks/SkyLight.framework/SkyLight"]
         return paths.compactMap { dlopen($0, RTLD_LAZY) }

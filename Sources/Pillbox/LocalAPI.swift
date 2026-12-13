@@ -139,8 +139,16 @@ final class DevAPI {
     }
 
     private nonisolated static func action(_ c: NWConnection, _ obj: [String: Any]) {
-        let name = obj["tool"] as? String ?? "", args = obj["arguments"] as? [String: Any] ?? [:]
-        DispatchQueue.main.async { MainActor.assumeIsolated { let r = AgentActions.run(name, args); reply(c, r.ok ? 200 : 400, r.message) } }
+        let name = obj["tool"] as? String ?? ""
+        // The arguments cross to the main actor as JSON data (Sendable) and are parsed again there.
+        let argsData = (try? JSONSerialization.data(withJSONObject: obj["arguments"] as? [String: Any] ?? [:])) ?? Data()
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated {
+                let args = (try? JSONSerialization.jsonObject(with: argsData)) as? [String: Any] ?? [:]
+                let r = AgentActions.run(name, args)
+                reply(c, r.ok ? 200 : 400, r.message)
+            }
+        }
     }
 
     /// Claude Code `Stop` hook: shows how many tokens the turn that just ended used.

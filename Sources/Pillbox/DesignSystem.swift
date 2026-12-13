@@ -562,7 +562,7 @@ enum TabBarMetrics {
     static let icon: CGFloat = 34, spacing: CGFloat = 4, more: CGFloat = 30
     /// Hairline between two families: a 1pt line with 3pt of air on each side (the HStack spacing comes on top).
     static let separator: CGFloat = 7
-    static let labelFont = NSFont.systemFont(ofSize: 12, weight: .semibold)
+    static var labelFont: NSFont { NSFont.systemFont(ofSize: 12, weight: .semibold) }
 
     /// Icon only, or 12 + 18 (icon) + 5 + label + 12 for the selected tab.
     static func width(_ tab: Tab, selected: Bool) -> CGFloat {

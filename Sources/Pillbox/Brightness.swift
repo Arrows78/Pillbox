@@ -6,7 +6,8 @@ import SwiftUI
 /// Built-in display brightness through the private DisplayServices framework (absent or failing on other setups: no HUD, no crash).
 enum DisplayBrightness {
     private typealias GetFn = @convention(c) (CGDirectDisplayID, UnsafeMutablePointer<Float>) -> Int32
-    private static let handle = dlopen("/System/Library/PrivateFrameworks/DisplayServices.framework/DisplayServices", RTLD_LAZY)
+    // Immutable: set once by the lazy initializer, never closed, so sharing the pointer across threads is safe.
+    nonisolated(unsafe) private static let handle = dlopen("/System/Library/PrivateFrameworks/DisplayServices.framework/DisplayServices", RTLD_LAZY)
 
     static func current() -> Float? {
         guard let h = handle, let sym = dlsym(h, "DisplayServicesGetBrightness") else { return nil }

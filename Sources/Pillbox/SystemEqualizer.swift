@@ -87,6 +87,7 @@ final class EQProcessor {
 /// Captures the system output with a Core Audio process tap, equalizes it and plays it on the same output.
 /// The tap mutes the original while it runs, so the audio is heard once. Needs the System Audio Recording permission.
 @available(macOS 14.2, *)
+@MainActor
 final class SystemEQ {
     enum Failure: Error { case step(String, OSStatus) }
 
@@ -101,7 +102,7 @@ final class SystemEQ {
     /// Called on the main queue when the default output device changes while running.
     var onOutputChange: (() -> Void)?
 
-    static func address(_ selector: AudioObjectPropertySelector) -> AudioObjectPropertyAddress {
+    nonisolated static func address(_ selector: AudioObjectPropertySelector) -> AudioObjectPropertyAddress {
         AudioObjectPropertyAddress(mSelector: selector, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
     }
 
@@ -126,7 +127,7 @@ final class SystemEQ {
         return status == noErr && object != kAudioObjectUnknown ? object : nil
     }
 
-    static func sampleRate(_ device: AudioObjectID) -> Double {
+    nonisolated static func sampleRate(_ device: AudioObjectID) -> Double {
         var addr = address(kAudioDevicePropertyNominalSampleRate), rate = 48_000.0, size = UInt32(MemoryLayout<Double>.size)
         return AudioObjectGetPropertyData(device, &addr, 0, nil, &size, &rate) == noErr ? rate : 48_000
     }
@@ -212,7 +213,7 @@ final class SystemEQ {
     }
 
     /// The realtime callback: copy the tapped audio to the output, then filter it in place.
-    private static func render(_ p: EQProcessor, input: UnsafePointer<AudioBufferList>, output: UnsafeMutablePointer<AudioBufferList>) {
+    private nonisolated static func render(_ p: EQProcessor, input: UnsafePointer<AudioBufferList>, output: UnsafeMutablePointer<AudioBufferList>) {
         let ins = UnsafeMutableAudioBufferListPointer(UnsafeMutablePointer(mutating: input))
         let outs = UnsafeMutableAudioBufferListPointer(output)
         for i in 0..<outs.count {

@@ -45,14 +45,14 @@ enum MCPServer {
         ["name": name, "description": desc, "inputSchema": ["type": "object", "properties": props, "required": required]]
     }
 
-    static let tools: [[String: Any]] = [
+    static var tools: [[String: Any]] { [
         tool("start_timer", "Start a countdown timer in Pillbox.", ["minutes": ["type": "integer", "minimum": 1, "maximum": 180]], required: ["minutes"]),
         tool("stop_timer", "Stop and reset the timer."),
         tool("music_control", "Control Spotify or Apple Music.", ["action": ["type": "string", "enum": ["play_pause", "next", "previous"]]], required: ["action"]),
         tool("add_to_shelf", "Add a file or folder to Pillbox's shelf.", ["path": ["type": "string"]], required: ["path"]),
         tool("show_notification", "Show a short message in the notch.", ["title": ["type": "string"], "message": ["type": "string"]], required: ["title"]),
         tool("keep_awake", "Keep the Mac awake, or turn it off.", ["minutes": ["type": "integer", "minimum": 1, "maximum": 1440], "enabled": ["type": "boolean"]]),
-    ]
+    ] }
 
     /// The response for one request, or nil for a notification (no `id`). `call` runs a tool.
     static func handle(_ req: [String: Any], call: (String, [String: Any]) -> (ok: Bool, text: String)) -> [String: Any]? {

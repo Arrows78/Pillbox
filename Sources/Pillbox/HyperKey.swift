@@ -1,28 +1,38 @@
 import AppKit
 import Carbon.HIToolbox
 
-private var hyperHeld = false
-private var hyperUsed = false
+@MainActor private var hyperHeld = false
+@MainActor private var hyperUsed = false
 
-private func hyperTap(_ proxy: CGEventTapProxy, _ type: CGEventType, _ event: CGEvent, _ info: UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>? {
-    if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-        DispatchQueue.main.async { MainActor.assumeIsolated { HyperKey.shared.reenable() } }
-        return Unmanaged.passUnretained(event)
-    }
-    let code = event.getIntegerValueField(.keyboardEventKeycode)
-    if code == Int64(kVK_F18) {
-        if type == .keyDown, !hyperHeld { hyperHeld = true; hyperUsed = false }
-        else if type == .keyUp {
+private enum HyperTapAction { case pass, swallow, addModifiers }
+
+/// The state machine behind the tap. It only sees Sendable values: the event itself never leaves the callback.
+@MainActor private func hyperDecide(isDisabledNotice: Bool, keyCode: Int64, isDown: Bool, isUp: Bool) -> HyperTapAction {
+    if isDisabledNotice { HyperKey.shared.reenable(); return .pass }
+    if keyCode == Int64(kVK_F18) {
+        if isDown, !hyperHeld { hyperHeld = true; hyperUsed = false }
+        else if isUp {
             hyperHeld = false
             if !hyperUsed, Preferences.hyperEscape.value {
                 for down in [true, false] { CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(kVK_Escape), keyDown: down)?.post(tap: .cghidEventTap) }
             }
         }
-        return nil
+        return .swallow
     }
-    if hyperHeld, type == .keyDown || type == .keyUp {
-        hyperUsed = true
-        event.flags = HyperKey.apply(to: event.flags)
+    if hyperHeld, isDown || isUp { hyperUsed = true; return .addModifiers }
+    return .pass
+}
+
+private func hyperTap(_ proxy: CGEventTapProxy, _ type: CGEventType, _ event: CGEvent, _ info: UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>? {
+    let code = event.getIntegerValueField(.keyboardEventKeycode)
+    // The tap source lives on the main run loop, so this callback always runs on the main thread.
+    let action = MainActor.assumeIsolated {
+        hyperDecide(isDisabledNotice: type == .tapDisabledByTimeout || type == .tapDisabledByUserInput, keyCode: code, isDown: type == .keyDown, isUp: type == .keyUp)
+    }
+    switch action {
+    case .swallow: return nil
+    case .addModifiers: event.flags = HyperKey.apply(to: event.flags)
+    case .pass: break
     }
     return Unmanaged.passUnretained(event)
 }

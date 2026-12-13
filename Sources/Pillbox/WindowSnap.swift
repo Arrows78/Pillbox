@@ -25,7 +25,7 @@ enum SnapZone: String, CaseIterable {
 enum WindowSnap {
     static func snap(_ zone: SnapZone) {
         guard AXIsProcessTrusted() else {
-            _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
+            _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
             return
         }
         // The palette is non-activating, so the front app is still the user's.

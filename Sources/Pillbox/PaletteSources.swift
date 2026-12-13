@@ -66,7 +66,8 @@ final class FileSearch {
     static let limit = 8
     private var query: NSMetadataQuery?
     private var observer: NSObjectProtocol?
-    private var timeout: DispatchWorkItem?
+    private var timeout: Task<Void, Never>?
+    private var pending: (([URL]) -> Void)?
 
     /// The predicate for `text`: every word must appear in the file name.
     static func predicate(for text: String) -> NSPredicate {
@@ -83,19 +84,22 @@ final class FileSearch {
         q.predicate = Self.predicate(for: text)
         q.sortDescriptors = [NSSortDescriptor(key: NSMetadataItemFSContentChangeDateKey, ascending: false)]
         query = q
-        let finish = { [weak self] in
-            guard let self, self.query === q else { return }
-            let urls = q.results.prefix(Self.limit).compactMap { ($0 as? NSMetadataItem)?.value(forAttribute: NSMetadataItemPathKey) as? String }
-            self.cancel()
-            done(urls.map { URL(fileURLWithPath: $0) })
+        pending = done
+        observer = NotificationCenter.default.addObserver(forName: .NSMetadataQueryDidFinishGathering, object: q, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.finish() }
         }
-        observer = NotificationCenter.default.addObserver(forName: .NSMetadataQueryDidFinishGathering, object: q, queue: .main) { _ in
-            MainActor.assumeIsolated { finish() }
+        timeout = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(1.5))
+            if !Task.isCancelled { self?.finish() }
         }
-        let work = DispatchWorkItem { finish() }
-        timeout = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: work)
         q.start()
+    }
+
+    private func finish() {
+        guard let q = query, let done = pending else { return }
+        let urls = q.results.prefix(Self.limit).compactMap { ($0 as? NSMetadataItem)?.value(forAttribute: NSMetadataItemPathKey) as? String }
+        cancel()
+        done(urls.map { URL(fileURLWithPath: $0) })
     }
 
     func cancel() {
@@ -103,6 +107,7 @@ final class FileSearch {
         if let observer { NotificationCenter.default.removeObserver(observer) }
         observer = nil
         query?.stop(); query = nil
+        pending = nil
     }
 }
 

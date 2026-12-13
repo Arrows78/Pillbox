@@ -12,7 +12,7 @@ final class EyeBreaks {
     static let every: TimeInterval = 20 * 60, rest = 20
     private var logic = BreakLogic()
     private var timer: Timer?
-    private var countdown: Timer?
+    private var countdown: Task<Void, Never>?
     private var taken: [String: Int] = Store.load("eyebreaks.json", as: [String: Int].self) ?? [:]
 
     var today: Int { taken[TimerService.dayKey(Date())] ?? 0 }
@@ -29,7 +29,7 @@ final class EyeBreaks {
 
     /// Shows the 20-second countdown; the island updates in place every second.
     func begin() {
-        countdown?.invalidate()
+        countdown?.cancel()
         let k = TimerService.dayKey(Date())
         taken[k, default: 0] += 1
         taken = taken.filter { $0.key > TimerService.dayKey(Calendar.current.date(byAdding: .day, value: -7, to: Date())!) }
@@ -44,14 +44,16 @@ final class EyeBreaks {
             NotchModel.shared.show(a)
         }
         show()
-        countdown = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] t in
-            MainActor.assumeIsolated {
+        countdown = Task { @MainActor [weak self] in
+            while true {
+                try? await Task.sleep(for: .seconds(1))
+                if Task.isCancelled { return }
                 // Tapping the island dismisses it: once it has left the screen, the countdown stops rather than bringing it back.
                 let visible = NotchModel.shared.activity?.id == shown
-                if onScreen && !visible { t.invalidate(); self?.countdown = nil; return }
+                if onScreen && !visible { self?.countdown = nil; return }
                 onScreen = visible
                 left -= 1
-                if left <= 0 { t.invalidate(); self?.countdown = nil; NotchModel.shared.dismissActivity(); NSSound(named: "Tink")?.play(); return }
+                if left <= 0 { self?.countdown = nil; NotchModel.shared.dismissActivity(); NSSound(named: "Tink")?.play(); return }
                 show()
             }
         }
@@ -77,7 +79,7 @@ final class AmbientNoise: ObservableObject {
 
     @Published private(set) var playing = false
     private var engine: AVAudioEngine?
-    private var fade: Timer?
+    private var fade: Task<Void, Never>?
     private let state = NoiseState()
 
     /// Starts with the Focus timer when a kind is chosen.
@@ -86,7 +88,7 @@ final class AmbientNoise: ObservableObject {
 
     func play(_ kind: Kind) {
         guard kind != .off else { stop(); return }
-        fade?.invalidate(); fade = nil
+        fade?.cancel(); fade = nil
         state.kind = kind
         if engine == nil {
             let e = AVAudioEngine()
@@ -117,11 +119,13 @@ final class AmbientNoise: ObservableObject {
     func stop() {
         guard playing, let e = engine else { return }
         playing = false
-        fade?.invalidate()
-        fade = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] t in
-            MainActor.assumeIsolated {
+        fade?.cancel()
+        fade = Task { @MainActor [weak self] in
+            while true {
+                try? await Task.sleep(for: .milliseconds(50))
+                if Task.isCancelled { return }
                 e.mainMixerNode.outputVolume = max(0, e.mainMixerNode.outputVolume - Self.volume / 20)
-                if e.mainMixerNode.outputVolume <= 0 || self?.playing == true { t.invalidate(); self?.fade = nil; if self?.playing != true { e.pause() } }
+                if e.mainMixerNode.outputVolume <= 0 || self?.playing == true { self?.fade = nil; if self?.playing != true { e.pause() }; return }
             }
         }
     }
