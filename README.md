@@ -170,14 +170,15 @@ Pillbox asks for nothing at launch. **Settings › Permissions** (opened on firs
 
 | Area | Technologies |
 | --- | --- |
-| Language | Swift (Swift Package, no Xcode project) |
+| Language | Swift 6 (language mode with strict concurrency, Swift Package, no Xcode project) |
 | Dependencies | [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) (MIT) for the terminal tab, [lottie-ios](https://github.com/airbnb/lottie-ios) (Apache 2.0) for the idle animation |
-| User interface | SwiftUI (island, tabs, settings), AppKit (borderless panel, hover and drag monitors) |
+| User interface | SwiftUI (island, tabs, settings), AppKit (borderless panel, hover and drag monitors); the colours, spacing and shared controls come from `Design`, the in-house design system (`Sources/Pillbox/DesignSystem.swift`) |
 | Media | AppleScript for Spotify and Music, LRCLIB for lyrics, AVFoundation (camera mirror, typing sounds) |
 | Web data | Open-Meteo (weather), Yahoo Finance (quotes), GitHub releases (updates) |
 | System | IOKit (battery, keep awake), IOBluetooth, Swift Charts, Mach (CPU and memory), CoreAudio and CoreMediaIO (volume, mic, camera), EventKit, CoreLocation, Network.framework, Accessibility |
 | Recognition | Vision (clipboard OCR) |
 | Persistence | JSON files in Application Support, `UserDefaults` for settings, the Keychain for secrets |
+| Tests | [Swift Testing](https://developer.apple.com/documentation/testing) (`swift test`) for the pure logic, plus the non-interactive `--selftest` |
 
 ## 📦 Installation
 
@@ -223,14 +224,14 @@ A local build always ends with the app in `/Applications`, replacing the previou
 
 ```text
 Pillbox/
-├── Package.swift             # Swift Package: the app target and the XCTest target
+├── Package.swift             # Swift Package: the app target and the Swift Testing target
 ├── build.sh                  # Builds and signs build/Pillbox.app, installs it into /Applications
 ├── install.sh                # Builds, installs into /Applications, relaunches
 ├── Resources/                # Info.plist, app icon and its generator, en, fr, es and de .lproj
 ├── scripts/                  # ci.sh, release.py and its tests, l10n tools and table, signing helper, Claude Code hooks
 ├── packaging/homebrew/       # Cask template for the Homebrew tap
 ├── docs/                     # Features, releasing guide, release notes, app icon
-├── Tests/PillboxTests/       # XCTest suites (swift test)
+├── Tests/PillboxTests/       # Swift Testing suites (swift test)
 ├── .github/workflows/        # CI, prepare-release and release
 └── Sources/Pillbox/
     ├── main.swift, AppDelegate.swift      # Entry point, status item and main menu, hover and drag monitors
