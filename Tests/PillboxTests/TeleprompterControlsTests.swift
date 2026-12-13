@@ -1,21 +1,23 @@
-import XCTest
+import Foundation
+import Testing
 @testable import Pillbox
 
 /// When the teleprompter's controls show.
-final class TeleprompterControlsTests: XCTestCase {
-    func testTheyStepAsideWhileTheScriptRunsAndThePointerIsAway() {
-        XCTAssertFalse(Teleprompter.controlsVisible(running: true, hovering: false, editing: false))
+@MainActor
+@Suite struct TeleprompterControlsTests {
+    @Test func theyStepAsideWhileTheScriptRunsAndThePointerIsAway() {
+        #expect(!Teleprompter.controlsVisible(running: true, hovering: false, editing: false))
     }
 
-    func testThePointerBringsThemBack() {
-        XCTAssertTrue(Teleprompter.controlsVisible(running: true, hovering: true, editing: false))
+    @Test func thePointerBringsThemBack() {
+        #expect(Teleprompter.controlsVisible(running: true, hovering: true, editing: false))
     }
 
-    func testTheyShowWhenPaused() {
-        XCTAssertTrue(Teleprompter.controlsVisible(running: false, hovering: false, editing: false))
+    @Test func theyShowWhenPaused() {
+        #expect(Teleprompter.controlsVisible(running: false, hovering: false, editing: false))
     }
 
-    func testTheyAlwaysShowWhileEditing() {
-        XCTAssertTrue(Teleprompter.controlsVisible(running: true, hovering: false, editing: true))
+    @Test func theyAlwaysShowWhileEditing() {
+        #expect(Teleprompter.controlsVisible(running: true, hovering: false, editing: true))
     }
 }

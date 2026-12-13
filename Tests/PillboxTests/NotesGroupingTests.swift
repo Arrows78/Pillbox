@@ -1,23 +1,25 @@
-import XCTest
+import Foundation
+import Testing
 @testable import Pillbox
 
 /// The notes still to do, and the finished ones.
-final class NotesGroupingTests: XCTestCase {
+@MainActor
+@Suite struct NotesGroupingTests {
     private func note(_ text: String, done: Bool = false) -> Note { Note(text: text, done: done) }
 
-    func testTheOpenAndTheDoneNotesAreSeparatedInOrder() {
+    @Test func theOpenAndTheDoneNotesAreSeparatedInOrder() {
         let all = [note("a"), note("b", done: true), note("c"), note("d", done: true)]
-        XCTAssertEqual(NotesGrouping.open(all).map(\.text), ["a", "c"])
-        XCTAssertEqual(NotesGrouping.done(all).map(\.text), ["b", "d"])
+        #expect(NotesGrouping.open(all).map(\.text) == ["a", "c"])
+        #expect(NotesGrouping.done(all).map(\.text) == ["b", "d"])
     }
 
-    func testEveryNoteIsInExactlyOneGroup() {
+    @Test func everyNoteIsInExactlyOneGroup() {
         let all = [note("a"), note("b", done: true), note("c")]
-        XCTAssertEqual(NotesGrouping.open(all).count + NotesGrouping.done(all).count, all.count)
+        #expect(NotesGrouping.open(all).count + NotesGrouping.done(all).count == all.count)
     }
 
-    func testNoNoteMeansNoGroup() {
-        XCTAssertTrue(NotesGrouping.open([]).isEmpty)
-        XCTAssertTrue(NotesGrouping.done([]).isEmpty)
+    @Test func noNoteMeansNoGroup() {
+        #expect(NotesGrouping.open([]).isEmpty)
+        #expect(NotesGrouping.done([]).isEmpty)
     }
 }

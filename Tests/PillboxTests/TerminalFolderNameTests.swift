@@ -1,21 +1,23 @@
-import XCTest
+import Foundation
+import Testing
 @testable import Pillbox
 
 /// The folder a terminal tab shows.
-final class TerminalFolderNameTests: XCTestCase {
-    func testTheLastComponentNamesTheFolder() {
-        XCTAssertEqual(TerminalSessions.folderName("/Users/me/Labs/Pillbox", home: "/Users/me"), "Pillbox")
+@MainActor
+@Suite struct TerminalFolderNameTests {
+    @Test func theLastComponentNamesTheFolder() {
+        #expect(TerminalSessions.folderName("/Users/me/Labs/Pillbox", home: "/Users/me") == "Pillbox")
     }
 
-    func testTheHomeFolderIsATilde() {
-        XCTAssertEqual(TerminalSessions.folderName("/Users/me", home: "/Users/me"), "~")
+    @Test func theHomeFolderIsATilde() {
+        #expect(TerminalSessions.folderName("/Users/me", home: "/Users/me") == "~")
     }
 
-    func testTheRootIsASlash() {
-        XCTAssertEqual(TerminalSessions.folderName("/", home: "/Users/me"), "/")
+    @Test func theRootIsASlash() {
+        #expect(TerminalSessions.folderName("/", home: "/Users/me") == "/")
     }
 
-    func testAFolderNamedLikeTheHomeButElsewhereKeepsItsName() {
-        XCTAssertEqual(TerminalSessions.folderName("/tmp/me", home: "/Users/me"), "me")
+    @Test func aFolderNamedLikeTheHomeButElsewhereKeepsItsName() {
+        #expect(TerminalSessions.folderName("/tmp/me", home: "/Users/me") == "me")
     }
 }

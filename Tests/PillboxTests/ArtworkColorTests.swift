@@ -1,10 +1,12 @@
-import XCTest
+import Foundation
+import Testing
 import AppKit
 import SwiftUI
 @testable import Pillbox
 
 /// The colour a cover has on average. The pictures are built from sRGB pixels, so the test does not depend on how AppKit rasterises a drawn image.
-final class ArtworkColorTests: XCTestCase {
+@MainActor
+@Suite struct ArtworkColorTests {
     /// A 16 x 16 picture whose left half is `left` and right half `right`, as sRGB bytes.
     private func picture(left: (UInt8, UInt8, UInt8), right: (UInt8, UInt8, UInt8)) -> NSImage {
         var bytes = [UInt8]()
@@ -20,21 +22,21 @@ final class ArtworkColorTests: XCTestCase {
         return (Double(c.redComponent), Double(c.greenComponent), Double(c.blueComponent))
     }
 
-    func testASolidPictureGivesItsColour() throws {
-        let c = try XCTUnwrap(components(ArtworkColor.average(picture(left: (255, 0, 0), right: (255, 0, 0)))))
-        XCTAssertEqual(c.r, 1, accuracy: 0.02)
-        XCTAssertEqual(c.g, 0, accuracy: 0.02)
-        XCTAssertEqual(c.b, 0, accuracy: 0.02)
+    @Test func aSolidPictureGivesItsColour() throws {
+        let c = try #require(components(ArtworkColor.average(picture(left: (255, 0, 0), right: (255, 0, 0)))))
+        #expect(abs(c.r - 1) <= 0.02)
+        #expect(abs(c.g - 0) <= 0.02)
+        #expect(abs(c.b - 0) <= 0.02)
     }
 
-    func testBlackAndWhiteAverageToGrey() throws {
-        let c = try XCTUnwrap(components(ArtworkColor.average(picture(left: (0, 0, 0), right: (255, 255, 255)))))
-        XCTAssertEqual(c.r, 0.5, accuracy: 0.1)
-        XCTAssertEqual(c.g, c.r, accuracy: 0.02)
-        XCTAssertEqual(c.b, c.r, accuracy: 0.02)
+    @Test func blackAndWhiteAverageToGrey() throws {
+        let c = try #require(components(ArtworkColor.average(picture(left: (0, 0, 0), right: (255, 255, 255)))))
+        #expect(abs(c.r - 0.5) <= 0.1)
+        #expect(abs(c.g - c.r) <= 0.02)
+        #expect(abs(c.b - c.r) <= 0.02)
     }
 
-    func testAnImageWithoutPixelsHasNoColour() {
-        XCTAssertNil(ArtworkColor.average(NSImage()))
+    @Test func anImageWithoutPixelsHasNoColour() {
+        #expect(ArtworkColor.average(NSImage()) == nil)
     }
 }
